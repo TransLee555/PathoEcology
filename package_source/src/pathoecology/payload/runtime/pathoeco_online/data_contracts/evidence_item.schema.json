@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PathoEcologyEvidenceItem",
+  "type": "object",
+  "required": ["evidence_id", "case_id", "evidence_type", "title", "text"],
+  "properties": {
+    "evidence_id": {"type": "string"},
+    "case_id": {"type": "string"},
+    "evidence_type": {"type": "string"},
+    "title": {"type": "string"},
+    "text": {"type": "string"},
+    "axis_id": {"type": ["string", "null"]},
+    "term_id": {"type": ["string", "null"]},
+    "region_ids": {"type": ["array", "string", "null"]},
+    "target_id": {"type": ["string", "null"]},
+    "drug_id": {"type": ["string", "null"]},
+    "confidence": {"type": ["number", "null"]},
+    "reportability_tier": {"type": ["string", "null"]},
+    "triage_bucket": {"type": ["string", "null"]},
+    "source_table": {"type": ["string", "null"]},
+    "source_row_id": {"type": ["string", "number", "null"]},
+    "retrieval_text": {"type": ["string", "null"]},
+    "allowed_for_report": {"type": ["boolean", "null"]},
+    "allowed_for_vqa": {"type": ["boolean", "null"]},
+    "guardrail_level": {"type": ["string", "null"]}
+  },
+  "additionalProperties": true
+}
+

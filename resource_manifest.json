@@ -1,0 +1,3121 @@
+{
+  "schema": "pathoecology_inference_resources_v1",
+  "application_version": "1.1.1",
+  "configuration": {
+    "server": {
+      "host": "127.0.0.1",
+      "port": 8808
+    },
+    "storage": {
+      "root": "data"
+    },
+    "gpu": {
+      "visible_devices": "0"
+    },
+    "qwen": {
+      "model_name": "assets/models/Qwen2.5-14B-Instruct",
+      "device": "cuda:0",
+      "local_files_only": true,
+      "integrity_lock": "assets/models/qwen.verified.json"
+    },
+    "assets": {
+      "root": "assets",
+      "knowledge_base": "runtime/vendor/PLM/pathways",
+      "biology_sources": "runtime/biology_sources"
+    },
+    "inference": {
+      "worker_script": "run_pipeline.py",
+      "resume_worker_script": "runtime/pathoeco_online/scripts/resume_cached_case.py"
+    },
+    "resource_paths": {
+      "formal_core_checkpoint": "assets/formal_core/training/best.pt",
+      "resource_bbec8d704bbd": "assets/formal_core/training/best.pt",
+      "resource_63329f2e40a3": "assets/formal_core",
+      "cellvit_script": "assets/vendor/CellViT/preprocessing/patch_extraction/main_extraction.py",
+      "conch_root": "assets/vendor/CONCH_main",
+      "pathway_checkpoint": "assets/models/best_joint.pt",
+      "resource_a5cee4370573": "assets/models/PCEP_B_ONLY_DMAX_MODEL.pkl",
+      "resource_a7e865445143": "runtime/configs/frozen_physical_graph_spec.json",
+      "knowledge_base": "runtime/vendor/PLM/pathways",
+      "resource_c3a718fc024e": "assets/models/Qwen2.5-14B-Instruct",
+      "resource_a29ae1187996": "assets/knowledge/Open_Targets",
+      "resource_c6c4968c7faa": "assets/knowledge/DGIdb",
+      "resource_c40b5af4e7a6": "assets/knowledge/Open_Targets/target",
+      "resource_12373d67cd30": "assets/knowledge/Open_Targets/association_overall_direct",
+      "resource_91bd405aac86": "assets/knowledge/Open_Targets/association_by_datasource_direct",
+      "resource_348b164fb6aa": "assets/knowledge/Open_Targets/evidence_reactome",
+      "resource_7bc8c3a062bd": "assets/knowledge/Open_Targets/evidence_cancer_gene_census",
+      "resource_ed718a09c42e": "assets/knowledge/Open_Targets/evidence_cancer_biomarkers",
+      "resource_43ba2b2fb0f5": "assets/knowledge/Open_Targets/evidence_clinical_precedence",
+      "resource_6a150eca7a27": "assets/knowledge/Open_Targets/drug_mechanism_of_action",
+      "resource_d1e49a2f145d": "assets/knowledge/Open_Targets/go",
+      "resource_70895bd5a765": "assets/knowledge/DGIdb/genes.tsv",
+      "resource_cac19b0f9585": "assets/knowledge/DGIdb/drugs.tsv",
+      "resource_f568280e3a53": "assets/knowledge/DGIdb/interactions.tsv",
+      "resource_6a8d6f9cecc4": "assets/knowledge/DGIdb/categories.tsv"
+    },
+    "pcep": {
+      "model": "assets/models/PCEP_B_ONLY_DMAX_MODEL.pkl",
+      "model_sha256": "ef76434a4691ddf62021fb9757c3fbeaea14c2cb0929fed984151384abb235ce",
+      "pool_checkpoint": "assets/models/best_joint.pt",
+      "pool_checkpoint_sha256": "e7bdb4383e9259b58a3ff178ea6e38aeadd8e1c06cc3358dcb52b4d8d363a8f7"
+    }
+  },
+  "files": [
+    {
+      "path": "assets/formal_core/train_cache/cache_metadata.json",
+      "size": 532,
+      "sha256": "f13ac19a6b2733791733f0b2c3d05574c265907032f5a982d5149375598a5eb8",
+      "executable": false
+    },
+    {
+      "path": "assets/formal_core/training/best.pt",
+      "size": 718392,
+      "sha256": "cc30df34edc8ad91d8dbb17fb5b7b1a9da1d4113082571b08caa94fe41438e82",
+      "executable": false
+    },
+    {
+      "path": "assets/formal_core/training/pcep_downstream/06_ecology_target_retrieval/canonical_reactome_term_gene_map.parquet",
+      "size": 26312,
+      "sha256": "c4e14bbff134312435126b15fde2d79b097e6c50ad14f5cd6b3c8585712690e8",
+      "executable": false
+    },
+    {
+      "path": "assets/formal_core/training/pcep_downstream/08_contextual_target_drug_evidence/broad_context_target_drug_evidence_rows.parquet",
+      "size": 3027812,
+      "sha256": "2603b0231c18e42928ac12db3b4768a10f05913a1acee56eb7331957cffc17dc",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/DGIdb/categories.tsv",
+      "size": 1557934,
+      "sha256": "946c513cd3ed9c94e36b24681d42e1e598aa7edfac8d3461ffa283504657f3db",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/DGIdb/drugs.tsv",
+      "size": 8029920,
+      "sha256": "f939ee92621125dbfca8bdae23d2086605405b8274190fc69e39104c614142d2",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/DGIdb/genes.tsv",
+      "size": 4356295,
+      "sha256": "f090a58280b7f410e9e68b75bb6ea0c00c439c2ed10182eb58a46b6e2583825d",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/DGIdb/interactions.tsv",
+      "size": 12178745,
+      "sha256": "08af778126a4f22a10fddb7fe06745df07f068ce76c016fe22c59c524ef3de9c",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/EXCLUDED_UNUSED_KNOWLEDGE_FILES.json",
+      "size": 664,
+      "sha256": "6f08ca04c5852112b404c606addbecdc0aaa9c05988bdc858154402a53f8a203",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/_SUCCESS",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00000-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 14594688,
+      "sha256": "6d6496f6980d59680327a0fe7cbbf87a4aaf705569f10968fa5324577c6f72e8",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00001-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 15129334,
+      "sha256": "edd5e218b99152b4e5e7368cf6ee77b4931f9147f67706c5ab07f7981bc71bc5",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00002-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 14681490,
+      "sha256": "d5b76955890854181a63be40e268f84cff99f58934ca756ae0656a05a9408934",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00003-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 14647738,
+      "sha256": "7a57435f7ca53e720478a8027c10f979fbb758c50d9ebd24abe64a6bbdb1c3e3",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00004-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 14573233,
+      "sha256": "3a68985f6767baa894beb7a56fe202eac82ce68004c1516762d5138bca04f62d",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00005-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 14609034,
+      "sha256": "d4f2c28176945996b4c986b616722d629eb039845de2a90610d12bbe07ceb165",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00006-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 15142240,
+      "sha256": "5fd9d3b95ecff8ab2b19b57546843b91c9da6e1330b8730c563cd1580db1940e",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00008-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 14578191,
+      "sha256": "9e7f4db2d5e394f85269e2c3fd299a1235754c284e5d9fabf07dbd42446b884a",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00009-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 14629659,
+      "sha256": "364b41fecb68abe56cc171b0bb35f24df21060d54262689731398d2689f64d66",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00010-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 14733402,
+      "sha256": "d0b005376dd2091c17831c73e4503152737d910e5b3c8fcbdb86f2c8181492ff",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00011-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 14606416,
+      "sha256": "cf81fa2d443051c5d0dd8ccd2008249dfe4b4fe010608055cc8dc24300d39ca2",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00012-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 15214717,
+      "sha256": "aeefe1dc9ceb24f861a3a4b29b38f45281bcf09f68b4a6deb402fb3089907d3c",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00013-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 14622623,
+      "sha256": "98a6d7be7cb52ea42fd143ec9be9bfa15abb14a4282cb4e2e55d7444ed1e25ee",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00014-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 14557288,
+      "sha256": "12315394be9b88f4129139571ea291113b689366b470d1a7362b6d917906a605",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00015-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 14594882,
+      "sha256": "919944d8461b2dd2e4b4925a7769ca08144923bc6ce5c52f152b8086005bbae1",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00016-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 15172811,
+      "sha256": "456d1a2fd5cebc2dbda111c9ea7f8ec22aae6982d79fb8faacf677f4d8bc6757",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00017-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 15061881,
+      "sha256": "1b82f3454dc2384f4adc401bad47e91244b1feb09e5fac8b178c397a2ca67a97",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00018-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 14590855,
+      "sha256": "1ed4a0aee9079acdca8456ae1bf98c26b6806716de3c60c8222284ab877ba529",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00019-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 14638779,
+      "sha256": "1efaa5a4823cf5c86084f9119fe86cfec49c767a46dba4d0af15496181289974",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00020-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 14532555,
+      "sha256": "c0af3fda58987b045778002202c58f96f98e3cc4cf75c3c6bb80bcb6a08bb2c9",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00021-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 14603179,
+      "sha256": "ea2259df72ee4ca1423068ee9c598de6a5ee5e7c43f0a7188656f79d0ef0beb6",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00022-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 14660854,
+      "sha256": "ab13b295a20fc931f751609a7066ebee820c2ce5126f2e713db3ae86c4878eda",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00023-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 14755409,
+      "sha256": "1921c811913cbe1024c35c98bea9e5c2f7d4dc27ead9afe3d655304537ce1f94",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00024-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 15115871,
+      "sha256": "f66347706420b893148c2b0dc3f4535d183210047f3cd50df88fad8cf1a730e9",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00025-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 15145950,
+      "sha256": "5182e02bbead6c917321033f10346fc3441711722a4b839e5a05a526e29c2daf",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00026-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 14613905,
+      "sha256": "de75eecdbf6aa7d39791e92965894467cd17ec4dcf8b4ce4fd9ae2103c4e5ee7",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00027-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 14629592,
+      "sha256": "3d82fe3c444d7dd0cc0c2efd2d622a3663d35d77ad043387a5a7cb3e85cef20a",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00028-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 14616570,
+      "sha256": "7646c049e83491d27591a986951b201d59137675f7642dee928fd0fae88af37f",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00029-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 15085547,
+      "sha256": "d12a765a3dcc8c51a0200faa4164636a342834067cb54581cfbfe6df79a7c65f",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00030-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 15191952,
+      "sha256": "409c63766e050b89a8ba2009e130fad9726cf22f483d11141e563bb273555887",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00031-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 14648753,
+      "sha256": "1cd949563cf81afac62183ce643b065e191ddce10c726c57a53e4dcdf4ae51ef",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00032-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 15140355,
+      "sha256": "8d6d15c84479b5134b528aa11ee947e50ca58d2f7eb03f12c17103a6228630bc",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00033-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 14508930,
+      "sha256": "1ad84ccfb0ea459c12f316c4fad90fb622252819dfcf7c91fe89f0589e3296bc",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00034-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 15151320,
+      "sha256": "1725a97f12da639340d628080962fab94dd1e07abe97c65a4f6bc91c80bbe0f6",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00035-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 14985704,
+      "sha256": "839a24721d946384a550d2b71f868f7208462609a1dfb9c4c9dbce23bb7685af",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00036-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 14537196,
+      "sha256": "21066d56088131e35d7374548574aebc92f909a97455cde9802236c79f786922",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00037-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 14657866,
+      "sha256": "d72af595027131c0b589518f514cf4902c2504450951153de28433d3ba81e86b",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00038-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 14647274,
+      "sha256": "91922b5a27a6470caf7b8991f6fb5d37c20802893a12b013014b7b5938c79f56",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00039-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 15140098,
+      "sha256": "02adf903432cddbf057fbd3ac8688b5ba5de2d9cd6285a5042ea9f8dc9f45087",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00040-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 14663748,
+      "sha256": "de0fa74bd4eeeeae75c8d95d2ebb80a2c99959d955957911434f3cf8352e947b",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00041-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 14580128,
+      "sha256": "c970db2874626bfa7c2f8f20f27a8d00fb5e68ed3b45f4697b8b17233e4c2fe6",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00042-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 12544023,
+      "sha256": "cc37c58995d3866814ddd9eef537ec40fc275d8cac5b40f249fd0047f1a4b430",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/drug_mechanism_of_action/_SUCCESS",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/drug_mechanism_of_action/part-00000-17ee4f2f-08c9-4f6f-bf40-b87da814e68d-c000.snappy.parquet",
+      "size": 281107,
+      "sha256": "31be730b5c28197c6c80cc15b76cbdd1bd4670eb7079648eed8554880a46dab5",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/drug_mechanism_of_action/part-00001-17ee4f2f-08c9-4f6f-bf40-b87da814e68d-c000.snappy.parquet",
+      "size": 298763,
+      "sha256": "fadd6468eb4793d8d6c67bf9cef4548dffcb53fafa50e284b2b6488e11e5da7a",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/evidence_cancer_biomarkers/_SUCCESS",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/evidence_cancer_biomarkers/part-00000-23afea0f-ef9f-4dfc-9450-9b90c161ddb1-c000.snappy.parquet",
+      "size": 122065,
+      "sha256": "d2427a06268805bba292eb679c1465a25d78d02ef4935ae2a4d67f6cf5ae255d",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/evidence_cancer_gene_census/_SUCCESS",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/evidence_cancer_gene_census/part-00000-0fc76328-671e-40b5-99d0-ea89567f7b4a-c000.snappy.parquet",
+      "size": 1182846,
+      "sha256": "bed791238d469b889b7a12c9be14aa2190863c528e92776e5ecfbdac688eedd8",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/evidence_cancer_gene_census/part-00001-0fc76328-671e-40b5-99d0-ea89567f7b4a-c000.snappy.parquet",
+      "size": 1190678,
+      "sha256": "d73b211ab3dec2f958e559adb79c05d0bb4c061e3d1224fe5194a38804e1b1f4",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/evidence_cancer_gene_census/part-00002-0fc76328-671e-40b5-99d0-ea89567f7b4a-c000.snappy.parquet",
+      "size": 1185060,
+      "sha256": "56a738b72264c94ff73671c5d9bbc89eaeeb846e625d01c680adc148bb8ce372",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/evidence_cancer_gene_census/part-00003-0fc76328-671e-40b5-99d0-ea89567f7b4a-c000.snappy.parquet",
+      "size": 1196267,
+      "sha256": "af605a16b11c579ae3c4567c6c4737fb1becb4aded2171cc2e55a844d02f084b",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/evidence_cancer_gene_census/part-00004-0fc76328-671e-40b5-99d0-ea89567f7b4a-c000.snappy.parquet",
+      "size": 1216734,
+      "sha256": "4274dc9b07b79047179631575d4bbc572e04be1494eb54f4048d6e6656bc6d2a",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/evidence_clinical_precedence/_SUCCESS",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/evidence_clinical_precedence/part-00000-2e162328-c6b8-4da8-bca8-b02135af7aab-c000.snappy.parquet",
+      "size": 4724023,
+      "sha256": "2b7d968c1c7f30711f3e24359660072f0ba14c78090db2a0ea1218b373cf59c9",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/evidence_clinical_precedence/part-00001-2e162328-c6b8-4da8-bca8-b02135af7aab-c000.snappy.parquet",
+      "size": 4731224,
+      "sha256": "e221a55fb2b5213e7d8662216a28cad63c69f176168a8d649d45fbf8023c3586",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/evidence_clinical_precedence/part-00002-2e162328-c6b8-4da8-bca8-b02135af7aab-c000.snappy.parquet",
+      "size": 4671042,
+      "sha256": "b2ec344625e724a6d79bff858448579e47d26f276bf1bbfd99e5c8bcc85f0edd",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/evidence_clinical_precedence/part-00003-2e162328-c6b8-4da8-bca8-b02135af7aab-c000.snappy.parquet",
+      "size": 4705592,
+      "sha256": "c3b7dc4bcdb0e76628f5c13ea57772a52e6b4358beedeee462746d1551f6f770",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/evidence_clinical_precedence/part-00004-2e162328-c6b8-4da8-bca8-b02135af7aab-c000.snappy.parquet",
+      "size": 4717722,
+      "sha256": "2d3c26108263b90ec3dfd8dfe3c67bc4b97326289b3ea99599d9237c5e283e7a",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/evidence_clinical_precedence/part-00005-2e162328-c6b8-4da8-bca8-b02135af7aab-c000.snappy.parquet",
+      "size": 4692197,
+      "sha256": "51160aff34380440d063b0ee4faef23f1ed1465cefe0b5f402d66c8ca001857a",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/evidence_clinical_precedence/part-00006-2e162328-c6b8-4da8-bca8-b02135af7aab-c000.snappy.parquet",
+      "size": 4726975,
+      "sha256": "0492cc2d060c38a6532f0978c637eea4f57efca7bbaf324f41aea022abd8e2ab",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/evidence_clinical_precedence/part-00007-2e162328-c6b8-4da8-bca8-b02135af7aab-c000.snappy.parquet",
+      "size": 4697130,
+      "sha256": "9069100bb5ddc080ea7ab40b187344214256a2a30f5c5b0302bbb744e610d056",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/evidence_clinical_precedence/part-00008-2e162328-c6b8-4da8-bca8-b02135af7aab-c000.snappy.parquet",
+      "size": 4719590,
+      "sha256": "c70d5303256dd749a81a3dc17135cd9a3208d8808218f327dba8ae9eaf5ba91a",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/evidence_clinical_precedence/part-00009-2e162328-c6b8-4da8-bca8-b02135af7aab-c000.snappy.parquet",
+      "size": 4680897,
+      "sha256": "77b1c3bbba651c6e7ab3e7458839d0cadfa42d18647a02e30715a5a4ab6dfaf3",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/evidence_clinical_precedence/part-00010-2e162328-c6b8-4da8-bca8-b02135af7aab-c000.snappy.parquet",
+      "size": 392139,
+      "sha256": "50855a3b8edf6b00b107392d83f4adb2438d064f4a707687dc079f171525b0e4",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/evidence_reactome/_SUCCESS",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/evidence_reactome/part-00000-b7ab289c-5145-439a-8a97-340ec8488f51-c000.snappy.parquet",
+      "size": 266023,
+      "sha256": "721fb95ba274463516fdf27405c310ae7e0b889e7a90beb7a18e0f01647beb5c",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/evidence_reactome/part-00001-b7ab289c-5145-439a-8a97-340ec8488f51-c000.snappy.parquet",
+      "size": 253145,
+      "sha256": "fc8c7713a0aeeacea37b8e0fd3b523f02c6849ddfee456b7bf0ee39e9558424d",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/evidence_reactome/part-00002-b7ab289c-5145-439a-8a97-340ec8488f51-c000.snappy.parquet",
+      "size": 249544,
+      "sha256": "ec1adc5cebb68c22a62ec7ad30b9766bfd5382f6d6de928097ac37f939565b36",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/evidence_reactome/part-00003-b7ab289c-5145-439a-8a97-340ec8488f51-c000.snappy.parquet",
+      "size": 309643,
+      "sha256": "6568e4029f2e1306e4c96121bd477276f2d275865a27d2d74dc8ae4d9a9b73ea",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/go/go.parquet",
+      "size": 745909,
+      "sha256": "a64d53d393decebe8f43d73e0ffffa478a6b084482185fc0c7b1d69ae2661c6f",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/target/_SUCCESS",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/target/part-00000-2caaacd7-3777-4286-a735-d4b67d2a036b-c000.snappy.parquet",
+      "size": 8400743,
+      "sha256": "72830d1be0617eb5133c14e6fc9df37eed3f634733623ea50daf119e8a02d6f2",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/target/part-00001-2caaacd7-3777-4286-a735-d4b67d2a036b-c000.snappy.parquet",
+      "size": 8440314,
+      "sha256": "e70e5b9f890c4ce123f74b17f6a32193a783e7dcb07c2bb946ea7b9ae338d293",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/target/part-00002-2caaacd7-3777-4286-a735-d4b67d2a036b-c000.snappy.parquet",
+      "size": 8296075,
+      "sha256": "1449072f2ae7d55152bcd1c6b55c03efb6ee2a16233bf63b475f3b001504599f",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/target/part-00003-2caaacd7-3777-4286-a735-d4b67d2a036b-c000.snappy.parquet",
+      "size": 8884870,
+      "sha256": "645384955c48f2fa45022b4b98c40f7c8385e3814abd18083fc8625be277f29f",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/target/part-00004-2caaacd7-3777-4286-a735-d4b67d2a036b-c000.snappy.parquet",
+      "size": 8608360,
+      "sha256": "fe416a406bb70a4bd1b95c11d0a28a38ce6d963908e47b1cc9b08caa51118ceb",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/target/part-00005-2caaacd7-3777-4286-a735-d4b67d2a036b-c000.snappy.parquet",
+      "size": 8356703,
+      "sha256": "50e3d96df9ca3149be8ba271615da3ff638ae3dbefcd78556082c467fa8f7958",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/target/part-00006-2caaacd7-3777-4286-a735-d4b67d2a036b-c000.snappy.parquet",
+      "size": 8559242,
+      "sha256": "6e7030a54bc18e1f177f899b6be011fb44a329101dc86b39ac9dd41cfd7904a4",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/target/part-00007-2caaacd7-3777-4286-a735-d4b67d2a036b-c000.snappy.parquet",
+      "size": 8490757,
+      "sha256": "06a5481323ad3350fe987617ea99c2d9dd40083983df39f255d35f531b6f0464",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/target/part-00008-2caaacd7-3777-4286-a735-d4b67d2a036b-c000.snappy.parquet",
+      "size": 8539750,
+      "sha256": "5c8533536d4ef228b8ed606870012456869eff736a41144e45cbaf5537df9919",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/target/part-00009-2caaacd7-3777-4286-a735-d4b67d2a036b-c000.snappy.parquet",
+      "size": 8455100,
+      "sha256": "b029537c58d53e6f8a49693da818f12e2544e349477e7ad39f64319e7a88d4c3",
+      "executable": false
+    },
+    {
+      "path": "assets/models/PCEP_B_ONLY_DMAX_MODEL.pkl",
+      "size": 207313,
+      "sha256": "ef76434a4691ddf62021fb9757c3fbeaea14c2cb0929fed984151384abb235ce",
+      "executable": false
+    },
+    {
+      "path": "assets/models/best_joint.pt",
+      "size": 40590965,
+      "sha256": "e7bdb4383e9259b58a3ff178ea6e38aeadd8e1c06cc3358dcb52b4d8d363a8f7",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CONCH_main/LICENSE",
+      "size": 17528,
+      "sha256": "29a3158e555d47270d7420644127b566b607f61ef998c4410f22a6afd8c588ac",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CONCH_main/README.md",
+      "size": 17051,
+      "sha256": "f8072538dc352012b98150d74a74f755fad38dba2ff38c4cc0e4d4952b66d1ee",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CONCH_main/conch/downstream/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CONCH_main/conch/downstream/tile_datasets.py",
+      "size": 2103,
+      "sha256": "cdfa5fce4c5d62a26cbd74bfc1ab5a105e7247189760b4103115874b074779ec",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CONCH_main/conch/downstream/utils.py",
+      "size": 1981,
+      "sha256": "55085c92f6232897f42a397fa2306768c8f4e9fec7d3cbe5ac7c1cf567f20778",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CONCH_main/conch/downstream/wsi_datasets.py",
+      "size": 3787,
+      "sha256": "2a52ed695234d5943eb87928badad129bf2ee4b1b4d639a7a6e924f7e2dc16f3",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CONCH_main/conch/downstream/zeroshot_path.py",
+      "size": 9000,
+      "sha256": "91540204eeec75186c5c743221eca7728f771418d91e03047747fff43476f43d",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CONCH_main/conch/open_clip_custom/__init__.py",
+      "size": 272,
+      "sha256": "43e795e9e6a87dd379255d9b879ac0a2f3415087a432417d5c247e1d04ef729d",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CONCH_main/conch/open_clip_custom/coca_model.py",
+      "size": 13331,
+      "sha256": "e76180a4f49578ea3e6817fbf7d3e954bbba3a70d3055ca5cd8eeecb1532039a",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CONCH_main/conch/open_clip_custom/constants.py",
+      "size": 489,
+      "sha256": "253c258bebd92ceb2c52f630dbf76fdb9930f68f5f88c4c3d76b8fd02e1ad667",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CONCH_main/conch/open_clip_custom/custom_tokenizer.py",
+      "size": 1356,
+      "sha256": "4b4a0ae3443c130aff0ccbb0c915abcf697c5bc2ea169e108ac914735e9d0f15",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CONCH_main/conch/open_clip_custom/factory.py",
+      "size": 3708,
+      "sha256": "cda842a2a8c446e843c28326306233f94bb46221fc10866df5c6dbb62d31a39e",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CONCH_main/conch/open_clip_custom/model_configs/conch_ViT-B-16.json",
+      "size": 735,
+      "sha256": "da350fdff87c831dc5181e2103db8bf52aca805ed20e1eb8ae7f7ec59afad1ab",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CONCH_main/conch/open_clip_custom/tokenizers/conch_byte_level_bpe_uncased.json",
+      "size": 1388969,
+      "sha256": "a3861e67c64d32670eb6725a8e52d7dbdd2a06646a4a3c7463052ae7110760fb",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CONCH_main/conch/open_clip_custom/transform.py",
+      "size": 1203,
+      "sha256": "9c0b06eb37f9d9b263ae460cfac552a4a61e98fbbee96be2dea0484a950b3095",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CONCH_main/conch/open_clip_custom/transformer.py",
+      "size": 21788,
+      "sha256": "f6c51a4f3a92e3c15669b39cb04463d9b34ddc98be933ac6893c4b139db50a4b",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CONCH_main/conch/open_clip_custom/utils.py",
+      "size": 2223,
+      "sha256": "459dd691e95325eb7100ae107f81f05a84d5e4fc50f7ef6044a700390dffdeb5",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CONCH_main/conch/open_clip_custom/vision_tower.py",
+      "size": 5916,
+      "sha256": "a0ce805cfac056336b4bb90bca264a400d5fa49edc815102e292a5c0238c2e59",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CellViT/LICENSE",
+      "size": 15570,
+      "sha256": "34d56c4e4725db3cc02960be0554c585345501e2cd668a24bc6bd7641f9a5aa7",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CellViT/base_ml/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CellViT/base_ml/base_cli.py",
+      "size": 4541,
+      "sha256": "a8146c843ca04aee3d20c267f1bd49bc1d49002c27c1b57578d90f503bf9f2b2",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CellViT/base_ml/base_early_stopping.py",
+      "size": 2757,
+      "sha256": "9f475476a79015bd50c6fab704af7dc39e31a1c27fa96930049a8379b6623640",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CellViT/base_ml/base_experiment.py",
+      "size": 13129,
+      "sha256": "cbbc6a827d4ddc3a890c84aee26b5b2fd2073799e74c406ec780d923e21fff31",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CellViT/base_ml/base_loss.py",
+      "size": 43875,
+      "sha256": "c50347293073e9648d5ceaa5208bdfa96d3dcdad1ec2b2f7fb6c581a74e42c90",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CellViT/base_ml/base_optim.py",
+      "size": 640,
+      "sha256": "219ccf499c16cb055150c61bfa9fa2466e09ef351544b4a4ab1c24efa9bd9892",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CellViT/base_ml/base_trainer.py",
+      "size": 10350,
+      "sha256": "cb9d350039fa205195de6b30cf106d0d40cdc6b8f8d59b3593f83fd2d30491f2",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CellViT/base_ml/base_utils.py",
+      "size": 3857,
+      "sha256": "f20fecc22ad21a79fefd58fabdbbf8ebb47a6e82ebd4cdb862f8fa372cf9e588",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CellViT/base_ml/base_validator.py",
+      "size": 425,
+      "sha256": "10ca3d96b5d3d0b3e868294717089f50b1ef844b0c6fa5d9f96c4bab543af1f2",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CellViT/configs/python/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CellViT/configs/python/config.py",
+      "size": 1321,
+      "sha256": "e11a7cef72f28e12698eb3594b8eccf39b0c773e069a8e28e656ec28aaad55e0",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CellViT/preprocessing/patch_extraction/__init__.py",
+      "size": 120,
+      "sha256": "fa2be97f63a5b7fabbf0db7effe7605288c569f8693b5d3761ef468e7eefa28b",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CellViT/preprocessing/patch_extraction/main_extraction.py",
+      "size": 1098,
+      "sha256": "1a62f14c286cf035a644af5bb7f0229d76344e25f9ccd5f9cdc39d044a428b4d",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CellViT/preprocessing/patch_extraction/scripts/macenko.py",
+      "size": 988,
+      "sha256": "c1130f8a51433d7f94e4a4d598d5971b598ac75dde61801535899b5f11a00d98",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CellViT/preprocessing/patch_extraction/src/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CellViT/preprocessing/patch_extraction/src/cli.py",
+      "size": 36701,
+      "sha256": "bb5ee0266bba26cd8e8b09870004c624000a102a68831ef397606b2406214700",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CellViT/preprocessing/patch_extraction/src/cucim_deepzoom.py",
+      "size": 2730,
+      "sha256": "7a6af6548a21510b5e2dc10d53bd8fdcb74ba8932e0ce38630346c330129cc25",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CellViT/preprocessing/patch_extraction/src/patch_extraction.py",
+      "size": 48436,
+      "sha256": "dd705c8345ed2c14479123f7cf977262be8817fe56189e291d93a75da2a9e842",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CellViT/preprocessing/patch_extraction/src/process_batch.py",
+      "size": 9672,
+      "sha256": "9862f00b8a3a86af073db0315e38398710372399d09ecdaf95ad1db051b3ba7a",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CellViT/preprocessing/patch_extraction/src/storage.py",
+      "size": 9225,
+      "sha256": "8281dd17de7ee9e7f68193886f43eff98374f1512a2c723c2e489d33dcb543f5",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CellViT/preprocessing/patch_extraction/src/utils/exceptions.py",
+      "size": 608,
+      "sha256": "9997131703bc198b2c79e7d32c09f79a8a9f102c4cf65025e9f6220dbe5488c2",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CellViT/preprocessing/patch_extraction/src/utils/masking.py",
+      "size": 10620,
+      "sha256": "7a14d25fd3b48ecd34ee0e42c0df5cfbc2dbfe408c05124309cebf5505cdf6dd",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CellViT/preprocessing/patch_extraction/src/utils/patch_dataset.py",
+      "size": 1156,
+      "sha256": "cb264db9b2d3de8c697305c34f95be89928452cdb3b71c2acd3a7e5176d71db0",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CellViT/preprocessing/patch_extraction/src/utils/patch_util.py",
+      "size": 48515,
+      "sha256": "4bb79715ad8a4badf7878d5ff08fffd07c183a1927531fd27285b6c170259648",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CellViT/preprocessing/patch_extraction/src/utils/plotting.py",
+      "size": 10770,
+      "sha256": "6bbacf0b13c8637668d534f9c0e7072bcf1ee9a99e1b53d9b6b63f79d87018ae",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CellViT/utils/__init__.py",
+      "size": 120,
+      "sha256": "fa2be97f63a5b7fabbf0db7effe7605288c569f8693b5d3761ef468e7eefa28b",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CellViT/utils/file_handling.py",
+      "size": 626,
+      "sha256": "ea2d195e3158fdad407e95f3debcdc5c7bc68e9eac3861bef0fbfc55dd44de66",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CellViT/utils/logger.py",
+      "size": 4239,
+      "sha256": "64cae09da8cb84b490ac809ce2685c520a5980dd747b198e5420ea5b364ec111",
+      "executable": false
+    },
+    {
+      "path": "assets/vendor/CellViT/utils/tools.py",
+      "size": 7407,
+      "sha256": "4a9836dee58753956ecd56a54b73d14ade266c63247a0a7047bcd5fa05377970",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/P02452.txt",
+      "size": 140003,
+      "sha256": "23f0fb38871554c6591bdbbab551fa54f34cd58ed2a377d095c51163693bc801",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/P05161.txt",
+      "size": 44439,
+      "sha256": "8712c3c0e532f4bd97f6c95aa915e36d81f6af655f6026dda9bf3eceb2c6b7d0",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/P42224.txt",
+      "size": 99948,
+      "sha256": "02fd15f51b5b4ac66f261c025f92df9d278e2383e8b064742bb944a0f83e3242",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/PMID20596615.xml",
+      "size": 9177,
+      "sha256": "6a2e612d194fd81c9023f8e11b5d30ebef39705718bd5ef8fabd5d072e8443aa",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/PMID27565909.xml",
+      "size": 28964,
+      "sha256": "620e2846e7a260927da49ec7ef93c87df1cbe61d18837ca734cd19ae830c9ebc",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/PREPARATION_REPORT.json",
+      "size": 125703,
+      "sha256": "76c1cbdbec9f1b510bc87a153a69f43ed45d9a7959c33c32e9526f82d4b7d2dc",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/Q15465.txt",
+      "size": 87138,
+      "sha256": "0cb8aabcdd328244efe001ef670dee7802d24c28d0dfbce9109b030f3c21eb3e",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-110312.json",
+      "size": 15631,
+      "sha256": "3d336886361632141e0ce94c94db5699b5132d4447cc3758e99e523c4cd5f1bc",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-110313.json",
+      "size": 12778,
+      "sha256": "eae8a5904a04f214231747dec5eeba7b079bae091ef0dd5ad2d7a448d7f1a1d8",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-110314.json",
+      "size": 11593,
+      "sha256": "6ec750421e6bb2985732ae3558b4b6384d3cc8a3fa80f93148fa58a84bc832d6",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-110320.json",
+      "size": 11912,
+      "sha256": "7033e98904600198b9da2d2bd46add48e592a2b2c67df7bac2a470221353e590",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-114604.json",
+      "size": 17400,
+      "sha256": "adf9ae4147d0390c0df4bc30e7cc8485bf6eb98bc0817277c8d92c9c1254689a",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-1168372.json",
+      "size": 9530,
+      "sha256": "8ea1bd2ea5f216a19708339c5019c77efb41380047d63f5c9a3dd0bb25a74ff1",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-1169091.json",
+      "size": 23147,
+      "sha256": "ecf6bdff1a5f5ad814fa66bb151653c9bbc0e1b8075f67128f62594d68d602f5",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-1169408.json",
+      "size": 13811,
+      "sha256": "ece5ef242fbc5d26f9ffcea09aae261520198b73595073417f05c99d8318937f",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-1227990.json",
+      "size": 15848,
+      "sha256": "4155e62cccd0551a754a64f4012a6f47cf8ace70e3ea858123841180cb44a16a",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-1234174.json",
+      "size": 13369,
+      "sha256": "b0ba2fd36e28b8a76bbeb563efed2becd56bbef892e754fd93fbb9b2ad2f43a2",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-1234176.json",
+      "size": 20059,
+      "sha256": "07021a556bde511f393c07370836ab6d6cae72f5302bedadf702cde3b5c55c5e",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-1236382.json",
+      "size": 21814,
+      "sha256": "454bba99448d68a6fa4252223c640e2aa4b8184697fce49275e8351bd76692f6",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-1236974.json",
+      "size": 17661,
+      "sha256": "f2d00e7db325a9283a91e59971d520cb6d4173d07fe4b3246d232bfb095fb64f",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-1236975.json",
+      "size": 14083,
+      "sha256": "ed8b5ca2c510a6411a184184f85db05afd5fb779e780d5bfe252097575946752",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-1236977.json",
+      "size": 8162,
+      "sha256": "39ccdcbbe14c8a42e427f74c22879f8dfdb12216e7fa17da48537f5c3c1f9867",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-1236978.json",
+      "size": 13335,
+      "sha256": "fcf2d4da67893642ebbd379492925063a3d885e050f88b40efbfb60919bf4525",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-1295596.json",
+      "size": 13906,
+      "sha256": "1ed382b9b9536e73a01b7bcb871151afa6b53fd2c854f67b80e77c07d5570ce3",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-1358803.json",
+      "size": 9400,
+      "sha256": "5117571cd0989ecaa145890d05ea0e90c7d5818201a7b9fe848261eb57527c68",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-140342.json",
+      "size": 15672,
+      "sha256": "87236b5e18d36f0b1a3752b79613a64d23325b01d16c25c5d655ae596ce48321",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-1442490.json",
+      "size": 23377,
+      "sha256": "e88639108c35d5f89037790397da8d17c45fb243421880fcde8b99f41ddbb170",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-1461973.json",
+      "size": 7269,
+      "sha256": "0ae872aa38b36539916e82ad335036019ff3925425f8f87f025286d9bcf3e535",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-1462054.json",
+      "size": 8197,
+      "sha256": "fbc787ebf199672f62e0f81a9897a7cb13a08e752c8cfb9d46ad0c087e8b6dc1",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-1474290.json",
+      "size": 13088,
+      "sha256": "1f29bb731eb9039ef46142e6f02c2701d50df39c3d2401abadb951bf27e9bc9a",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-1482922.json",
+      "size": 11293,
+      "sha256": "af11acc6132f70d6dc4ba642a52a8f71c0e29dfce3362b818581fa2de8bbe86e",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-1482925.json",
+      "size": 14460,
+      "sha256": "2e3bfae8f89ca02d5c78738b648a90dbdc19c4596616672fc12b37d12b5f26a3",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-1566977.json",
+      "size": 10867,
+      "sha256": "4f4616b0fc24e7f1474dfca709045805bca311c2afc4d58a290a70f4ccf00f41",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-156827.json",
+      "size": 10467,
+      "sha256": "793f921a3b5409291aba347f731d48060490eb222aa496086bfd9f57fd7bddd8",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-1592230.json",
+      "size": 17942,
+      "sha256": "2606271fc7f1443c173c4dda859ad6be630a6fe7dc9c197f63fe759bcfba6bfe",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-163560.json",
+      "size": 18675,
+      "sha256": "a61fcd986d423ad07217486a728ca905a5cfe26a45d85b283f7033ccd0aa71f9",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-1643713.json",
+      "size": 3611,
+      "sha256": "bf7169d5ba93953b8828c45a89b686553401d35e299e626e8dfbee06d913dac6",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-164938.json",
+      "size": 13974,
+      "sha256": "3ac21d2b9338f0a18a4de97be4e3f9e89bbf647d71f3671f41d48ea6a46e95df",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-164940.json",
+      "size": 11231,
+      "sha256": "fd899be290260b003ff27b0c21493cf46f119ea71f1b31380ea953c948e0f962",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-1650814.json",
+      "size": 21923,
+      "sha256": "92b12756ea48e89f5dd5d422c1d288409a8f09e131b07753c84f91c33839ed8b",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-166658.json",
+      "size": 19220,
+      "sha256": "96fa18139ed0c88f3b576bb3283975c5e7b4ff21060d8e947c6edf7805a6ea3f",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-166663.json",
+      "size": 8211,
+      "sha256": "8fe7ac27c84009065413d957045dbd0672dbc14572c82877dd02c45a61020908",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-166786.json",
+      "size": 7624,
+      "sha256": "2b3b391cd38981d5c96c7d4a62b238393360937594c97bef62e35154d65b1e48",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-168268.json",
+      "size": 6157,
+      "sha256": "cb96f1699036912b51abceee82e6a2ea1f32c322295f98c8e6ab5f25e554fb66",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-168927.json",
+      "size": 5738,
+      "sha256": "c40120ecaf5d21e67662f1e8abcfb05d17277dc5b462b91f7c8b5a6c3c8d1f45",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-169911.json",
+      "size": 7867,
+      "sha256": "88792ca995c854aaa6fc147ee093cdf638f04f698e8b1cfaf5350aa770a73b79",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-173623.json",
+      "size": 7697,
+      "sha256": "e73d9de27b99f415d8ae05b753147170c67373185dc175c47600e160fcf370e7",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-174048.json",
+      "size": 10432,
+      "sha256": "865a6f45bca40a9e6a2ba966fe733871d8d3eb28894c004c4a379a0bed0b0f96",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-174084.json",
+      "size": 8250,
+      "sha256": "b20af08f7442888192077118353dff7f8bdb6af5cae55dc23622e7681c27da2f",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-174113.json",
+      "size": 8504,
+      "sha256": "b8ac624ea493398f7cc46979a949b68618233a371a82097cdf6eadb614888f29",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-174143.json",
+      "size": 13805,
+      "sha256": "537a428211a90799431e0aa4844aea2941d6846ae9b9224746f8b795f8f01082",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-174154.json",
+      "size": 10254,
+      "sha256": "41c3b6a839fc77fc5ad6479cb0b578bb4f2d96653ac1863fbb28d04b135fa6a3",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-174178.json",
+      "size": 12858,
+      "sha256": "559f9c2a92e1ee3bd0c6fb18722b13f187d4447a59f9871f971fae71501c59a8",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-174184.json",
+      "size": 10462,
+      "sha256": "0815a1fc42e76caf53bc7be83babf2e6c55280cfffbc2a1c69e4a18fec8b43a8",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-174490.json",
+      "size": 10425,
+      "sha256": "bb923f86f8c0f1f4ff9c76a50e3fe03c50c1ec166482d1dc6b43ad23900b5bc1",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-174495.json",
+      "size": 9693,
+      "sha256": "28e565dd4516c921be722822802b9da089ad7b20990fc9e946d183c00a6b3c39",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-176408.json",
+      "size": 15639,
+      "sha256": "328238179d5925f04646662df425bec5edf8e719b9ae4dc81a724d7218388daf",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-176409.json",
+      "size": 11510,
+      "sha256": "c2e059980e8aebd5a4cfa129d630230a73aba6ba5413768b6f615a3e08ccaae9",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-176814.json",
+      "size": 8513,
+      "sha256": "a0b0fc570b8fb9eb6552a5e976552dce089ea48c6dc40198912803d3b78900b8",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-176974.json",
+      "size": 8014,
+      "sha256": "cdc385f603a086c5f3bcb0d41aad50aa413ff83b714eb5d7613ae858d491f8ba",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-179409.json",
+      "size": 9921,
+      "sha256": "47c8c832aedf1cca71981f2ad348da1af07b0421be241b3bb6fed8dc5c279980",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-179419.json",
+      "size": 8231,
+      "sha256": "b712faf4b763100474ba950b6e898324f4d6c263d9286cb8abe54999d8b4319e",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-180534.json",
+      "size": 10609,
+      "sha256": "ac305345f1ce64469231487b7a35bd048d7c7b7c481567cf4f375fa3fcc57df0",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-180585.json",
+      "size": 11020,
+      "sha256": "de5c4bbdba789c9a22040b8399ac33553d9970fd2f6c5a51f6384246536a7d0a",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-187577.json",
+      "size": 13942,
+      "sha256": "a36dd4792409fffb9ccdfd7f877d44f0336d8163e0fab5767f74e15beecf1f99",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-189451.json",
+      "size": 19313,
+      "sha256": "eaf8df4f0469d9dd9356af3fd7f33fca44bf4c449a9397caf89cd11e0a56597d",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-189483.json",
+      "size": 16555,
+      "sha256": "f542ceb7139af23a39c98d0263003c45200aa31713894035f0b4509eb0c886d9",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-190873.json",
+      "size": 8353,
+      "sha256": "db40c66c13ad2588a49afec089610b45299eaa1cbd4842e955a3642dd2ad8e3d",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-193639.json",
+      "size": 6117,
+      "sha256": "d86ec11c16971678d7111c7dbdf4515be9095767fda5f40abad535716c514d81",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-195253.json",
+      "size": 13750,
+      "sha256": "30c8209bed05529979cfc3e3aa5420f5a40c7eca2c1e73ab1e0ae7b7395331dc",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-196025.json",
+      "size": 7485,
+      "sha256": "06957826d80e7d055351ff01fec1cc490da3b46dcaccad3de59747a8a233402e",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-1963640.json",
+      "size": 11541,
+      "sha256": "8e9e1d9b92398fbe9042a69782b71cde5cf6b997b0b6e45ed5a76a6625cc2100",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-198693.json",
+      "size": 7837,
+      "sha256": "74c1943fff9a4f54e47df45ff81cdd4fba87890c4d0e1250ce584ea418542006",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-198933.json",
+      "size": 26231,
+      "sha256": "b6a8509e3aeab2862a3d154cd95aa3d89b056bc8372bb747364589923b43d3c3",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-199992.json",
+      "size": 10694,
+      "sha256": "a263a4b566d2ccf3ec5b3366f51f9d88561cce110021d3e02366ec7ccb4acc5c",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-202131.json",
+      "size": 14799,
+      "sha256": "33e30090e7541350f686a7a722693fb80c028b20c3a94de46979821b870ca2db",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-2022090.json",
+      "size": 18276,
+      "sha256": "7a5db0c074532fc12af9beba4030e0a100d36807fbeaeb71718d269efb3ad975",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-2022377.json",
+      "size": 25654,
+      "sha256": "0a2fee899d99541f265538981b1d051171371cd3f0d2b22dc1269eb506173817",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-202733.json",
+      "size": 23702,
+      "sha256": "a69e45f13c7eecdb0b1b2f3803181f5f2af5bdd3aabd277a16a0b21f271d71c0",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-2029480.json",
+      "size": 10825,
+      "sha256": "230bc8b329663d1a34d48d3b206df26c176c9a053aa3c51be01b23d5e1261134",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-2029481.json",
+      "size": 7976,
+      "sha256": "710b7d818677994f5269be7e92c12b7deef5957f598ce928ec483394e6d91889",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-2029482.json",
+      "size": 18879,
+      "sha256": "415e03beb9dc33c0d652b47817c1fc45df505b1a2b51d7a27d4d3feff2220247",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-2029485.json",
+      "size": 13802,
+      "sha256": "fda7e8fa8a17ce91a9555c4d2e9d917df0f8aff8fb138eaead4806f1b3f01a8b",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-203615.json",
+      "size": 19054,
+      "sha256": "5653d710efc0a53547261f7bff38e60bb2df760143aedcda33940d2db244dd11",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-204174.json",
+      "size": 11536,
+      "sha256": "56ce183f8a8f40b1402a8ef734afd112ce7bc072ff610ac6b8e11338b830125e",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-205043.json",
+      "size": 6726,
+      "sha256": "0e37c1f6807d57ab7d725ffe44186ee9a7578b39bcce13af0c2df9c58149c8bd",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-209543.json",
+      "size": 7619,
+      "sha256": "c299376b24539e3de71958c2df0529546f919a91adac4fbf70e41a522677381b",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-209560.json",
+      "size": 7632,
+      "sha256": "02c41c3604ee5139abe7e1ac29caf3b26888cdae751aad8fc850a66fe8dfbadc",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-210991.json",
+      "size": 8771,
+      "sha256": "065e1b85a3c74ced676e58b56747f7e7c6afea599405e62747e74a4ca0402451",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-211733.json",
+      "size": 4196,
+      "sha256": "00fc4b8c9bbc95cc5e33b8fce014aa599f8fb85b337388be5f51f8f2e04b1acc",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-216083.json",
+      "size": 31587,
+      "sha256": "2fd9ad2a52871bcd7a0369ba11219f8c76b7ffaa8f5f1f9aaf95c1ff355071ca",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-2168880.json",
+      "size": 14440,
+      "sha256": "4006fdc1859c5f08ade926ed2f58d18c9f05e9fd2c8ab45866282034be896530",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-2173782.json",
+      "size": 11825,
+      "sha256": "8de36c8b358049270c6346e80aa77230b56950790a14619c38dcce327929f47c",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-2173788.json",
+      "size": 33219,
+      "sha256": "91b0db9aa37fe0c44a6e079309256aa49778fea8285d2a0a23aae6351cc380fa",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-2173793.json",
+      "size": 10904,
+      "sha256": "8b44bc2605bd2f8c019e62c4a6d45117fce9d6be5aff58ab12e2ddb447ed1e0f",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-2173795.json",
+      "size": 28421,
+      "sha256": "85e41ab98bb1a234bbce236fd3b5bf4b8ab8f49ff71e7a0c71c9db644309804a",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-2173796.json",
+      "size": 29235,
+      "sha256": "5414b16c7a3b9738c10d38c98d8104a2f01acb82dc8ecfe86cf5b3f11af1a333",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-2214320.json",
+      "size": 6286,
+      "sha256": "a7e9b5820be206a2e980ef70380766ab5935d0dac7b5c629377cdda63d1295d7",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-2243919.json",
+      "size": 15832,
+      "sha256": "2dc49b423b9bdc3f835a077f7e6a55401937798838ee78a63ccdca9dd5289a5b",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-2299718.json",
+      "size": 14360,
+      "sha256": "d6ba62197251a4c9546d6c2aea017eb12327ac855ca42d7689a2e665ce9b7e88",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-2426168.json",
+      "size": 21675,
+      "sha256": "91e85d7fa8da6124e2fd0dea41f86a25fa5b7156928fd242682e1cc6aa8ce281",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-2454202.json",
+      "size": 16554,
+      "sha256": "119a834a20237462a1311f6ebe2407885599c87d65af06a1a454b62fe0e1961a",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-2514853.json",
+      "size": 17481,
+      "sha256": "6b0ef1506ade1d7e4a8bfb46c4f75f3a5eeadd49b1b93817acad81d33405c085",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-2559585.json",
+      "size": 26399,
+      "sha256": "4728c231d793f095b59b422b990366c3343f0adc0ebe1ae7bdf57d47b532df03",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-264870.json",
+      "size": 10788,
+      "sha256": "72f872e3d81216fcd89f59d4dfd57c7b77b3415e7fd3b14a79a2b0f61f3f145a",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-2691230.json",
+      "size": 3969,
+      "sha256": "159b4efd2a7c8549f04478e52c97d19ff0ea48eb876ccf72bf1c1906af3124c3",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-2691232.json",
+      "size": 6327,
+      "sha256": "a92dd8e6ec60e46290114ddd75310aea03ac034f049deec6513209624b23f8e6",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-2730905.json",
+      "size": 14929,
+      "sha256": "80bb04a3db40148b24047363ceae0b18ca77c5bea8621ad9f77c3571ac828c7d",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-2871796.json",
+      "size": 20679,
+      "sha256": "2a23928cc4ccd265c936343f1364c97ed696d98aea10c5bc866833b5faeb60d5",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-2871809.json",
+      "size": 13408,
+      "sha256": "38d1ac5c0de4f599763a92b93e4fcaf4e643e96e923a8e5b2d069b1421e3558c",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-2871837.json",
+      "size": 16409,
+      "sha256": "004fa88176f075affb3731be30efbb761c8c7e96f92c00e964e2de13b0a5e334",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-2995383.json",
+      "size": 10513,
+      "sha256": "f9433134131619d475c6cbef3f452e670bc2987f8b31d48df70a2a727ea7a552",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-3000170.json",
+      "size": 13377,
+      "sha256": "7fd01fb3f2691fbdb30f8a1e0dde52f3e618d8257dcb2926d9c3e4306e6b2334",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-3000171.json",
+      "size": 10712,
+      "sha256": "30a2f3c02b52622dfe917f509763fdf4a3d643b727b8c01ed227a1568ebc34f6",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-3000178.json",
+      "size": 16966,
+      "sha256": "893dd5416d45ddb670e3ed46a69dd0c7972abf788f3c4d58af4b8aeaa9f60941",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-3000471.json",
+      "size": 10415,
+      "sha256": "b72d804e627da8fc748541815f3a1facdbe3d1bf616fb584c2dcb066a45b2f2d",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-3134975.json",
+      "size": 9727,
+      "sha256": "1ac8dde88cb7dd7c4889bcb36823b5b915a2aea2d9699fe835829cd2943a2b9b",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-3371511.json",
+      "size": 10711,
+      "sha256": "a3614b6732be25d8e50737d40e320e7b15166e4c4983ad2d8b839cd86066d023",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-3371568.json",
+      "size": 8988,
+      "sha256": "53d5f0066ac5f6865a8e5f9171976979057cb73095a1a3a476776f441932f74c",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-349425.json",
+      "size": 7711,
+      "sha256": "04b97f215c99c105aeb1eef3769547a3b2a8792356a4fff55dfdd820a83abd03",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-350562.json",
+      "size": 9995,
+      "sha256": "b6241efd3564c4066c53ff5e1bead948969db91af068a2abf269af77b105747b",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-351202.json",
+      "size": 12976,
+      "sha256": "9817aad96d8fdb7ce1f471323dcad7777593bdfd018406a750bfe9c28adb9227",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-372708.json",
+      "size": 6505,
+      "sha256": "4f1d6ae8446adb9fb5e12dedd63554934318c3923221bfa1ee8ece56d46f4bbd",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-381033.json",
+      "size": 12327,
+      "sha256": "7bc183bbc5085097f8bd97946814efe66d11d39bff263964839d732a97f3d41e",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-381038.json",
+      "size": 22429,
+      "sha256": "fe41e5f91d40e057bfd4399009ed943199d1de584714a2f6751c3b4c857c1aa9",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-381070.json",
+      "size": 12990,
+      "sha256": "97358b165a55a2b304c1b885143ffb152ae758dfd4e2731fbbd70220bf854e24",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-381183.json",
+      "size": 7627,
+      "sha256": "66b9f62eae4a1477773c40e318eb1610a3e1fc32f086a71abc01fc8798ceb781",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-390450.json",
+      "size": 4523,
+      "sha256": "616da5796dba92314e96fb8fd18508160dce462cee1e29ac7b6f1c7e656201a6",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-391160.json",
+      "size": 10811,
+      "sha256": "779a3ac6f0b7fbee5985c0243d5aaff1e0882c4dbfec802bd63fb4f19f448c40",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-3928662.json",
+      "size": 17895,
+      "sha256": "1d721fa9a72bad1053cd7131692f79e189b3039f4e32a20766b747e566babf1a",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-400685.json",
+      "size": 7783,
+      "sha256": "eb643c8cc77382ab7918153198a818a282fd0e05298019c2b9764d6ab12a8960",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-416572.json",
+      "size": 10648,
+      "sha256": "744183f2e16644ecacf08416b487894e4eb8ccaea2c92ffbffde78cbeb1722e8",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-427389.json",
+      "size": 7755,
+      "sha256": "2f6b0bfaaddbb817e763e0ac2fccb8b2a2fbe279c7fbce67fecd3659066927c9",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-429914.json",
+      "size": 11786,
+      "sha256": "2a1b21744a7654df9e061ed3b3d714afd97418267b567c40b4fe570d7ef1b508",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-429947.json",
+      "size": 10715,
+      "sha256": "7e67bddd6ec19b0d58510e74f43766ec57214734667e5ca34ab203b229cd13c5",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-432722.json",
+      "size": 7424,
+      "sha256": "3fc2ccca1b6ab0f20305bbeea1b84f52d5a32110f9c9ec05f6206f8943a0311b",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-446353.json",
+      "size": 9502,
+      "sha256": "44175de60f9e8c024f8ad264e7bf6cea95ba212452d5fecb22aaa365059a9227",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-450302.json",
+      "size": 14990,
+      "sha256": "1918108d2a31b47f66cf8d3400d445941309985766669b32f641fa87c4efd825",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-450321.json",
+      "size": 13465,
+      "sha256": "4c9fe559101484abdf7ef7a7e4940e835fabae8234e988415296c13c77e33fe0",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-450341.json",
+      "size": 11643,
+      "sha256": "41075918f07e6665aaccc0b0ef3a3c767a4d9b4a41d1cdc58b999496c66c41d7",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-450408.json",
+      "size": 12171,
+      "sha256": "2a1ada3c12eb16f853652004c03a80a320d49b0367f44583ab5f46da9c6f3e3d",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-450520.json",
+      "size": 12081,
+      "sha256": "7a12f84129f6314b200f5dfd966f3a7d8031bce520e6ae65df5c6691364383b8",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-450531.json",
+      "size": 12198,
+      "sha256": "da6c1aa36a37c16ded99fd32733a4a4fbc21aa6b054625b3fd881890eb96756c",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-450604.json",
+      "size": 9903,
+      "sha256": "5a6ba6656ec51ec35254e50a2bd57b232afaa20bfe4033c9c7b3af2d3140cadc",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-453276.json",
+      "size": 6843,
+      "sha256": "d0e38e4d1fb148e90ac44263d12b7d9f86566f1470d1b909ccf0fc223c02fa6a",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-4608870.json",
+      "size": 11734,
+      "sha256": "612ab24781653d1c3f9eb1b9d4628baf246da34988c4f1798de597895691dd6c",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-4641257.json",
+      "size": 11008,
+      "sha256": "53dfff6927ada71a2cd227e8c070fc330e25980d0c4a8c1d34ce647d4455b32c",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-4641258.json",
+      "size": 11905,
+      "sha256": "7031d9a2368ca687797e92a24de5387859f9457a026447be68c322cf85a319f9",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-4641265.json",
+      "size": 12001,
+      "sha256": "2d0f3e23069349663e69603fd333c28b68d8375a6ae7e76135300233bdb849a4",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5083625.json",
+      "size": 7049,
+      "sha256": "42549c968e7083a8b6c75ee74d723aaab36bc9f943f6bbdff9927dc58f9746e3",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5083632.json",
+      "size": 4272,
+      "sha256": "17b7229683b0dd00b4431d5f327cc8de5b514bd6aec399fe1821e1131efb9c2c",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5083636.json",
+      "size": 6532,
+      "sha256": "46ad99502c3b982436f210399539e4e1499e1a4d4018d230a3253cadd55dbf6e",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5205647.json",
+      "size": 8055,
+      "sha256": "67eaea92ce02555b0937ef1ed6cb452078b975268869d89e6e381d01eebd0592",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5250913.json",
+      "size": 9636,
+      "sha256": "990122a2d178a7010d90272e07bef5754bf0586dc69dfe274d412230a3d10b11",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5250924.json",
+      "size": 9621,
+      "sha256": "b16c483a240c2ede8e71a7506a1a0cfb6fdd3573d1024d42efbb260adb5ef854",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5260271.json",
+      "size": 5437,
+      "sha256": "ae939b00852a43dbb5a5db3f2680134d45eb2457449ec8a125ced716fa8c0535",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-532668.json",
+      "size": 12184,
+      "sha256": "20dc1254ea81413d06e7920812794eb0de23f3226b271486ca2b15368dc428d3",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5358346.json",
+      "size": 17338,
+      "sha256": "7d80d1e151053a34cf3a04f49e57ebcfb0451c5a301224678b3151fab901d5d8",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5362768.json",
+      "size": 6875,
+      "sha256": "99d48889d4fbe87aba42bca14a2176148b62fba8efb388c9df6dee63a851c3f5",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5387390.json",
+      "size": 5740,
+      "sha256": "e57e8a360dbc08ca2e0f15b3ca154c9ebfd0b84776e70bbd9e772ca35ca9286d",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5578749.json",
+      "size": 17863,
+      "sha256": "ca0900936927ff10787d2e44992187aee765068a2036b6ca1da932fe7c7a9cde",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5602358.json",
+      "size": 9889,
+      "sha256": "855b57bc3ea3a43153a7144f47eaad4eaa771b08fd51e501daaba6f397b6fe55",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5602498.json",
+      "size": 8383,
+      "sha256": "723fc3a8305e7cfc98bba982854fe92faab89f190c7db3900067e1b602da3317",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5603041.json",
+      "size": 9550,
+      "sha256": "18abd36e6a8a3614c4297c3a239498121b8a631e9a233d6793cd8b4e301e4569",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5607761.json",
+      "size": 11894,
+      "sha256": "283b8830757993547fb5156b8ae0e5f7c61722354875be8a00183baf875577e5",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5610780.json",
+      "size": 10000,
+      "sha256": "d25e206e7fda40831609b483a25bae152a713cef786a14425bbfc5d295be3095",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5610783.json",
+      "size": 5741,
+      "sha256": "aa1650dd5fe170bde5d43be897163ce8ade45e35f398ce465df0da0bc9cb607c",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5610785.json",
+      "size": 10027,
+      "sha256": "c5164d2fc5651d04c3fb5eda12f581c642acdacba288bbc5058dd99697cff488",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5625740.json",
+      "size": 19900,
+      "sha256": "4ede847492f2174098adef891e7c7d81b1efe803c324003a04d9aff32b460207",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5625900.json",
+      "size": 12029,
+      "sha256": "07886eacf73c483faba6a13c14bc15891a8665f73e70aecac9d7808bd6e73d19",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5627117.json",
+      "size": 13288,
+      "sha256": "25c72aa05daa75faaac4597d9d0c81bebabe07fd3e58fa8a42804399919d88f3",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5637815.json",
+      "size": 3897,
+      "sha256": "b9927d0a240d7dbe6ceaf8bfffa787dbc885e68f021f8ff181fc666bb965cfb9",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5655862.json",
+      "size": 15620,
+      "sha256": "66e39024e3ab7c1ef6ce847c08b25109ba38bcb0d850f74091c9c2140410f768",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5656121.json",
+      "size": 14113,
+      "sha256": "259120f4f8684afe2673d6e020ffc08d982aef4838d64d7d2bbd1b5e83e074c5",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5656169.json",
+      "size": 13011,
+      "sha256": "76afb634694beea1512ae02337310f0a01223c3ba0192a96c1a1afcd86b0d371",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5658442.json",
+      "size": 6384,
+      "sha256": "29f1ceeef1a4bdf3166811bb05fbba8bf047b46eaa0c6bb3b62fbf92e3428444",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5663213.json",
+      "size": 13234,
+      "sha256": "d51b532459f1d9a21126e509dbe941ccc05c674af694e3155f97ce786e6cdb94",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5668599.json",
+      "size": 19673,
+      "sha256": "2e6bc839e1d0b1f0c59f473a5b7824f6b398737bcbd12b6ec4bdef77d1629b10",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5675482.json",
+      "size": 18318,
+      "sha256": "214c0d57b044d90b8b9ea7da797e191113bb5da97b6b4fe1c304e9137d6be5e7",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5676590.json",
+      "size": 12995,
+      "sha256": "a6f6afbb86c34b58eef12a4c89763c052a77d185a6cb2558c771e4584e5b549d",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5678895.json",
+      "size": 7947,
+      "sha256": "6703ecddc072ba7bda424f7d178fea8dbd193c6daa5d68dffd1a853920c0c4bd",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5684264.json",
+      "size": 13953,
+      "sha256": "f7effda49afb583bd22969dbdc6ef0b7f255cf5f9f383a24a9101d41ce3589a6",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5689603.json",
+      "size": 11362,
+      "sha256": "34f8a935330a3b8eeaf6c262de7633af5f7439c33da12831211a81bacc9a3a52",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5689877.json",
+      "size": 8688,
+      "sha256": "a7f3bcce2d9976560a36307f1fa6bc72f3853820922008bc3308fbd36023e554",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5689901.json",
+      "size": 10090,
+      "sha256": "84185024b1fa8abbef85f482606d525d3fc118c2df9c80efb82e5e7b3ca8f4a7",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5690714.json",
+      "size": 6619,
+      "sha256": "e7828e75a377f5846937e03829dc35442c6954ddc10622d9a9b5ab419148bb40",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5696394.json",
+      "size": 12486,
+      "sha256": "896ab808f4f1902ac0b8c3c368ec75b8f9be671b10303d89f370903b73cc542a",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5696397.json",
+      "size": 10399,
+      "sha256": "bd8724f42f08cd4788643fddaa9ac435bcf9cd4d8952407be888a50cfa6ac9c9",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-5696399.json",
+      "size": 10344,
+      "sha256": "7af36a36ac8b3aa32feb79b2431d3663195ca4bbacb3c4641eb52401aec866a9",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-6781823.json",
+      "size": 17827,
+      "sha256": "4772b2dc3f2c9bb63d2200b297df413448c18dbc8cf033e0755854e586ba8da5",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-6785631.json",
+      "size": 11633,
+      "sha256": "4ec6a7a2d8523fbc77b9b9aed0f0bf39e97f4dbc0d69f488e213585f182b3bf4",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-6785807.json",
+      "size": 30768,
+      "sha256": "ac85405f4437acb8c55ca3c6009110f20edd7d4114ab807f16c6fa7bc1cf6bb6",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-6803157.json",
+      "size": 22826,
+      "sha256": "12fd8199fe02311865e1cafab6e7df2719636349329cf30bdddeccb18aa73d84",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-6803205.json",
+      "size": 22931,
+      "sha256": "821f059bbe30515f5bf9bbb26850897fa770b12c7bd90f97a74064372ccc4d45",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-6803529.json",
+      "size": 15162,
+      "sha256": "e3fe6c05d3916e3efb0040f4d103d67be367ae397bcb65fd680fb6c592b7233b",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-6804757.json",
+      "size": 36698,
+      "sha256": "e6dc2bb10fa9262961e10a09e2ab8bc10ac9c8a685292454a9009b3929daeeb9",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-6804760.json",
+      "size": 21415,
+      "sha256": "5b0eb135aafa2282a7c534db732a054a2410681c56f32ac5432ff44bea42edd3",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-6806834.json",
+      "size": 32766,
+      "sha256": "5abfef4ec4549788afda015a6d8e59e1d871d577f13a875471f32f21e5adcc7b",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-6807047.json",
+      "size": 16732,
+      "sha256": "18404aa8a0c46ffe175c527502a8c3e1b529fdc1fce4ffb3675d3d9742388125",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-68867.json",
+      "size": 17558,
+      "sha256": "1a5d8c7f04a232ed47acf93c71d1f924ea212f5c8025cc5a60bc893714d0686a",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-68949.json",
+      "size": 11035,
+      "sha256": "f530577abb5ebc30c261fc70bf2cfc8a5befbdea2bc4e0334097e1c9df4a7b62",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-69002.json",
+      "size": 7937,
+      "sha256": "2a84b01af1a19891db88e61094b798c0005b936f14b2d2e9a2ac9d100bfbbe1f",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-69017.json",
+      "size": 10604,
+      "sha256": "7146019f903c8b3def03ebf813fc38dc9f0740d87fd2add536969649af9fc603",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-69052.json",
+      "size": 9725,
+      "sha256": "e9788481edecab69f86ce4cfb1bb2443bb8d4f203e33289d7634a29ad7af95b5",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-69231.json",
+      "size": 14669,
+      "sha256": "5b8f1cc6e968d04392c8dc10ec19f1e84604d64bc417edfe232233b1f85041d6",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-69236.json",
+      "size": 6659,
+      "sha256": "83fcdfcf1ae59b2bc2d2471640e6d504a1485daf285af8982c35ce06dd817a48",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-69541.json",
+      "size": 15465,
+      "sha256": "2233b63fc6a5eaf4d8669b4548e6e5213a3bf323059cc928fee88dd09d0a5bf7",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-69613.json",
+      "size": 11111,
+      "sha256": "1f157324dfced1398cc6537cf7caff592ba52a62b5a0bf754ac7c7c44f7826eb",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-69615.json",
+      "size": 8766,
+      "sha256": "bc8cb03a55bc196cf9e1e305e64422eabe19abe567b7450cb39586d1ea463931",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-69656.json",
+      "size": 16986,
+      "sha256": "fecdd2c6783015de4e12b2b30ae4a739b39313036ec31052f402e987a4714b19",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-70221.json",
+      "size": 18054,
+      "sha256": "1fd09ad2849c7c25a68c915152759e5732b7c81dd7f8d1a9817c747e4b351691",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-72165.json",
+      "size": 9248,
+      "sha256": "b4a543f22d534b24f4df3aa8722f27e47528524de500d5cd47add27166fb429c",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-72172.json",
+      "size": 8080,
+      "sha256": "b88a8159261b137ce719b3d1467b306abfab735a4c81b7e1854b620e8961b672",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-72187.json",
+      "size": 10686,
+      "sha256": "feb746c6e7485bff47e8a6adccd1338959833e5210eff57e184f50401095ed52",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-72662.json",
+      "size": 12360,
+      "sha256": "5e75dae272185e409dc3dcd51349f106b906e0a3331f59b1571a4f5dd33c2e5a",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-73728.json",
+      "size": 7044,
+      "sha256": "ddae57cf9bf0824653fd743cf1e813fc039682fe90c98964d424b68cbb6eec00",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-73817.json",
+      "size": 19036,
+      "sha256": "a206bd80569b5465c2e31c61824eadf59df4c8ba45b467b42d3ddadd44adb882",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-75035.json",
+      "size": 8962,
+      "sha256": "1ef55be248e1fc98189ee2ea41439c73e979cf7a808e0ea9443fa9763772c74f",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-75815.json",
+      "size": 9857,
+      "sha256": "9a82eeb3fc0d6273734e04008bded99a524b7e3c608cccc9c7b67391bc838d13",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-844456.json",
+      "size": 15212,
+      "sha256": "c68cb880de09203474751a04c9238b38834a663eddf214e9fc0ac99d59a76d97",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-879415.json",
+      "size": 9530,
+      "sha256": "7d8489a1323287a0795d98575b84f40289d97786b4b28a0ecc6e3047f04f0a62",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-8852135.json",
+      "size": 21180,
+      "sha256": "0e43463028ee54b4d85aa9ca4a0625fffb7a11a53e3775da50768b9c0f2b8545",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-8854050.json",
+      "size": 12615,
+      "sha256": "354e03051cc877273928635ee2f92e86f67b7b4be5236e25ac759d7ed1a270d2",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-8863795.json",
+      "size": 12172,
+      "sha256": "cb9fd2047b6f598eb632764d691b7b4293b9b4c0b2b5faaee8238fb20286f73d",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-8866427.json",
+      "size": 8862,
+      "sha256": "f2f0ac26d62f1a09e5fb02a0d0ceb707ecae0c8f3b8ba74e6051a9e7d1178d0d",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-8866652.json",
+      "size": 18090,
+      "sha256": "10b37a08999670ea6296031363b3dcd5cad6aa730d70c5e1941fe2675f5599b7",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-8866654.json",
+      "size": 19779,
+      "sha256": "a154425c9c43226abb73439d0966bcdced77b03d0045a78be22fecc7cd377fab",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-8866910.json",
+      "size": 19942,
+      "sha256": "f81470c4da70cc2ab66e9af6670d91364f62266cdc80b675e2724d784247df60",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-8874081.json",
+      "size": 9913,
+      "sha256": "28ef800d0bcee262c09e19e674e4a5baa15d20f65c92ea2626062050aec2af49",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-8875878.json",
+      "size": 10723,
+      "sha256": "e9f0e89efa5d233bf910f79883dc33b561b1b63f01fda0361e4e59d764a6f1f9",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-8876725.json",
+      "size": 11187,
+      "sha256": "2002bc4a5d52de6a9331722c31acc12e784ef960660b9b52112b34fd27a9fed5",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-8878159.json",
+      "size": 25250,
+      "sha256": "bbb3353ad7ffe5972ba9a376f614c96e21754210aedd38ba5064b753f47af8b1",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-8941858.json",
+      "size": 15233,
+      "sha256": "c5ec8886958511ee73e4704f4946777bcb55a76c007fc0e7e29020c1c33dde09",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-8948216.json",
+      "size": 18227,
+      "sha256": "7330d2d4cc0d798444e7bdf1493087581b3f8d5f77800ddc47f3dd2dc455fc26",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-8948751.json",
+      "size": 17831,
+      "sha256": "506c1228f136c13ccb6235a63dab98c3c44b9de556271176c755863f4f119429",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-8949613.json",
+      "size": 10256,
+      "sha256": "2cd4976256cd3502b65c6dbdaccf1a0c919ad4cbf13beca56dd46d272bac632d",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-8950505.json",
+      "size": 17831,
+      "sha256": "b60668e236ff7c00d0f24d1894f5a8d8a651270ed5ecae96c82cb8558d8287f4",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-8963888.json",
+      "size": 7435,
+      "sha256": "5c050839bea67a8427a38bc159441bf5d887fc2a29dd223a36d2fa89cdc6db1f",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-8964058.json",
+      "size": 15065,
+      "sha256": "c2fd8953edb7f758fed50dc0a6adb12fafa364ae8536283c125d96a284edd816",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-901042.json",
+      "size": 9505,
+      "sha256": "2b83f0a100e11c3056c9c59c1899771b2deb84a48e049e18e951971f8a86513e",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9013418.json",
+      "size": 8435,
+      "sha256": "ebb4184a962e9ee32a7e7a4e232d747be89b7a3f7106b97a74bab97f8c637d10",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9013422.json",
+      "size": 7886,
+      "sha256": "c9fe2cf56b552232825ed7abc6d554395c37414881144cf13103fcb6010aef09",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9013507.json",
+      "size": 13193,
+      "sha256": "9872e60c087a2bfcd27f339547a2432cf073142466aa16fe3e285f4b4c6fd15a",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9013694.json",
+      "size": 21075,
+      "sha256": "f90d4a1045190dda0e41c72d791fe719007332044f058eaa6044a3ca4fe26fcc",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9013700.json",
+      "size": 11600,
+      "sha256": "d3574584b1b891762947d78674413a986777346ba6c7734de6bcdd4df9238863",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9013973.json",
+      "size": 17290,
+      "sha256": "97bf55b0795a7353061b36245dbae34287aa5ebbf71bb25c618a3c1e348b8690",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9014325.json",
+      "size": 10536,
+      "sha256": "c0541de3886bf2b506d71402de63a00b411c2c20cb796092b837219f35f1a008",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9018519.json",
+      "size": 45865,
+      "sha256": "0fe841681cb91d5417d5b05958294c73336e73ee68e05ad3760f982cefc38928",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-912631.json",
+      "size": 10654,
+      "sha256": "5a661828de74a4cd358066d8b339703ae430c6a564c3b4e0f0b95479465f774c",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-913709.json",
+      "size": 14165,
+      "sha256": "6a8cc4c556510e39c35e3f4d99f5bfef00b077440693f50ed15f790eac1de84d",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-917729.json",
+      "size": 11369,
+      "sha256": "48f80504a6efc76db729b08c82d16ab7fb9b28905c8c6babdc3f22ecf8735382",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-936440.json",
+      "size": 13598,
+      "sha256": "3a123a6a35e33966570d783130e1da4b99623fdc8043565b4c432d5bd54d6f52",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-936964.json",
+      "size": 16244,
+      "sha256": "9c63eae6464593ed77e52814143540f942cd3437e55b5d6147eae9d9ada36043",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-937039.json",
+      "size": 12321,
+      "sha256": "da6e736feb9cf5e95a15027ebb9cecac8d7ba6309d80af853865f632efab8212",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-937041.json",
+      "size": 8645,
+      "sha256": "dfd0988e48e3061a8e92fdf8d0f54c22c0af1f6f2f1b9496ee50b9ba5a0b0e9c",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-937042.json",
+      "size": 12172,
+      "sha256": "a3d86faae964d8931a8a03b936ce89e093e63793fbcd3a0e528120ba9b8e7f26",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-937072.json",
+      "size": 13452,
+      "sha256": "ab689d1681f976eba3129776b701b379fe83822a11b07ba0efb1d824a4e8aa9a",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9604323.json",
+      "size": 9042,
+      "sha256": "4dc8513a19b591cdca1262c38217ab93f8bd0ff31459672fcf56545c96510f72",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9613829.json",
+      "size": 11589,
+      "sha256": "5ec6afe0ad2a93883a4e0297164dde8f47278b2650851603701a13e72d140a78",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9614399.json",
+      "size": 13427,
+      "sha256": "7a69b6f7b1bd37cadc07ea5f5c0c85b7636ab79d0cad22f0112c60add6a36bbc",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9615710.json",
+      "size": 4913,
+      "sha256": "52b0770b761c617266a6013b36f9bf621cc25edd93128d463c11af9d31c67eb0",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9633012.json",
+      "size": 17368,
+      "sha256": "52c195d005443a14e601f6c3d7f5e1bda4c3b5757ebf854d0aafc4b5bef965f5",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9634285.json",
+      "size": 7701,
+      "sha256": "1246742bff3554fcf4549b106f2e18289c8898f53e5c017cbd8737240eb4e8b1",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9637687.json",
+      "size": 5191,
+      "sha256": "ff8bafbbe43754ea1d7f80b98a9f2793676f575e927e55dac59aaf83d2662a6a",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9638482.json",
+      "size": 11824,
+      "sha256": "671d58ba20afd14acefbe95d757916cc86d8bada2cbd2984f410e187be337dcf",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9638630.json",
+      "size": 7078,
+      "sha256": "2a09deac625144e5cd24cd7277f9f290ca6b2ed4e6631a515bda7778521ad409",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9645460.json",
+      "size": 13463,
+      "sha256": "821f6b6e56d4b854de0e8a745acf81ae3377c405e5ea54ffb8a1e4ab067ea23e",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9645723.json",
+      "size": 5824,
+      "sha256": "99902fe894883f76673673d87464531f88e818732f2dec90b6790b8e747bd0fb",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9648002.json",
+      "size": 15454,
+      "sha256": "070ef1f6a774e594bf9911a294992f6cfa632dcb000e255e8966495220364deb",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9664323.json",
+      "size": 13199,
+      "sha256": "61115c0b398d41106982a33165890adb45d8a7590239cb589f7128c6f97b79ce",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9664422.json",
+      "size": 15237,
+      "sha256": "540b6ab2043df50c185aa5b71325a5749debdc05c421a0667dae71d6f2a7784d",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9664565.json",
+      "size": 26181,
+      "sha256": "70a3e01ff5736f9dd71616a0e5b27547ab7116e03c32873c9edba4c924410503",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9664873.json",
+      "size": 11876,
+      "sha256": "1741f35d1b61a1a12ea74d443d0a7511d1f67d5961f9881a1758a733bd4fe312",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9665348.json",
+      "size": 16561,
+      "sha256": "80c85422631211b0aabac3c20092630dfd23e07a7135ddd40616c2a9acc99cd6",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9665686.json",
+      "size": 17334,
+      "sha256": "b89a24c3bb2389c90270849e15bec0e149c8b6a95add81d53b28d338ffcf9dd2",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9671793.json",
+      "size": 8600,
+      "sha256": "b3220cd5d200598b053c543a2ba26f5a54338c57cfd20a70ee6f55649af5a757",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9682385.json",
+      "size": 7829,
+      "sha256": "4ce5b8b8627cab1474dd81a76eca8e5d70264781d03f48c3cc135e54bf3ce252",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9700645.json",
+      "size": 4863,
+      "sha256": "193b0bfe60838eb08b893aca395ed6954a890a308dbe2a90243c1424ba61dc43",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9705462.json",
+      "size": 14684,
+      "sha256": "03842df960a4c4330dcb8b0b7dfa8ccdfbef867860e3e6404a40daf384d202c2",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9706369.json",
+      "size": 7926,
+      "sha256": "050900f3420000a395d4eaca13b7428538749b808b5a5c672ed1654b8aebcf8a",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9706574.json",
+      "size": 6284,
+      "sha256": "ec4e0d315856c243efcd5993a8e59577c218dc63c60d8659eef81f38b002c598",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9707564.json",
+      "size": 19415,
+      "sha256": "7669dfb4f505a2f1bd1372e04e43ed2ab46330f030b2ec38ebacef124c02ce87",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9708530.json",
+      "size": 9859,
+      "sha256": "42c76596b4d49960fd4ab7c43884783f6191ee3e7f2f46b5869bd3204054a470",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9711097.json",
+      "size": 16960,
+      "sha256": "a108c69224d93f1b936b60e3bd9182aa663423ae8c318febe9e93af092f18329",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9711123.json",
+      "size": 13382,
+      "sha256": "f8b68e374db922d7613513379a24d13fcd1b52e3992abe9cc526aa7cef739737",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9734009.json",
+      "size": 5359,
+      "sha256": "eb3320e29bea979a053f7fdc9a80e8a7b2c16978c017606637e082460cac77e5",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-975110.json",
+      "size": 13287,
+      "sha256": "c65bd35ff669aa31c36653822828e18895300c4156e376ca21438273d3ddfe9e",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-975144.json",
+      "size": 12419,
+      "sha256": "811aaf35c112f3d06f4153c45b5eefedbc8068e38c8f2e643798b55503aa0079",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-975163.json",
+      "size": 12359,
+      "sha256": "71aa05c0859ea6c4880bebe51fedf5796ca2b182eaafb4d65d9a436d3dd6682f",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-975578.json",
+      "size": 9034,
+      "sha256": "54005bd1a020729bed98246c11b51ef74077d2ff77aa6ecb8ee10792f8018ee7",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9757110.json",
+      "size": 19077,
+      "sha256": "329642515b2b3c6bd982eaf0b6afb5184502457dafb1134ea1cd924aa8b4e9b5",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9758274.json",
+      "size": 12041,
+      "sha256": "a451ab6d0750882564ddbaf9780ac7b553a627b8ed58bd518df49ddf5cee67de",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9759194.json",
+      "size": 14626,
+      "sha256": "9c7338d48440705aee558d80ec893ef685d17e209926cf6b50d19aa8f0d650fe",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9762114.json",
+      "size": 12609,
+      "sha256": "5f648aade54a633ee28c93eee6b4dd855bb3f073a1ad2b49fd8add9b6fcf82d6",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9764265.json",
+      "size": 12081,
+      "sha256": "86456bc7e553ebd044e193e116037908aade9d59b0459c6317594f128d2dc457",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9764561.json",
+      "size": 9699,
+      "sha256": "0404b1e5257d3cc3fe4879e9943663f0a7173c29fc319c53ecdcd1fe1f97b483",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9764562.json",
+      "size": 9717,
+      "sha256": "676880c5dd38337a011fdc17232717d1c2c80d34f2d28f5e586a004801a47d31",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9766229.json",
+      "size": 15504,
+      "sha256": "da82eccf6814fea182a88382a81770be6b9828d9fad5594decee8d2dc8608fa1",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9768727.json",
+      "size": 25524,
+      "sha256": "021c4caa1d3a3e96ba4a71f29f5b7bb7eabf69091f96431cb1fa1bb70bffc391",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9770562.json",
+      "size": 28702,
+      "sha256": "13727bbc2f0988036c4978839aa5829d1b1b34efac17b58c0052bc9516a0520e",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-977068.json",
+      "size": 7580,
+      "sha256": "66b5671225f82bc7dfe77507c6f43c1f1544b039f9c2d98a2d0974f339477447",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9818030.json",
+      "size": 6138,
+      "sha256": "6026136b184b483eff2c79a1097d8c885a79ff3573727bfed74258849d3b8896",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9820865.json",
+      "size": 6672,
+      "sha256": "14f9c0fd4e321d615523ce8986e090bdaf8f0e9c7571ae28ec17fdc0beb30deb",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9828211.json",
+      "size": 4504,
+      "sha256": "cace94838eb6d76f9b3af94c983651489ba4f66f981ef1a94dbdf865a50cca9c",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-983170.json",
+      "size": 17023,
+      "sha256": "48266bbd0b9d5fb895a6b20acfd4a2cef7708569031fc45e6f7871a9437c4758",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-983695.json",
+      "size": 42924,
+      "sha256": "2fdceece9c8360992087e858fa82b16a059955e0fb90b914d2c1da8a7a65f11b",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-983705.json",
+      "size": 25439,
+      "sha256": "d428c4876ffc978a77e40fc442a3d7f932d66cf2d5a5df1cc78890141e4b0d55",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9856532.json",
+      "size": 14689,
+      "sha256": "5cde5e2af02f3278c7ec2ab97d0a754a5280c9f41ac572645c65dde9946a919e",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9860927.json",
+      "size": 25855,
+      "sha256": "656468b702f4f0f9f90ea884e25142f50c8ae3b30bf81670f1f4bec10a3d0025",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9861718.json",
+      "size": 9297,
+      "sha256": "d18735334e55a7b6f416fce951037e7d26cbd06146c21e54e169c68185c52cbf",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9912633.json",
+      "size": 14864,
+      "sha256": "44ba4a97fd4d737ab6d6f5e3fb2f6a0b374e3b471c517047e841b370eaf42b88",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9926550.json",
+      "size": 12508,
+      "sha256": "eead0a6a7359eab184e3e786061d64104775692c52b0dc1e0d3cb0239159f24a",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9927020.json",
+      "size": 7322,
+      "sha256": "aaf176a9807efb815a88a8bebaf2ce40ba4c5658ec7d9e433a0b1b6a19153d60",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9929356.json",
+      "size": 11177,
+      "sha256": "1a9b5bcfd1b6eecabd04ecece3c816a53ebd922abd28b8b8cde4a3e692a871f6",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9929491.json",
+      "size": 8795,
+      "sha256": "eb147a40edb32e0427d722426547aa0e6efeb8e4fd0575c3f2ee7cf672366bbb",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9931269.json",
+      "size": 9671,
+      "sha256": "577a08a904af7f60e05358aa16aa0e75b585c5b495261868d1c1f9df3d5d1b3c",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9931295.json",
+      "size": 9642,
+      "sha256": "265a8a43be64e029c0dd4cb244f9c80c166e4b5fe954fdcb071616b42c388bfb",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9932298.json",
+      "size": 12652,
+      "sha256": "83a2d09c91dc414727ed8ad8b14da15c0cc18d11d207f714793d3e3858ac1898",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9933937.json",
+      "size": 15106,
+      "sha256": "3f46a7b3ca326eb162a40c2c51d088cf330d461ba86a8956466f3ccd3834d7eb",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9933939.json",
+      "size": 15860,
+      "sha256": "b6d67d6b806e32654e0afbcd926be1784dd7057eeed0885250325691a65e7e2a",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9933946.json",
+      "size": 14368,
+      "sha256": "48f08bfc9c8a6a6b528f4f0f6368c178fd5356230500f9a193b54cd81518b8fe",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9933947.json",
+      "size": 10368,
+      "sha256": "b45346b3b340272588d914877f404312781ca2568462b78375bfa3f4da75fa0e",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9934037.json",
+      "size": 9041,
+      "sha256": "cb0093e6ff6cd3c254e4a3848ec968c3462e9ae7946b2863c4f72b50849a2d90",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9948001.json",
+      "size": 11783,
+      "sha256": "c14755778e8c11c2f120cadc94fbe2ac46f2acc40f0f32f387bd809e5c5e260e",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/R-HSA-9953170.json",
+      "size": 16835,
+      "sha256": "2a5dd4223f77dc6cddba36cb8528defd8d5d98b26a9d401724a67a8c8539749b",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/display_aliases.json",
+      "size": 342,
+      "sha256": "883b183cb8c9ca11f65b2f4cf4fe95c85ba643eaf459532ef761e6abd7b736fc",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/index.json",
+      "size": 120710,
+      "sha256": "f18e6c745cad1401e5d1098910677e295898839bb889b1711b9b1e2ad6e14f55",
+      "executable": false
+    },
+    {
+      "path": "runtime/biology_sources/xiaflex.xml",
+      "size": 250002,
+      "sha256": "5c8341c3e849cc2c5ef603975c3b593de6b5b2b1693faff1a99a3accff74ad40",
+      "executable": false
+    },
+    {
+      "path": "runtime/configs/SEC_FROZEN_METHOD.json",
+      "size": 4267,
+      "sha256": "f8119e5c94b666c99fc265c7c6447772ff452dd002d28053123b400a1264b666",
+      "executable": false
+    },
+    {
+      "path": "runtime/configs/frozen_physical_graph_spec.json",
+      "size": 1878,
+      "sha256": "347d8fe5a65eac187a3284506f1e0b9d81619e0af31302ec62be635eb9d91fdb",
+      "executable": false
+    },
+    {
+      "path": "runtime/configs/locked_SEC330_feature_manifest.csv",
+      "size": 155647,
+      "sha256": "dfcd9eb4fed6f94b601740077ac38aed8d1c115cca6dffab533aef66470be83c",
+      "executable": false
+    },
+    {
+      "path": "runtime/vendor/PLM/pathways/axis_membership.parquet",
+      "size": 77364,
+      "sha256": "51d0a65deeb821f2f099d4e8d00387159c670e89d70dd000326918a7beccb5f8",
+      "executable": false
+    },
+    {
+      "path": "runtime/vendor/PLM/pathways/drug_fda/ActionTypes_Lookup.txt",
+      "size": 2916,
+      "sha256": "6958952b336953914a099a85fbf2804a3c035de816098f17b5b8c857ad2b35f8",
+      "executable": false
+    },
+    {
+      "path": "runtime/vendor/PLM/pathways/drug_fda/ApplicationDocs.txt",
+      "size": 10937701,
+      "sha256": "79827f6adccd0fc5799bf04ad96e2014b0452cd46443ec5c2c950325de159d00",
+      "executable": false
+    },
+    {
+      "path": "runtime/vendor/PLM/pathways/drug_fda/Applications.txt",
+      "size": 772930,
+      "sha256": "df829721bbf3fe8d6e75d4244de9ffb78c75d4f77ec06f19b4119993ab79519d",
+      "executable": false
+    },
+    {
+      "path": "runtime/vendor/PLM/pathways/drug_fda/ApplicationsDocsType_Lookup.txt",
+      "size": 1795,
+      "sha256": "7825896648cb3798efc4823792223f818e5dab396a2eed7e3e04c1c78825547f",
+      "executable": false
+    },
+    {
+      "path": "runtime/vendor/PLM/pathways/drug_fda/Join_Submission_ActionTypes_Lookup.txt",
+      "size": 6840094,
+      "sha256": "d7e18f0e2ecf89d4ca2bcf085ef3938549c4043a5c2565a77eb1a8006fdcb54b",
+      "executable": false
+    },
+    {
+      "path": "runtime/vendor/PLM/pathways/drug_fda/MarketingStatus.txt",
+      "size": 724634,
+      "sha256": "334f6b9f54269547dc84639d43c6310c411fc0eb68ceaa22722d3e40ee126e60",
+      "executable": false
+    },
+    {
+      "path": "runtime/vendor/PLM/pathways/drug_fda/MarketingStatus_Lookup.txt",
+      "size": 160,
+      "sha256": "97999fe0d679c81d56669c365d1ff579065368835a68f1f92098e602cb3b0d60",
+      "executable": false
+    },
+    {
+      "path": "runtime/vendor/PLM/pathways/drug_fda/Products.txt",
+      "size": 4582642,
+      "sha256": "c6458258be7db3ba82af2a107aa17b808cb9e0ed78f066c0cd549e4b34600bbc",
+      "executable": false
+    },
+    {
+      "path": "runtime/vendor/PLM/pathways/drug_fda/PubChemAnnotations_DrugsFDA_FDA-Approved-Drugs-Compound.json",
+      "size": 1497765,
+      "sha256": "f2a80a3eab5fd2421201f0f7a39a5843e4987751376ad6e9dddad082e114a2f8",
+      "executable": false
+    },
+    {
+      "path": "runtime/vendor/PLM/pathways/drug_fda/PubChemAnnotations_DrugsFDA_Human-Drugs-Compound.json",
+      "size": 1541922,
+      "sha256": "c8c58f7d3745cd39ced0ce80d872fe768fdd099252e951106971f2232f24769a",
+      "executable": false
+    },
+    {
+      "path": "runtime/vendor/PLM/pathways/drug_fda/SubmissionClass_Lookup.txt",
+      "size": 1305,
+      "sha256": "cc136b40fa73c8167905b96e381df886ac82ff7f7d29542d34a1a4859523bfd1",
+      "executable": false
+    },
+    {
+      "path": "runtime/vendor/PLM/pathways/drug_fda/SubmissionPropertyType.txt",
+      "size": 9034364,
+      "sha256": "c7b7133359efd70e79a552e5bedda26d566a9d9982eb1b987fad3bf459331645",
+      "executable": false
+    },
+    {
+      "path": "runtime/vendor/PLM/pathways/drug_fda/Submissions.txt",
+      "size": 9250737,
+      "sha256": "044194e60ba4a62f53224a89b64dd83cb87377ef07a9540ea04c9d4e69a10071",
+      "executable": false
+    },
+    {
+      "path": "runtime/vendor/PLM/pathways/drug_fda/TE.txt",
+      "size": 445240,
+      "sha256": "1a32995b5dc2f07145a42ba404ea1c88065dce5c955a781e4c886ee3f2567926",
+      "executable": false
+    },
+    {
+      "path": "runtime/vendor/PLM/pathways/edge_role_features.parquet",
+      "size": 10726029,
+      "sha256": "a1543ae575575f718c5a97365d3470d847f1b0fd107216ab72d5eaad7f804b6f",
+      "executable": false
+    },
+    {
+      "path": "runtime/vendor/PLM/pathways/gene_roles.parquet",
+      "size": 530667,
+      "sha256": "d9b4ad33b6a3e4ed1a784fea23189371ebf97891b6f6a6e1f1c10ef5fdb86a17",
+      "executable": false
+    },
+    {
+      "path": "runtime/vendor/PLM/pathways/omnipath_lr_pairs.parquet",
+      "size": 30653,
+      "sha256": "bfa21c382660e4a70bcb9bf3f6bc7f5c71f0fa6a95b3ed968ac3cf3d45b60c9b",
+      "executable": false
+    },
+    {
+      "path": "runtime/vendor/PLM/pathways/omnipath_webservice_interactions__latest.tsv",
+      "size": 925116343,
+      "sha256": "08042688d3b27bdbff3ca3a1a9f97434ffb8bfdca62a8e81500a6c4e4a4fc3e5",
+      "executable": false
+    },
+    {
+      "path": "runtime/vendor/PLM/pathways/omnipath_webservice_intercell__latest.tsv",
+      "size": 55427472,
+      "sha256": "e84029bb536360c26050792529bb6e6f0880dc39fc20a912412f1db6512324a6",
+      "executable": false
+    },
+    {
+      "path": "runtime/vendor/PLM/pathways/term2axis_map.parquet",
+      "size": 77883,
+      "sha256": "67a5b701479fd789f86a5d09efe67be8f46d2cf92948f4af8295b0d200a6b73e",
+      "executable": false
+    },
+    {
+      "path": "runtime/vendor/PLM/pathways/term_gene_set.parquet",
+      "size": 582198,
+      "sha256": "4b4a0103195adf3abdb75bab1fca57595265e11a5ad40301e1f70438043a5c6e",
+      "executable": false
+    },
+    {
+      "path": "runtime/vendor/PLM/pathways/term_graph_edges.parquet",
+      "size": 6251248,
+      "sha256": "69d0a59fd57479cf2e0e724eb1f2edfb7ce082f60c49dc5e2ed8b23f6122f899",
+      "executable": false
+    },
+    {
+      "path": "runtime/vendor/PLM/pathways/term_hierarchy.parquet",
+      "size": 22530,
+      "sha256": "6777fd109e596c498285a5c3f565320949fc3cd6f6d8d67ba4466c1a84235a99",
+      "executable": false
+    },
+    {
+      "path": "runtime/vendor/PLM/pathways/term_role_vectors.parquet",
+      "size": 272301,
+      "sha256": "6be8c9fc8078456cffc47453af4fa4b77a9c0c8c4d6480074a75fde849731705",
+      "executable": false
+    },
+    {
+      "path": "runtime/vendor/PLM/pathways/term_store_hash.txt",
+      "size": 41,
+      "sha256": "0f401ef4fbb7e6207c8157368552a558d9a2365915a6a4736374b6ed06eb6246",
+      "executable": false
+    },
+    {
+      "path": "runtime/vendor/PLM/pathways/term_table.parquet",
+      "size": 380304,
+      "sha256": "b0367295208919dddbc3a79e17df9e105a6231d2b31dc472f330e3ed7866b55b",
+      "executable": false
+    },
+    {
+      "path": "runtime/vendor/PLM/pathways/omnipath_edges.parquet",
+      "sha256": "539275f125a2a5522b948b855878f46bb27227cd9acee60f76bccb95986e1bec",
+      "size": 16918289,
+      "executable": false
+    },
+    {
+      "path": "runtime/configs/cohort_associations.csv",
+      "executable": false,
+      "size": 11858191,
+      "sha256": "87ecab10de560afc45ac23f0d6acf102a4be7b3f7bb3799878157d86bf208d4c"
+    },
+    {
+      "path": "runtime/configs/PCEP_names.csv",
+      "executable": false,
+      "size": 861,
+      "sha256": "f27d72f327b5e371e292b708e61ee97f78892bfcff57540a78770b8b1106c85d"
+    },
+    {
+      "path": "runtime/configs/cohort_pathways.csv",
+      "executable": false,
+      "size": 20943,
+      "sha256": "7ea34751d80c1dd809b6891aad55638f1e52b018a38ec19f1dccc55b8b1f89b3"
+    }
+  ],
+  "patient_data_included": false,
+  "training_identifiers_included": false,
+  "third_party_licenses": "Upstream models are provisioned from official repositories by each recipient. CONCH weights are not redistributed. Vendor source notices are retained.",
+  "numerical_models_refitted": true,
+  "serving_checkpoint_note": "Joint GFT epoch 78. Single GigaPath 1536 input. 708 ST and 696 Bulk supported targets.",
+  "third_party_pretrained_weights_included": false,
+  "external_models": [
+    {
+      "repo_id": "MahmoodLab/conch",
+      "revision": "f9ca9f877171a28ade80228fb195ac5d79003357",
+      "gated": true,
+      "access_url": "https://huggingface.co/MahmoodLab/CONCH"
+    },
+    {
+      "repo_id": "prov-gigapath/prov-gigapath",
+      "revision": "64f9e26c15019f2d4f6d9113c6822f88bb16b01b",
+      "gated": true,
+      "access_url": "https://huggingface.co/prov-gigapath/prov-gigapath"
+    },
+    {
+      "repo_id": "Qwen/Qwen2.5-14B-Instruct",
+      "revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+      "gated": false,
+      "access_url": "https://huggingface.co/Qwen/Qwen2.5-14B-Instruct"
+    }
+  ],
+  "validation_scope": {
+    "pathway_predictor": "Development comparison only, B QC50. Training ST179 Bulk3279, historical validation ST31 Bulk364.",
+    "downstream": "Eight PCEPs and 330 spatial descriptors. Model evaluation uses the selected five-fold splits. Research use only. Scores are uncalibrated.",
+    "atlas": "Exploratory composites. ST marker weights derived from a separate reference dataset. No IHC validation for this predictor."
+  }
+}

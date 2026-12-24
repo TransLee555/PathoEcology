@@ -1,0 +1,729 @@
+term_id	term_name
+HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION	HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION
+HALLMARK_IL6_JAK_STAT3_SIGNALING	HALLMARK_IL6_JAK_STAT3_SIGNALING
+HALLMARK_INFLAMMATORY_RESPONSE	HALLMARK_INFLAMMATORY_RESPONSE
+HALLMARK_MYC_TARGETS_V1	HALLMARK_MYC_TARGETS_V1
+HALLMARK_ANGIOGENESIS	HALLMARK_ANGIOGENESIS
+HALLMARK_MTORC1_SIGNALING	HALLMARK_MTORC1_SIGNALING
+HALLMARK_APOPTOSIS	HALLMARK_APOPTOSIS
+HALLMARK_TNFA_SIGNALING_VIA_NFKB	HALLMARK_TNFA_SIGNALING_VIA_NFKB
+HALLMARK_HYPOXIA	HALLMARK_HYPOXIA
+HALLMARK_KRAS_SIGNALING_UP	HALLMARK_KRAS_SIGNALING_UP
+KEGG_TGF_BETA_SIGNALING_PATHWAY	KEGG_TGF_BETA_SIGNALING_PATHWAY
+KEGG_JAK_STAT_SIGNALING_PATHWAY	KEGG_JAK_STAT_SIGNALING_PATHWAY
+HALLMARK_E2F_TARGETS	HALLMARK_E2F_TARGETS
+HALLMARK_G2M_CHECKPOINT	HALLMARK_G2M_CHECKPOINT
+HALLMARK_P53_PATHWAY	HALLMARK_P53_PATHWAY
+HALLMARK_WNT_BETA_CATENIN_SIGNALING	HALLMARK_WNT_BETA_CATENIN_SIGNALING
+KEGG_ECM_RECEPTOR_INTERACTION	KEGG_ECM_RECEPTOR_INTERACTION
+KEGG_CELL_CYCLE	KEGG_CELL_CYCLE
+KEGG_P53_SIGNALING_PATHWAY	KEGG_P53_SIGNALING_PATHWAY
+Classical antibody-mediated complement activation	Classical antibody-mediated complement activation
+FCGR activation	FCGR activation
+Alpha-defensins	Alpha-defensins
+CD22 mediated BCR regulation	CD22 mediated BCR regulation
+Creation of C4 and C2 activators	Creation of C4 and C2 activators
+Role of phospholipids in phagocytosis	Role of phospholipids in phagocytosis
+Role of LAT2/NTAL/LAB on calcium mobilization	Role of LAT2/NTAL/LAB on calcium mobilization
+Initial triggering of complement	Initial triggering of complement
+Scavenging of heme from plasma	Scavenging of heme from plasma
+GO:0016064	immunoglobulin mediated immune response
+FCERI mediated MAPK activation	FCERI mediated MAPK activation
+GO:1901740	negative regulation of myoblast fusion
+FCGR3A-mediated IL10 synthesis	FCGR3A-mediated IL10 synthesis
+FCERI mediated Ca+2 mobilization	FCERI mediated Ca+2 mobilization
+GO:0002181	cytoplasmic translation
+GO:0050853	B cell receptor signaling pathway
+FCGR3A-mediated phagocytosis	FCGR3A-mediated phagocytosis
+Antigen activates B Cell Receptor (BCR) leading to generation of second messengers	Antigen activates B Cell Receptor (BCR) leading to generation of second messengers
+Regulation of actin dynamics for phagocytic cup formation	Regulation of actin dynamics for phagocytic cup formation
+L13a-mediated translational silencing of Ceruloplasmin expression	L13a-mediated translational silencing of Ceruloplasmin expression
+Response of EIF2AK4 (GCN2) to amino acid deficiency	Response of EIF2AK4 (GCN2) to amino acid deficiency
+Activation of the mRNA upon binding of the cap-binding complex and eIFs, and subsequent binding to 43S	Activation of the mRNA upon binding of the cap-binding complex and eIFs, and subsequent binding to 43S
+GO:0050832	defense response to fungus
+Fcgamma receptor (FCGR) dependent phagocytosis	Fcgamma receptor (FCGR) dependent phagocytosis
+GO:0002477	antigen processing and presentation of exogenous peptide antigen via MHC class Ib
+FCERI mediated NF-kB activation	FCERI mediated NF-kB activation
+Regulation of Complement cascade	Regulation of Complement cascade
+GO:0006123	mitochondrial electron transport, cytochrome c to oxygen
+Binding and Uptake of Ligands by Scavenger Receptors	Binding and Uptake of Ligands by Scavenger Receptors
+KEGG_MEDICUS_REFERENCE_ANTIGEN_PROCESSING_AND_PRESENTATION_BY_MHC_CLASS_I_MOLECULES	KEGG_MEDICUS_REFERENCE_ANTIGEN_PROCESSING_AND_PRESENTATION_BY_MHC_CLASS_I_MOLECULES
+GO:0043589	skin morphogenesis
+Complement cascade	Complement cascade
+GO:0019941	modification-dependent protein catabolic process
+GO:0002715	regulation of natural killer cell mediated immunity
+Signaling by the B Cell Receptor (BCR)	Signaling by the B Cell Receptor (BCR)
+GO:0045333	cellular respiration
+Regulation of MITF-M-dependent genes involved in extracellular matrix, focal adhesion and epithelial-to-mesenchymal transition	Regulation of MITF-M-dependent genes involved in extracellular matrix, focal adhesion and epithelial-to-mesenchymal transition
+Defensins	Defensins
+Nef mediated downregulation of MHC class I complex cell surface expression	Nef mediated downregulation of MHC class I complex cell surface expression
+Fc epsilon receptor (FCERI) signaling	Fc epsilon receptor (FCERI) signaling
+TGF-beta receptor signaling in EMT (epithelial to mesenchymal transition)	TGF-beta receptor signaling in EMT (epithelial to mesenchymal transition)
+Endosomal/Vacuolar pathway	Endosomal/Vacuolar pathway
+Formation of annular gap junctions	Formation of annular gap junctions
+Gap junction degradation	Gap junction degradation
+Platelet Adhesion to exposed collagen	Platelet Adhesion to exposed collagen
+GO:0002523	leukocyte migration involved in inflammatory response
+Syndecan interactions	Syndecan interactions
+GO:0032964	collagen biosynthetic process
+Cell-extracellular matrix interactions	Cell-extracellular matrix interactions
+Fibronectin matrix formation	Fibronectin matrix formation
+GO:0106015	negative regulation of inflammatory response to wounding
+Pexophagy	Pexophagy
+GO:0002768	immune response-regulating cell surface receptor signaling pathway
+GO:1900026	positive regulation of substrate adhesion-dependent cell spreading
+GO:0002474	antigen processing and presentation of peptide antigen via MHC class I
+Regulation of innate immune responses to cytosolic DNA	Regulation of innate immune responses to cytosolic DNA
+Cellular response to hypoxia	Cellular response to hypoxia
+GO:0006958	complement activation, classical pathway
+GO:0002544	chronic inflammatory response
+Regulation of mitotic cell cycle	Regulation of mitotic cell cycle
+Regulation of BACH1 activity	Regulation of BACH1 activity
+GO:0061844	antimicrobial humoral immune response mediated by antimicrobial peptide
+GO:0055093	response to hyperoxia
+GO:0048147	negative regulation of fibroblast proliferation
+GO:0044344	cellular response to fibroblast growth factor stimulus
+GO:0050777	negative regulation of immune response
+Crosslinking of collagen fibrils	Crosslinking of collagen fibrils
+GO:0035456	response to interferon-beta
+GO:0035455	response to interferon-alpha
+GO:0071357	cellular response to type I interferon
+GO:0048146	positive regulation of fibroblast proliferation
+GO:0010718	positive regulation of epithelial to mesenchymal transition
+GO:0010762	regulation of fibroblast migration
+GO:1990776	response to angiotensin
+GO:0009314	response to radiation
+GO:1902807	negative regulation of cell cycle G1/S phase transition
+Cell surface interactions at the vascular wall	Cell surface interactions at the vascular wall
+Scavenging by Class A Receptors	Scavenging by Class A Receptors
+GO:0006414	translational elongation
+Immunoregulatory interactions between a Lymphoid and a non-Lymphoid cell	Immunoregulatory interactions between a Lymphoid and a non-Lymphoid cell
+GO:0019731	antibacterial humoral response
+GO:0034121	regulation of toll-like receptor signaling pathway
+MAP3K8 (TPL2)-dependent MAPK1/3 activation	MAP3K8 (TPL2)-dependent MAPK1/3 activation
+GO:0050830	defense response to Gram-positive bacterium
+Folding of actin by CCT/TriC	Folding of actin by CCT/TriC
+Collagen chain trimerization	Collagen chain trimerization
+HALLMARK_MYC_TARGETS_V2	HALLMARK_MYC_TARGETS_V2
+GO:0071492	cellular response to UV-A
+HALLMARK_UV_RESPONSE_DN	HALLMARK_UV_RESPONSE_DN
+HALLMARK_UNFOLDED_PROTEIN_RESPONSE	HALLMARK_UNFOLDED_PROTEIN_RESPONSE
+Assembly of collagen fibrils and other multimeric structures	Assembly of collagen fibrils and other multimeric structures
+GO:0050829	defense response to Gram-negative bacterium
+Downregulation of TGF-beta receptor signaling	Downregulation of TGF-beta receptor signaling
+Regulation of Apoptosis	Regulation of Apoptosis
+Collagen degradation	Collagen degradation
+GO:0042542	response to hydrogen peroxide
+Anchoring fibril formation	Anchoring fibril formation
+FBXL7 down-regulates AURKA during mitotic entry and in early mitosis	FBXL7 down-regulates AURKA during mitotic entry and in early mitosis
+Collagen biosynthesis and modifying enzymes	Collagen biosynthesis and modifying enzymes
+Defective Intrinsic Pathway for Apoptosis	Defective Intrinsic Pathway for Apoptosis
+activated TAK1 mediates p38 MAPK activation	activated TAK1 mediates p38 MAPK activation
+Oxygen-dependent proline hydroxylation of Hypoxia-inducible Factor Alpha	Oxygen-dependent proline hydroxylation of Hypoxia-inducible Factor Alpha
+Spry regulation of FGF signaling	Spry regulation of FGF signaling
+Gene and protein expression by JAK-STAT signaling after Interleukin-12 stimulation	Gene and protein expression by JAK-STAT signaling after Interleukin-12 stimulation
+Collagen formation	Collagen formation
+Apoptosis induced DNA fragmentation	Apoptosis induced DNA fragmentation
+Cellular response to chemical stress	Cellular response to chemical stress
+p53-Dependent G1 DNA Damage Response	p53-Dependent G1 DNA Damage Response
+MET activates PTK2 signaling	MET activates PTK2 signaling
+APC:Cdc20 mediated degradation of cell cycle proteins prior to satisfation of the cell cycle checkpoint	APC:Cdc20 mediated degradation of cell cycle proteins prior to satisfation of the cell cycle checkpoint
+APC/C:Cdc20 mediated degradation of mitotic proteins	APC/C:Cdc20 mediated degradation of mitotic proteins
+Activation of APC/C and APC/C:Cdc20 mediated degradation of mitotic proteins	Activation of APC/C and APC/C:Cdc20 mediated degradation of mitotic proteins
+Diseases of Immune System	Diseases of Immune System
+TNFR1-induced NF-kappa-B signaling pathway	TNFR1-induced NF-kappa-B signaling pathway
+Sema4D induced cell migration and growth-cone collapse	Sema4D induced cell migration and growth-cone collapse
+GO:0046688	response to copper ion
+GO:0071364	cellular response to epidermal growth factor stimulus
+APC/C-mediated degradation of cell cycle proteins	APC/C-mediated degradation of cell cycle proteins
+KEGG_MEDICUS_VARIANT_AMPLIFIED_MYC_TO_CELL_CYCLE_G1_S	KEGG_MEDICUS_VARIANT_AMPLIFIED_MYC_TO_CELL_CYCLE_G1_S
+GO:0022407	regulation of cell-cell adhesion
+GO:0048545	response to steroid hormone
+GO:0030199	collagen fibril organization
+KEGG_MEDICUS_VARIANT_AMPLIFIED_MYC_TO_P27_CELL_CYCLE_G1_S	KEGG_MEDICUS_VARIANT_AMPLIFIED_MYC_TO_P27_CELL_CYCLE_G1_S
+KEGG_INTESTINAL_IMMUNE_NETWORK_FOR_IGA_PRODUCTION	KEGG_INTESTINAL_IMMUNE_NETWORK_FOR_IGA_PRODUCTION
+GO:0006952	defense response
+GO:0060354	negative regulation of cell adhesion molecule production
+GO:1990830	cellular response to leukemia inhibitory factor
+AUF1 (hnRNP D0) binds and destabilizes mRNA	AUF1 (hnRNP D0) binds and destabilizes mRNA
+GO:0042742	defense response to bacterium
+GO:0034333	adherens junction assembly
+GO:0010838	positive regulation of keratinocyte proliferation
+GO:2000648	positive regulation of stem cell proliferation
+Antimicrobial peptides	Antimicrobial peptides
+GO:1902166	negative regulation of intrinsic apoptotic signaling pathway in response to DNA damage by p53 class mediator
+GO:0051591	response to cAMP
+GO:0043518	negative regulation of DNA damage response, signal transduction by p53 class mediator
+GO:0006120	mitochondrial electron transport, NADH to ubiquinone
+GO:0046686	response to cadmium ion
+GO:2000048	negative regulation of cell-cell adhesion mediated by cadherin
+GO:0071354	cellular response to interleukin-6
+GO:0036500	ATF6-mediated unfolded protein response
+GO:1902230	negative regulation of intrinsic apoptotic signaling pathway in response to DNA damage
+GO:0043434	response to peptide hormone
+GO:0036498	IRE1-mediated unfolded protein response
+KEGG_MEDICUS_VARIANT_MUTATION_CAUSED_ABERRANT_TDP43_TO_ELECTRON_TRANSFER_IN_COMPLEX_I	KEGG_MEDICUS_VARIANT_MUTATION_CAUSED_ABERRANT_TDP43_TO_ELECTRON_TRANSFER_IN_COMPLEX_I
+GO:0043542	endothelial cell migration
+GO:0051893	regulation of focal adhesion assembly
+GO:0043536	positive regulation of blood vessel endothelial cell migration
+GO:0007097	nuclear migration
+GO:0033629	negative regulation of cell adhesion mediated by integrin
+GO:0042104	positive regulation of activated T cell proliferation
+GO:0071560	cellular response to transforming growth factor beta stimulus
+GO:0034097	response to cytokine
+GO:0033280	response to vitamin D
+GO:0009612	response to mechanical stimulus
+GO:0071498	cellular response to fluid shear stress
+GO:0030071	regulation of mitotic metaphase/anaphase transition
+MET promotes cell motility	MET promotes cell motility
+GO:0048251	elastic fiber assembly
+Antigen Presentation: Folding, assembly and peptide loading of class I MHC	Antigen Presentation: Folding, assembly and peptide loading of class I MHC
+GO:0035425	autocrine signaling
+KEGG_MEDICUS_VARIANT_MUTATION_CAUSED_ABERRANT_HTT_TO_ELECTRON_TRANSFER_IN_COMPLEX_III	KEGG_MEDICUS_VARIANT_MUTATION_CAUSED_ABERRANT_HTT_TO_ELECTRON_TRANSFER_IN_COMPLEX_III
+GO:0045730	respiratory burst
+KEGG_MEDICUS_REFERENCE_ELECTRON_TRANSFER_IN_COMPLEX_I	KEGG_MEDICUS_REFERENCE_ELECTRON_TRANSFER_IN_COMPLEX_I
+Chaperone Mediated Autophagy	Chaperone Mediated Autophagy
+Regulation of activated PAK-2p34 by proteasome mediated degradation	Regulation of activated PAK-2p34 by proteasome mediated degradation
+Regulation of TBK1, IKKε-mediated activation of IRF3, IRF7 upon TLR3 ligation	Regulation of TBK1, IKKε-mediated activation of IRF3, IRF7 upon TLR3 ligation
+Diseases of hemostasis	Diseases of hemostasis
+Z-decay: degradation of maternal mRNAs by zygotically expressed factors	Z-decay: degradation of maternal mRNAs by zygotically expressed factors
+IRAK2 mediated activation of TAK1 complex	IRAK2 mediated activation of TAK1 complex
+GO:0001568	blood vessel development
+GO:0003094	glomerular filtration
+KEGG_MEDICUS_REFERENCE_ELECTRON_TRANSFER_IN_COMPLEX_III	KEGG_MEDICUS_REFERENCE_ELECTRON_TRANSFER_IN_COMPLEX_III
+Cristae formation	Cristae formation
+RHOBTB2 GTPase cycle	RHOBTB2 GTPase cycle
+GBP-mediated host defense	GBP-mediated host defense
+Suppression of phagosomal maturation	Suppression of phagosomal maturation
+GO:0006754	ATP biosynthetic process
+GO:0035904	aorta development
+RHO GTPases Activate NADPH Oxidases	RHO GTPases Activate NADPH Oxidases
+TICAM1-dependent activation of IRF3/IRF7	TICAM1-dependent activation of IRF3/IRF7
+GO:0032757	positive regulation of interleukin-8 production
+Protein methylation	Protein methylation
+GO:0071711	basement membrane organization
+TICAM1,TRAF6-dependent induction of TAK1 complex	TICAM1,TRAF6-dependent induction of TAK1 complex
+Alpha-protein kinase 1 signaling pathway	Alpha-protein kinase 1 signaling pathway
+VLDLR internalisation and degradation	VLDLR internalisation and degradation
+GO:2001028	positive regulation of endothelial cell chemotaxis
+GPVI-mediated activation cascade	GPVI-mediated activation cascade
+IRAK1 recruits IKK complex upon TLR7/8 or 9 stimulation	IRAK1 recruits IKK complex upon TLR7/8 or 9 stimulation
+IRAK1 recruits IKK complex	IRAK1 recruits IKK complex
+GO:0031640	killing of cells of another organism
+KEGG_OXIDATIVE_PHOSPHORYLATION	KEGG_OXIDATIVE_PHOSPHORYLATION
+SMAD2/SMAD3:SMAD4 heterotrimer regulates transcription	SMAD2/SMAD3:SMAD4 heterotrimer regulates transcription
+Interleukin-4 and Interleukin-13 signaling	Interleukin-4 and Interleukin-13 signaling
+Calnexin/calreticulin cycle	Calnexin/calreticulin cycle
+Formation of the polybromo-BAF (pBAF) complex	Formation of the polybromo-BAF (pBAF) complex
+HALLMARK_OXIDATIVE_PHOSPHORYLATION	HALLMARK_OXIDATIVE_PHOSPHORYLATION
+Cytoprotection by HMOX1	Cytoprotection by HMOX1
+Synthesis And Processing Of GAG, GAGPOL Polyproteins	Synthesis And Processing Of GAG, GAGPOL Polyproteins
+Membrane binding and targetting of GAG proteins	Membrane binding and targetting of GAG proteins
+Ubiquitin-dependent degradation of Cyclin D	Ubiquitin-dependent degradation of Cyclin D
+Constitutive Signaling by Ligand-Responsive EGFR Cancer Variants	Constitutive Signaling by Ligand-Responsive EGFR Cancer Variants
+Signaling by Ligand-Responsive EGFR Variants in Cancer	Signaling by Ligand-Responsive EGFR Variants in Cancer
+Negative regulation of NOTCH4 signaling	Negative regulation of NOTCH4 signaling
+HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY	HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY
+RHOBTB GTPase Cycle	RHOBTB GTPase Cycle
+NF-kB is activated and signals survival	NF-kB is activated and signals survival
+Mechanical load activates signaling by PIEZO1 and integrins in osteocytes	Mechanical load activates signaling by PIEZO1 and integrins in osteocytes
+Regulation of CDH1 Function	Regulation of CDH1 Function
+KEGG_MEDICUS_REFERENCE_ARNO_ARF_ACTB_G_SIGNALING_PATHWAY	KEGG_MEDICUS_REFERENCE_ARNO_ARF_ACTB_G_SIGNALING_PATHWAY
+Autodegradation of the E3 ubiquitin ligase COP1	Autodegradation of the E3 ubiquitin ligase COP1
+DNA Damage Recognition in GG-NER	DNA Damage Recognition in GG-NER
+Regulation of NF-kappa B signaling	Regulation of NF-kappa B signaling
+GO:0035264	multicellular organism growth
+p75NTR recruits signalling complexes	p75NTR recruits signalling complexes
+Regulation of TBK1, IKKε (IKBKE)-mediated activation of IRF3, IRF7	Regulation of TBK1, IKKε (IKBKE)-mediated activation of IRF3, IRF7
+Formation of the embryonic stem cell BAF (esBAF) complex	Formation of the embryonic stem cell BAF (esBAF) complex
+Regulation of TP53 Activity through Methylation	Regulation of TP53 Activity through Methylation
+GO:0006122	mitochondrial electron transport, ubiquinol to cytochrome c
+Heme assimilation	Heme assimilation
+Metal ion assimilation from the host	Metal ion assimilation from the host
+Signaling by MET	Signaling by MET
+Degradation of CDH1	Degradation of CDH1
+Vpu mediated degradation of CD4	Vpu mediated degradation of CD4
+APC/C:Cdc20 mediated degradation of Cyclin B	APC/C:Cdc20 mediated degradation of Cyclin B
+Signaling by NOTCH1 HD Domain Mutants in Cancer	Signaling by NOTCH1 HD Domain Mutants in Cancer
+Constitutive Signaling by NOTCH1 HD Domain Mutants	Constitutive Signaling by NOTCH1 HD Domain Mutants
+HALLMARK_CHOLESTEROL_HOMEOSTASIS	HALLMARK_CHOLESTEROL_HOMEOSTASIS
+Degradation of AXIN	Degradation of AXIN
+GSK3B and BTRC:CUL1-mediated-degradation of NFE2L2	GSK3B and BTRC:CUL1-mediated-degradation of NFE2L2
+Basigin interactions	Basigin interactions
+GO:0001894	tissue homeostasis
+Formation of the non-canonical BAF (ncBAF) complex	Formation of the non-canonical BAF (ncBAF) complex
+Vif-mediated degradation of APOBEC3G	Vif-mediated degradation of APOBEC3G
+Regulation of mRNA stability by proteins that bind AU-rich elements	Regulation of mRNA stability by proteins that bind AU-rich elements
+Platelet Aggregation (Plug Formation)	Platelet Aggregation (Plug Formation)
+Hh mutants are degraded by ERAD	Hh mutants are degraded by ERAD
+p75NTR signals via NF-kB	p75NTR signals via NF-kB
+GO:1902951	negative regulation of dendritic spine maintenance
+TP53 Regulates Metabolic Genes	TP53 Regulates Metabolic Genes
+SPOP-mediated proteasomal degradation of PD-L1(CD274)	SPOP-mediated proteasomal degradation of PD-L1(CD274)
+SCF-beta-TrCP mediated degradation of Emi1	SCF-beta-TrCP mediated degradation of Emi1
+N-glycan trimming in the ER and Calnexin/Calreticulin cycle	N-glycan trimming in the ER and Calnexin/Calreticulin cycle
+ECM proteoglycans	ECM proteoglycans
+MyD88 deficiency (TLR2/4)	MyD88 deficiency (TLR2/4)
+RHO GTPases Activate ROCKs	RHO GTPases Activate ROCKs
+Stabilization of p53	Stabilization of p53
+Activation of BAD and translocation to mitochondria	Activation of BAD and translocation to mitochondria
+Translesion synthesis by REV1	Translesion synthesis by REV1
+IRAK4 deficiency (TLR2/4)	IRAK4 deficiency (TLR2/4)
+TICAM1, RIP1-mediated IKK complex recruitment	TICAM1, RIP1-mediated IKK complex recruitment
+GSK3B-mediated proteasomal degradation of PD-L1(CD274)	GSK3B-mediated proteasomal degradation of PD-L1(CD274)
+Mitophagy	Mitophagy
+PD-L1(CD274) glycosylation and translocation to plasma membrane	PD-L1(CD274) glycosylation and translocation to plasma membrane
+Downregulation of ERBB2:ERBB3 signaling	Downregulation of ERBB2:ERBB3 signaling
+Regulation of RUNX3 expression and activity	Regulation of RUNX3 expression and activity
+NIK-->noncanonical NF-kB signaling	NIK-->noncanonical NF-kB signaling
+Antigen processing: Ub, ATP-independent proteasomal degradation	Antigen processing: Ub, ATP-independent proteasomal degradation
+Deadenylation of mRNA	Deadenylation of mRNA
+Activation of IRF3, IRF7 mediated by TBK1, IKKε (IKBKE)	Activation of IRF3, IRF7 mediated by TBK1, IKKε (IKBKE)
+Translesion synthesis by POLK	Translesion synthesis by POLK
+Synthesis of active ubiquitin: roles of E1 and E2 enzymes	Synthesis of active ubiquitin: roles of E1 and E2 enzymes
+Degradation of DVL	Degradation of DVL
+B-WICH complex positively regulates rRNA expression	B-WICH complex positively regulates rRNA expression
+Regulation of ornithine decarboxylase (ODC)	Regulation of ornithine decarboxylase (ODC)
+RHO GTPases Activate WASPs and WAVEs	RHO GTPases Activate WASPs and WAVEs
+Defective CFTR causes cystic fibrosis	Defective CFTR causes cystic fibrosis
+Non-integrin membrane-ECM interactions	Non-integrin membrane-ECM interactions
+Translesion synthesis by POLI	Translesion synthesis by POLI
+IRAK2 mediated activation of TAK1 complex upon TLR7/8 or 9 stimulation	IRAK2 mediated activation of TAK1 complex upon TLR7/8 or 9 stimulation
+KEGG_MEDICUS_REFERENCE_EGF_EGFR_ACTIN_SIGNALING_PATHWAY	KEGG_MEDICUS_REFERENCE_EGF_EGFR_ACTIN_SIGNALING_PATHWAY
+GO:2000811	negative regulation of anoikis
+GO:0051289	protein homotetramerization
+Formation of the canonical BAF (cBAF) complex	Formation of the canonical BAF (cBAF) complex
+Autodegradation of Cdh1 by Cdh1:APC/C	Autodegradation of Cdh1 by Cdh1:APC/C
+Translesion Synthesis by POLH	Translesion Synthesis by POLH
+Virus Assembly and Release	Virus Assembly and Release
+TRAF6 mediated IRF7 activation in TLR7/8 or 9 signaling	TRAF6 mediated IRF7 activation in TLR7/8 or 9 signaling
+Regulation of localization of FOXO transcription factors	Regulation of localization of FOXO transcription factors
+NRIF signals cell death from the nucleus	NRIF signals cell death from the nucleus
+Regulation of CDH1 mRNA translation by microRNAs	Regulation of CDH1 mRNA translation by microRNAs
+APC/C:Cdc20 mediated degradation of Securin	APC/C:Cdc20 mediated degradation of Securin
+Integrin cell surface interactions	Integrin cell surface interactions
+Repression of WNT target genes	Repression of WNT target genes
+Metabolism of polyamines	Metabolism of polyamines
+TRAF6-mediated induction of TAK1 complex within TLR4 complex	TRAF6-mediated induction of TAK1 complex within TLR4 complex
+Degradation of CRY and PER proteins	Degradation of CRY and PER proteins
+Josephin domain DUBs	Josephin domain DUBs
+Negative regulation of FLT3	Negative regulation of FLT3
+Constitutive Signaling by Overexpressed ERBB2	Constitutive Signaling by Overexpressed ERBB2
+Endosomal Sorting Complex Required For Transport (ESCRT)	Endosomal Sorting Complex Required For Transport (ESCRT)
+Unwinding of DNA	Unwinding of DNA
+EPHB-mediated forward signaling	EPHB-mediated forward signaling
+Positive epigenetic regulation of rRNA expression	Positive epigenetic regulation of rRNA expression
+p53-Independent G1/S DNA Damage Checkpoint	p53-Independent G1/S DNA Damage Checkpoint
+Ubiquitin-Mediated Degradation of Phosphorylated Cdc25A	Ubiquitin-Mediated Degradation of Phosphorylated Cdc25A
+Hh mutants abrogate ligand secretion	Hh mutants abrogate ligand secretion
+UCH proteinases	UCH proteinases
+Oncogene Induced Senescence	Oncogene Induced Senescence
+RIPK1-mediated regulated necrosis	RIPK1-mediated regulated necrosis
+Golgi Associated Vesicle Biogenesis	Golgi Associated Vesicle Biogenesis
+APC-Cdc20 mediated degradation of Nek2A	APC-Cdc20 mediated degradation of Nek2A
+GO:0045541	negative regulation of cholesterol biosynthetic process
+HuR (ELAVL1) binds and stabilizes mRNA	HuR (ELAVL1) binds and stabilizes mRNA
+Regulation of necroptotic cell death	Regulation of necroptotic cell death
+Regulation of PTEN stability and activity	Regulation of PTEN stability and activity
+Degradation of beta-catenin by the destruction complex	Degradation of beta-catenin by the destruction complex
+Chk1/Chk2(Cds1) mediated inactivation of Cyclin B:Cdk1 complex	Chk1/Chk2(Cds1) mediated inactivation of Cyclin B:Cdk1 complex
+APC/C:Cdh1 mediated degradation of Cdc20 and other APC/C:Cdh1 targeted proteins in late mitosis/early G1	APC/C:Cdh1 mediated degradation of Cdc20 and other APC/C:Cdh1 targeted proteins in late mitosis/early G1
+Regulation of signaling by CBL	Regulation of signaling by CBL
+Gap-filling DNA repair synthesis and ligation in GG-NER	Gap-filling DNA repair synthesis and ligation in GG-NER
+Assembly of the pre-replicative complex	Assembly of the pre-replicative complex
+Translation of Structural Proteins_9683701	Translation of Structural Proteins_9683701
+Transcriptional activity of SMAD2/SMAD3:SMAD4 heterotrimer	Transcriptional activity of SMAD2/SMAD3:SMAD4 heterotrimer
+Recognition of DNA damage by PCNA-containing replication complex	Recognition of DNA damage by PCNA-containing replication complex
+Orc1 removal from chromatin	Orc1 removal from chromatin
+mRNA Polyadenylation	mRNA Polyadenylation
+SCF(Skp2)-mediated degradation of p27/p21	SCF(Skp2)-mediated degradation of p27/p21
+ER-Phagosome pathway	ER-Phagosome pathway
+Activation of NF-kappaB in B cells	Activation of NF-kappaB in B cells
+Downregulation of SMAD2/3:SMAD4 transcriptional activity	Downregulation of SMAD2/3:SMAD4 transcriptional activity
+JNK (c-Jun kinases) phosphorylation and  activation mediated by activated human TAK1	JNK (c-Jun kinases) phosphorylation and  activation mediated by activated human TAK1
+Metalloprotease DUBs	Metalloprotease DUBs
+Advanced glycosylation endproduct receptor signaling	Advanced glycosylation endproduct receptor signaling
+Signaling by EGFR in Cancer	Signaling by EGFR in Cancer
+Dectin-1 mediated noncanonical NF-kB signaling	Dectin-1 mediated noncanonical NF-kB signaling
+ATF6 (ATF6-alpha) activates chaperone genes	ATF6 (ATF6-alpha) activates chaperone genes
+GLI3 is processed to GLI3R by the proteasome	GLI3 is processed to GLI3R by the proteasome
+Maturation of DENV proteins	Maturation of DENV proteins
+Attenuation phase	Attenuation phase
+Condensation of Prophase Chromosomes	Condensation of Prophase Chromosomes
+Initiation of Nuclear Envelope (NE) Reformation	Initiation of Nuclear Envelope (NE) Reformation
+Inactivation of CSF3 (G-CSF) signaling	Inactivation of CSF3 (G-CSF) signaling
+Regulation of RAS by GAPs	Regulation of RAS by GAPs
+NOTCH4 Activation and Transmission of Signal to the Nucleus	NOTCH4 Activation and Transmission of Signal to the Nucleus
+Degradation of GLI1 by the proteasome	Degradation of GLI1 by the proteasome
+IKK complex recruitment mediated by RIP1	IKK complex recruitment mediated by RIP1
+ALK mutants bind TKIs	ALK mutants bind TKIs
+RHO GTPases activate CIT	RHO GTPases activate CIT
+Degradation of GLI2 by the proteasome	Degradation of GLI2 by the proteasome
+RAS processing	RAS processing
+Defective GALNT3 causes HFTC	Defective GALNT3 causes HFTC
+KEGG_MEDICUS_VARIANT_DELETED_DMD_TO_DYSTROPHIN_ASSOCIATED_PROTEIN_COMPLEX	KEGG_MEDICUS_VARIANT_DELETED_DMD_TO_DYSTROPHIN_ASSOCIATED_PROTEIN_COMPLEX
+Condensation of Prometaphase Chromosomes	Condensation of Prometaphase Chromosomes
+Defective GALNT12 causes CRCS1	Defective GALNT12 causes CRCS1
+FGFR2 alternative splicing	FGFR2 alternative splicing
+mRNA Splicing - Minor Pathway	mRNA Splicing - Minor Pathway
+Regulation of Expression and Function of Type I Classical Cadherins	Regulation of Expression and Function of Type I Classical Cadherins
+Regulation of CDH1 Expression and Function	Regulation of CDH1 Expression and Function
+Transcriptional regulation by RUNX3	Transcriptional regulation by RUNX3
+Negative regulators of DDX58/IFIH1 signaling	Negative regulators of DDX58/IFIH1 signaling
+Transcriptional regulation by small RNAs	Transcriptional regulation by small RNAs
+Activation of the AP-1 family of transcription factors	Activation of the AP-1 family of transcription factors
+p53-Dependent G1/S DNA damage checkpoint	p53-Dependent G1/S DNA damage checkpoint
+CDK-mediated phosphorylation and removal of Cdc6	CDK-mediated phosphorylation and removal of Cdc6
+Cdc20:Phospho-APC/C mediated degradation of Cyclin A	Cdc20:Phospho-APC/C mediated degradation of Cyclin A
+Defective C1GALT1C1 causes TNPS	Defective C1GALT1C1 causes TNPS
+Regulation of pyruvate metabolism	Regulation of pyruvate metabolism
+FLT3 signaling in disease	FLT3 signaling in disease
+E3 ubiquitin ligases ubiquitinate target proteins	E3 ubiquitin ligases ubiquitinate target proteins
+mRNA 3'-end processing	mRNA 3'-end processing
+Switching of origins to a post-replicative state	Switching of origins to a post-replicative state
+Sema3A PAK dependent Axon repulsion	Sema3A PAK dependent Axon repulsion
+CASP4 inflammasome assembly	CASP4 inflammasome assembly
+trans-Golgi Network Vesicle Budding	trans-Golgi Network Vesicle Budding
+Diseases associated with the TLR signaling cascade	Diseases associated with the TLR signaling cascade
+Downstream signaling events of B Cell Receptor (BCR)	Downstream signaling events of B Cell Receptor (BCR)
+KSRP (KHSRP) binds and destabilizes mRNA	KSRP (KHSRP) binds and destabilizes mRNA
+Asymmetric localization of PCP proteins	Asymmetric localization of PCP proteins
+NOTCH3 Activation and Transmission of Signal to the Nucleus	NOTCH3 Activation and Transmission of Signal to the Nucleus
+eNOS activation	eNOS activation
+HSF1 activation	HSF1 activation
+Formation of TC-NER Pre-Incision Complex	Formation of TC-NER Pre-Incision Complex
+RNA Polymerase I Promoter Opening	RNA Polymerase I Promoter Opening
+Cyclin E associated events during G1/S transition	Cyclin E associated events during G1/S transition
+Cyclin A:Cdk2-associated events at S phase entry	Cyclin A:Cdk2-associated events at S phase entry
+Termination of translesion DNA synthesis	Termination of translesion DNA synthesis
+Signaling by CSF3 (G-CSF)	Signaling by CSF3 (G-CSF)
+Regulation of APC/C activators between G1/S and early anaphase	Regulation of APC/C activators between G1/S and early anaphase
+Metabolism of nitric oxide: NOS3 activation and regulation	Metabolism of nitric oxide: NOS3 activation and regulation
+Sema4D in semaphorin signaling	Sema4D in semaphorin signaling
+ERCC6 (CSB) and EHMT2 (G9a) positively regulate rRNA expression	ERCC6 (CSB) and EHMT2 (G9a) positively regulate rRNA expression
+Scavenging by Class B Receptors	Scavenging by Class B Receptors
+Regulation of CDH1 posttranslational processing and trafficking to plasma membrane	Regulation of CDH1 posttranslational processing and trafficking to plasma membrane
+Antigen processing-Cross presentation	Antigen processing-Cross presentation
+Cholesterol biosynthesis via desmosterol (Bloch pathway)	Cholesterol biosynthesis via desmosterol (Bloch pathway)
+Signaling by PDGF	Signaling by PDGF
+DNA Replication Pre-Initiation	DNA Replication Pre-Initiation
+GO:0030837	negative regulation of actin filament polymerization
+GO:0000512	lncRNA-mediated post-transcriptional gene silencing
+ATF6 (ATF6-alpha) activates chaperones	ATF6 (ATF6-alpha) activates chaperones
+Processing and activation of SUMO	Processing and activation of SUMO
+Signaling by NOTCH4	Signaling by NOTCH4
+Transcription of E2F targets under negative control by DREAM complex	Transcription of E2F targets under negative control by DREAM complex
+Nef-mediates down modulation of cell surface receptors by recruiting them to clathrin adapters	Nef-mediates down modulation of cell surface receptors by recruiting them to clathrin adapters
+Caspase-mediated cleavage of cytoskeletal proteins	Caspase-mediated cleavage of cytoskeletal proteins
+Late endosomal microautophagy	Late endosomal microautophagy
+Nuclear events mediated by NFE2L2	Nuclear events mediated by NFE2L2
+Deadenylation-dependent mRNA decay	Deadenylation-dependent mRNA decay
+KEGG_MEDICUS_VARIANT_HRAS_OVEREXPRESSION_TO_ERK_SIGNALING_PATHWAY	KEGG_MEDICUS_VARIANT_HRAS_OVEREXPRESSION_TO_ERK_SIGNALING_PATHWAY
+NOTCH2 Activation and Transmission of Signal to the Nucleus	NOTCH2 Activation and Transmission of Signal to the Nucleus
+Protein ubiquitination	Protein ubiquitination
+Formation of neuronal progenitor and neuronal BAF (npBAF and nBAF)	Formation of neuronal progenitor and neuronal BAF (npBAF and nBAF)
+Glycogen breakdown (glycogenolysis)	Glycogen breakdown (glycogenolysis)
+Acyl chain remodelling of PG	Acyl chain remodelling of PG
+Hedgehog ligand biogenesis	Hedgehog ligand biogenesis
+Triglyceride catabolism	Triglyceride catabolism
+AMPK-induced ERAD and lysosome mediated degradation of PD-L1(CD274)	AMPK-induced ERAD and lysosome mediated degradation of PD-L1(CD274)
+mRNA Splicing - Major Pathway	mRNA Splicing - Major Pathway
+Heme degradation	Heme degradation
+G1/S DNA Damage Checkpoints	G1/S DNA Damage Checkpoints
+GO:0034975	protein folding in endoplasmic reticulum
+Maturation of nucleoprotein_9694631	Maturation of nucleoprotein_9694631
+Acyl chain remodelling of PI	Acyl chain remodelling of PI
+The NLRP3 inflammasome	The NLRP3 inflammasome
+Translation of Structural Proteins_9694635	Translation of Structural Proteins_9694635
+Purine ribonucleoside monophosphate biosynthesis	Purine ribonucleoside monophosphate biosynthesis
+Translesion synthesis by Y family DNA polymerases bypasses lesions on DNA template	Translesion synthesis by Y family DNA polymerases bypasses lesions on DNA template
+RHOBTB1 GTPase cycle	RHOBTB1 GTPase cycle
+mRNA Splicing	mRNA Splicing
+Mitochondrial biogenesis	Mitochondrial biogenesis
+Global Genome Nucleotide Excision Repair (GG-NER)	Global Genome Nucleotide Excision Repair (GG-NER)
+Turbulent (oscillatory, disturbed) flow shear stress activates signaling by PIEZO1 and integrins in endothelial cells	Turbulent (oscillatory, disturbed) flow shear stress activates signaling by PIEZO1 and integrins in endothelial cells
+Regulation of TP53 Degradation	Regulation of TP53 Degradation
+G1 Phase	G1 Phase
+Cyclin D associated events in G1	Cyclin D associated events in G1
+Cross-presentation of soluble exogenous antigens (endosomes)	Cross-presentation of soluble exogenous antigens (endosomes)
+RHO GTPases activate PAKs	RHO GTPases activate PAKs
+Diseases of programmed cell death	Diseases of programmed cell death
+GO:2001171	positive regulation of ATP biosynthetic process
+KEGG_MEDICUS_VARIANT_MUTATION_INACTIVATED_AXIN_TO_WNT_SIGNALING_PATHWAY	KEGG_MEDICUS_VARIANT_MUTATION_INACTIVATED_AXIN_TO_WNT_SIGNALING_PATHWAY
+KEGG_MEDICUS_REFERENCE_AUTOPHAGY_VESICLE_NUCLEATION_ELONGATION_MATURATION_SEQUESTOSOME_1_LIKE_RECEPTOR	KEGG_MEDICUS_REFERENCE_AUTOPHAGY_VESICLE_NUCLEATION_ELONGATION_MATURATION_SEQUESTOSOME_1_LIKE_RECEPTOR
+KEGG_MEDICUS_VARIANT_MUTATION_INACTIVATED_APC_TO_WNT_SIGNALING_PATHWAY	KEGG_MEDICUS_VARIANT_MUTATION_INACTIVATED_APC_TO_WNT_SIGNALING_PATHWAY
+GO:0110076	negative regulation of ferroptosis
+KEGG_BLADDER_CANCER	KEGG_BLADDER_CANCER
+KEGG_MEDICUS_VARIANT_MUTATION_CAUSED_ABERRANT_SOD1_TO_26S_PROTEASOME_MEDIATED_PROTEIN_DEGRADATION	KEGG_MEDICUS_VARIANT_MUTATION_CAUSED_ABERRANT_SOD1_TO_26S_PROTEASOME_MEDIATED_PROTEIN_DEGRADATION
+KEGG_MEDICUS_REFERENCE_26S_PROTEASOME_MEDIATED_PROTEIN_DEGRADATION	KEGG_MEDICUS_REFERENCE_26S_PROTEASOME_MEDIATED_PROTEIN_DEGRADATION
+GO:0043113	receptor clustering
+KEGG_MEDICUS_VARIANT_MUTATION_INACTIVATED_VCP_TO_26S_PROTEASOME_MEDIATED_PROTEIN_DEGRADATION	KEGG_MEDICUS_VARIANT_MUTATION_INACTIVATED_VCP_TO_26S_PROTEASOME_MEDIATED_PROTEIN_DEGRADATION
+GO:0038166	angiotensin-activated signaling pathway
+KEGG_MEDICUS_VARIANT_MUTATION_INACTIVATED_UBQLN2_TO_26S_PROTEASOME_MEDIATED_PROTEIN_DEGRADATION	KEGG_MEDICUS_VARIANT_MUTATION_INACTIVATED_UBQLN2_TO_26S_PROTEASOME_MEDIATED_PROTEIN_DEGRADATION
+KEGG_MEDICUS_REFERENCE_ITGA_B_TALIN_VINCULIN_SIGNALING_PATHWAY	KEGG_MEDICUS_REFERENCE_ITGA_B_TALIN_VINCULIN_SIGNALING_PATHWAY
+KEGG_MEDICUS_REFERENCE_P15_CELL_CYCLE_G1_S	KEGG_MEDICUS_REFERENCE_P15_CELL_CYCLE_G1_S
+KEGG_MEDICUS_REFERENCE_TRAIP_DEPENDENT_REPLISOME_DISASSEMBLY	KEGG_MEDICUS_REFERENCE_TRAIP_DEPENDENT_REPLISOME_DISASSEMBLY
+KEGG_MEDICUS_VARIANT_IGH_MMSET_FUSION_TO_TRANSCRIPTIONAL_ACTIVATION	KEGG_MEDICUS_VARIANT_IGH_MMSET_FUSION_TO_TRANSCRIPTIONAL_ACTIVATION
+KEGG_MEDICUS_ENV_FACTOR_METALS_TO_RAS_ERK_SIGNALING_PATHWAY	KEGG_MEDICUS_ENV_FACTOR_METALS_TO_RAS_ERK_SIGNALING_PATHWAY
+GO:0043588	skin development
+GO:0006596	polyamine biosynthetic process
+GO:1900153	positive regulation of nuclear-transcribed mRNA catabolic process, deadenylation-dependent decay
+KEGG_MEDICUS_VARIANT_MUTATION_ACTIVATED_FGFR3_TO_RAS_ERK_SIGNALING_PATHWAY	KEGG_MEDICUS_VARIANT_MUTATION_ACTIVATED_FGFR3_TO_RAS_ERK_SIGNALING_PATHWAY
+GO:0051493	regulation of cytoskeleton organization
+KEGG_MEDICUS_REFERENCE_DNA_REPLICATION_TERMINATION	KEGG_MEDICUS_REFERENCE_DNA_REPLICATION_TERMINATION
+GO:0097435	supramolecular fiber organization
+GO:1904871	positive regulation of protein localization to Cajal body
+KEGG_MEDICUS_REFERENCE_N_GLYCAN_PRECURSOR_BIOSYNTHESIS_ALG6_TO_OST	KEGG_MEDICUS_REFERENCE_N_GLYCAN_PRECURSOR_BIOSYNTHESIS_ALG6_TO_OST
+KEGG_MEDICUS_REFERENCE_CITRATE_CYCLE_SECOND_CARBON_OXIDATION_2	KEGG_MEDICUS_REFERENCE_CITRATE_CYCLE_SECOND_CARBON_OXIDATION_2
+KEGG_MEDICUS_REFERENCE_ISOLEUCINE_DEGRADATION	KEGG_MEDICUS_REFERENCE_ISOLEUCINE_DEGRADATION
+KEGG_MEDICUS_REFERENCE_COPI_VESICLE_FORMATION	KEGG_MEDICUS_REFERENCE_COPI_VESICLE_FORMATION
+GO:0051492	regulation of stress fiber assembly
+KEGG_CARDIAC_MUSCLE_CONTRACTION	KEGG_CARDIAC_MUSCLE_CONTRACTION
+KEGG_SPLICEOSOME	KEGG_SPLICEOSOME
+KEGG_MEDICUS_REFERENCE_ASSEMBLY_AND_TRAFFICKING_OF_TELOMERASE	KEGG_MEDICUS_REFERENCE_ASSEMBLY_AND_TRAFFICKING_OF_TELOMERASE
+KEGG_LIMONENE_AND_PINENE_DEGRADATION	KEGG_LIMONENE_AND_PINENE_DEGRADATION
+KEGG_PROTEIN_EXPORT	KEGG_PROTEIN_EXPORT
+KEGG_ALPHA_LINOLENIC_ACID_METABOLISM	KEGG_ALPHA_LINOLENIC_ACID_METABOLISM
+KEGG_MEDICUS_REFERENCE_CHOLESTEROL_BIOSYNTHESIS	KEGG_MEDICUS_REFERENCE_CHOLESTEROL_BIOSYNTHESIS
+KEGG_MEDICUS_VARIANT_MUTATION_INACTIVATED_SIGMAR1_TO_CA2_APOPTOTIC_PATHWAY	KEGG_MEDICUS_VARIANT_MUTATION_INACTIVATED_SIGMAR1_TO_CA2_APOPTOTIC_PATHWAY
+KEGG_MEDICUS_VARIANT_MUTATION_CAUSED_ABERRANT_PSEN1_TO_MGLUR5_CA2_APOPTOTIC_PATHWAY	KEGG_MEDICUS_VARIANT_MUTATION_CAUSED_ABERRANT_PSEN1_TO_MGLUR5_CA2_APOPTOTIC_PATHWAY
+KEGG_MEDICUS_VARIANT_MUTATION_CAUSED_ABERRANT_HTT_TO_26S_PROTEASOME_MEDIATED_PROTEIN_DEGRADATION	KEGG_MEDICUS_VARIANT_MUTATION_CAUSED_ABERRANT_HTT_TO_26S_PROTEASOME_MEDIATED_PROTEIN_DEGRADATION
+KEGG_MEDICUS_VARIANT_SCRAPIE_CONFORMATION_PRPSC_TO_26S_PROTEASOME_MEDIATED_PROTEIN_DEGRADATION	KEGG_MEDICUS_VARIANT_SCRAPIE_CONFORMATION_PRPSC_TO_26S_PROTEASOME_MEDIATED_PROTEIN_DEGRADATION
+KEGG_MEDICUS_REFERENCE_RAC_CDC42_PAK_ERK_SIGNALING_PATHWAY	KEGG_MEDICUS_REFERENCE_RAC_CDC42_PAK_ERK_SIGNALING_PATHWAY
+GO:0034504	protein localization to nucleus
+GO:0097193	intrinsic apoptotic signaling pathway
+GO:0030042	actin filament depolymerization
+GO:1900242	regulation of synaptic vesicle endocytosis
+GO:0048706	embryonic skeletal system development
+GO:0048705	skeletal system morphogenesis
+GO:0045780	positive regulation of bone resorption
+GO:2001244	positive regulation of intrinsic apoptotic signaling pathway
+GO:0060213	positive regulation of nuclear-transcribed mRNA poly(A) tail shortening
+GO:0031396	regulation of protein ubiquitination
+GO:0160063	multi-pass transmembrane protein insertion into ER membrane
+GO:1900152	negative regulation of nuclear-transcribed mRNA catabolic process, deadenylation-dependent decay
+GO:0060633	negative regulation of transcription initiation by RNA polymerase II
+GO:0010832	negative regulation of myotube differentiation
+GO:0010756	positive regulation of plasminogen activation
+GO:0010499	proteasomal ubiquitin-independent protein catabolic process
+GO:0033622	integrin activation
+GO:0043030	regulation of macrophage activation
+GO:0042026	protein refolding
+GO:0006900	vesicle budding from membrane
+GO:0046697	decidualization
+GO:0030516	regulation of axon extension
+GO:1903428	positive regulation of reactive oxygen species biosynthetic process
+GO:0090370	negative regulation of cholesterol efflux
+GO:0032212	positive regulation of telomere maintenance via telomerase
+GO:0031053	primary miRNA processing
+GO:0031334	positive regulation of protein-containing complex assembly
+GO:0002183	cytoplasmic translational initiation
+GO:0006362	transcription elongation by RNA polymerase I
+GO:0006265	DNA topological change
+GO:0070934	CRD-mediated mRNA stabilization
+GO:0022604	regulation of cell morphogenesis
+GO:0001932	regulation of protein phosphorylation
+GO:0033572	transferrin transport
+GO:0018149	peptide cross-linking
+GO:2000767	positive regulation of cytoplasmic translation
+GO:0034374	low-density lipoprotein particle remodeling
+GO:0006998	nuclear envelope organization
+GO:0001701	in utero embryonic development
+GO:0046471	phosphatidylglycerol metabolic process
+GO:0045657	positive regulation of monocyte differentiation
+GO:0051014	actin filament severing
+GO:0061635	regulation of protein complex stability
+GO:0007595	lactation
+GO:0035025	positive regulation of Rho protein signal transduction
+GO:0005980	glycogen catabolic process
+GO:0000727	double-strand break repair via break-induced replication
+GO:0015909	long-chain fatty acid transport
+GO:0006826	iron ion transport
+GO:0070268	cornification
+GO:0044027	negative regulation of gene expression via chromosomal CpG island methylation
+GO:0030277	maintenance of gastrointestinal epithelium
+GO:0031648	protein destabilization
+GO:0050665	hydrogen peroxide biosynthetic process
+GO:0045862	positive regulation of proteolysis
+GO:0006446	regulation of translational initiation
+GO:0045176	apical protein localization
+GO:0019430	removal of superoxide radicals
+GO:0042790	nucleolar large rRNA transcription by RNA polymerase I
+GO:0007020	microtubule nucleation
+GO:0090084	negative regulation of inclusion body assembly
+GO:0098885	modification of postsynaptic actin cytoskeleton
+GO:2001233	regulation of apoptotic signaling pathway
+GO:0043086	negative regulation of catalytic activity
+GO:1900272	negative regulation of long-term synaptic potentiation
+GO:0034380	high-density lipoprotein particle assembly
+GO:0019886	antigen processing and presentation of exogenous peptide antigen via MHC class II
+GO:0051246	regulation of protein metabolic process
+GO:1905091	positive regulation of type 2 mitophagy
+GO:2001237	negative regulation of extrinsic apoptotic signaling pathway
+GO:0006363	termination of RNA polymerase I transcription
+GO:0035633	maintenance of blood-brain barrier
+GO:0007175	negative regulation of epidermal growth factor-activated receptor activity
+GO:0000470	maturation of LSU-rRNA
+GO:0048593	camera-type eye morphogenesis
+GO:0031100	animal organ regeneration
+GO:0030174	regulation of DNA-templated DNA replication initiation
+GO:0032204	regulation of telomere maintenance
+GO:0160165	CD8-positive, alpha-beta T cell homeostasis
+GO:2000819	regulation of nucleotide-excision repair
+GO:0006801	superoxide metabolic process
+GO:0072539	T-helper 17 cell differentiation
+GO:0070316	regulation of G0 to G1 transition
+GO:2000779	regulation of double-strand break repair
+GO:0014003	oligodendrocyte development
+GO:0006361	transcription initiation at RNA polymerase I promoter
+GO:1902600	proton transmembrane transport
+GO:0042659	regulation of cell fate specification
+GO:0035767	endothelial cell chemotaxis
+GO:0043248	proteasome assembly
+GO:0006620	post-translational protein targeting to endoplasmic reticulum membrane
+GO:0061136	regulation of proteasomal protein catabolic process
+GO:0090399	replicative senescence
+GO:0160020	positive regulation of ferroptosis
+GO:0000388	spliceosome conformational change to release U4 (or U4atac) and U1 (or U11)
+GO:0060816	random inactivation of X chromosome
+GO:0000460	maturation of 5.8S rRNA
+GO:0055119	relaxation of cardiac muscle
+GO:0007173	epidermal growth factor receptor signaling pathway
+GO:0006413	translational initiation
+GO:0007004	telomere maintenance via telomerase
+GO:0045590	negative regulation of regulatory T cell differentiation
+GO:0042167	heme catabolic process
+GO:0032509	endosome transport via multivesicular body sorting pathway
+GO:0030953	astral microtubule organization
+ISG15 antiviral mechanism	ISG15 antiviral mechanism
+GO:0044794	host-mediated activation of viral process
+GO:0046598	positive regulation of viral entry into host cell
+KEGG_PORPHYRIN_AND_CHLOROPHYLL_METABOLISM	KEGG_PORPHYRIN_AND_CHLOROPHYLL_METABOLISM
+Modulation of host responses by IFN-stimulated genes	Modulation of host responses by IFN-stimulated genes
+KEGG_MEDICUS_REFERENCE_NUCLEAR_INITIATED_ESTROGEN_SIGNALING_PATHWAY	KEGG_MEDICUS_REFERENCE_NUCLEAR_INITIATED_ESTROGEN_SIGNALING_PATHWAY
+KEGG_MEDICUS_VARIANT_ERBB2_OVEREXPRESSION_TO_PI3K_SIGNALING_PATHWAY	KEGG_MEDICUS_VARIANT_ERBB2_OVEREXPRESSION_TO_PI3K_SIGNALING_PATHWAY
+GO:0014044	Schwann cell development
+GO:0031571	mitotic G1 DNA damage checkpoint signaling
+Signaling by ERBB2 ECD mutants	Signaling by ERBB2 ECD mutants
+GO:0038127	ERBB signaling pathway
+Metabolism of Angiotensinogen to Angiotensins	Metabolism of Angiotensinogen to Angiotensins
+GO:0030521	androgen receptor signaling pathway
+Attachment of bacteria to epithelial cells	Attachment of bacteria to epithelial cells
+GO:0032886	regulation of microtubule-based process
+Cellular response to starvation	Cellular response to starvation
+KEGG_MEDICUS_REFERENCE_AREG_EGFR_PI3K_SIGNALING_PATHWAY	KEGG_MEDICUS_REFERENCE_AREG_EGFR_PI3K_SIGNALING_PATHWAY
+GO:0034329	cell junction assembly
+KEGG_MEDICUS_VARIANT_MUTATION_ACTIVATED_KRAS_NRAS_TO_ERK_SIGNALING_PATHWAY	KEGG_MEDICUS_VARIANT_MUTATION_ACTIVATED_KRAS_NRAS_TO_ERK_SIGNALING_PATHWAY
+GO:0010039	response to iron ion
+KEGG_MEDICUS_REFERENCE_EGF_ERBB2_RAS_ERK_SIGNALING_PATHWAY	KEGG_MEDICUS_REFERENCE_EGF_ERBB2_RAS_ERK_SIGNALING_PATHWAY
+GO:0051895	negative regulation of focal adhesion assembly
+GO:0090201	negative regulation of release of cytochrome c from mitochondria
+KEGG_MEDICUS_REFERENCE_TRANSCRIPTIONAL_ACTIVATION_BY_ACETYLATION_OF_H3K27	KEGG_MEDICUS_REFERENCE_TRANSCRIPTIONAL_ACTIVATION_BY_ACETYLATION_OF_H3K27
+TFAP2 (AP-2) family regulates transcription of growth factors and their receptors	TFAP2 (AP-2) family regulates transcription of growth factors and their receptors
+KEGG_MEDICUS_REFERENCE_BLOCKING_UBIQUITINATION_OF_H2AK119_BY_CK2	KEGG_MEDICUS_REFERENCE_BLOCKING_UBIQUITINATION_OF_H2AK119_BY_CK2
+Termination of O-glycan biosynthesis	Termination of O-glycan biosynthesis
+O-linked glycosylation of mucins	O-linked glycosylation of mucins
+Heme biosynthesis	Heme biosynthesis
+XBP1(S) activates chaperone genes	XBP1(S) activates chaperone genes
+IRE1alpha activates chaperones	IRE1alpha activates chaperones
+GO:0071806	protein transmembrane transport
+GO:0030500	regulation of bone mineralization
+Signaling by ERBB2 TMD/JMD mutants	Signaling by ERBB2 TMD/JMD mutants
+Prednisone ADME	Prednisone ADME
+Downregulation of ERBB2 signaling	Downregulation of ERBB2 signaling
+Signaling by ERBB2 KD Mutants	Signaling by ERBB2 KD Mutants
+Signaling by ERBB2 in Cancer	Signaling by ERBB2 in Cancer
+NFE2L2 regulating tumorigenic genes	NFE2L2 regulating tumorigenic genes
+Estrogen-dependent gene expression	Estrogen-dependent gene expression
+ERBB2 Regulates Cell Motility	ERBB2 Regulates Cell Motility
+Activation of gene expression by SREBF (SREBP)	Activation of gene expression by SREBF (SREBP)
+GRB2 events in ERBB2 signaling	GRB2 events in ERBB2 signaling
+KEGG_MEDICUS_VARIANT_NOTCH_OVEREXPRESSION_TO_NOTCH_SIGNALING_PATHWAY	KEGG_MEDICUS_VARIANT_NOTCH_OVEREXPRESSION_TO_NOTCH_SIGNALING_PATHWAY
+GO:0045943	positive regulation of transcription by RNA polymerase I
+GO:0007167	enzyme-linked receptor protein signaling pathway
+KEGG_MEDICUS_REFERENCE_AREG_EGFR_RAS_ERK_SIGNALING_PATHWAY	KEGG_MEDICUS_REFERENCE_AREG_EGFR_RAS_ERK_SIGNALING_PATHWAY
+GO:0034145	positive regulation of toll-like receptor 4 signaling pathway
+GO:0060765	regulation of androgen receptor signaling pathway
+GO:2000060	positive regulation of ubiquitin-dependent protein catabolic process
+GO:0045445	myoblast differentiation
+GO:0042058	regulation of epidermal growth factor receptor signaling pathway
+GO:0042953	lipoprotein transport
+GO:0042308	negative regulation of protein import into nucleus
+GO:0006783	heme biosynthetic process
+GO:0051131	chaperone-mediated protein complex assembly
+GO:0045048	protein insertion into ER membrane
+KEGG_MEDICUS_REFERENCE_ANTIGEN_PROCESSING_AND_PRESENTATION_BY_MHC_CLASS_II_MOLECULES	KEGG_MEDICUS_REFERENCE_ANTIGEN_PROCESSING_AND_PRESENTATION_BY_MHC_CLASS_II_MOLECULES
+GO:0002503	peptide antigen assembly with MHC class II protein complex
+GO:0002504	antigen processing and presentation of peptide or polysaccharide antigen via MHC class II
+GO:0019730	antimicrobial humoral response
+GO:0071880	adenylate cyclase-activating adrenergic receptor signaling pathway
+GO:0002026	regulation of the force of heart contraction
+GO:0046676	negative regulation of insulin secretion
+GO:0043303	mast cell degranulation
+GO:0034144	negative regulation of toll-like receptor 4 signaling pathway
+GO:0032091	negative regulation of protein binding
+GO:0002227	innate immune response in mucosa
+GO:0019732	antifungal humoral response
+HALLMARK_PANCREAS_BETA_CELLS	HALLMARK_PANCREAS_BETA_CELLS
+GO:0046325	negative regulation of D-glucose import across plasma membrane
+GO:0140367	antibacterial innate immune response
+GO:0060349	bone morphogenesis
+GO:0031665	negative regulation of lipopolysaccharide-mediated signaling pathway
+GO:0006959	humoral immune response
+GO:0042594	response to starvation
+GO:0048148	behavioral response to cocaine
+GO:0043278	response to morphine
+GO:0051412	response to corticosterone
+GO:0032094	response to food
+GO:0000302	response to reactive oxygen species
+TP53 regulates transcription of several additional cell death genes whose specific roles in p53-dependent apoptosis remain uncertain	TP53 regulates transcription of several additional cell death genes whose specific roles in p53-dependent apoptosis remain uncertain
+GRB2:SOS provides linkage to MAPK signaling for Integrins	GRB2:SOS provides linkage to MAPK signaling for Integrins
+p130Cas linkage to MAPK signaling for integrins	p130Cas linkage to MAPK signaling for integrins
+GO:0051481	negative regulation of cytosolic calcium ion concentration
+GO:0071392	cellular response to estradiol stimulus
+GO:0035774	positive regulation of insulin secretion involved in cellular response to glucose stimulus
+GO:0008217	regulation of blood pressure
+GO:0071225	cellular response to muramyl dipeptide
+GO:0051384	response to glucocorticoid
+GO:0010596	negative regulation of endothelial cell migration
+GO:0050708	regulation of protein secretion
+GO:0006171	cAMP biosynthetic process
+GO:0032099	negative regulation of appetite
+GO:0017157	regulation of exocytosis
+GO:0090181	regulation of cholesterol metabolic process
+Reactions specific to the complex N-glycan synthesis pathway	Reactions specific to the complex N-glycan synthesis pathway
+GO:0045779	negative regulation of bone resorption
+GO:0045921	positive regulation of exocytosis
+Signal regulatory protein family interactions	Signal regulatory protein family interactions
+GO:0043129	surfactant homeostasis
+HDL remodeling	HDL remodeling
+GO:0032732	positive regulation of interleukin-1 production
+GO:0045777	positive regulation of blood pressure
+Regulation of pyruvate dehydrogenase (PDH) complex	Regulation of pyruvate dehydrogenase (PDH) complex
+Chylomicron assembly	Chylomicron assembly
+GO:0001678	intracellular glucose homeostasis
+AKT phosphorylates targets in the nucleus	AKT phosphorylates targets in the nucleus
+RHO GTPases activate PKNs	RHO GTPases activate PKNs
+GO:0001514	selenocysteine incorporation
+GO:0046889	positive regulation of lipid biosynthetic process
+GO:0038060	nitric oxide-cGMP-mediated signaling
+GO:0055089	fatty acid homeostasis
+GO:0051044	positive regulation of membrane protein ectodomain proteolysis
+GO:0043149	stress fiber assembly
+GO:0045830	positive regulation of isotype switching
+GO:0010906	regulation of glucose metabolic process
+GO:0006665	sphingolipid metabolic process
+GO:0060999	positive regulation of dendritic spine development
+GO:0045807	positive regulation of endocytosis
+GO:0045124	regulation of bone resorption
+GO:0048246	macrophage chemotaxis
+GO:0030282	bone mineralization
+GO:0032489	regulation of Cdc42 protein signal transduction
+GO:0008228	opsonization
+GO:1902236	negative regulation of endoplasmic reticulum stress-induced intrinsic apoptotic signaling pathway
+GO:0032922	circadian regulation of gene expression
+GO:0045671	negative regulation of osteoclast differentiation
+GO:0043254	regulation of protein-containing complex assembly
+GO:0072378	blood coagulation, fibrin clot formation
+GO:0030195	negative regulation of blood coagulation
+GO:0050965	detection of temperature stimulus involved in sensory perception of pain

@@ -1,0 +1,635 @@
+[
+  {
+    "axis_id": "CUR_AXIS_00",
+    "canonical_name": "growth-factor/RTK-MAPK signaling program",
+    "short_definition": "Canonical receptor tyrosine kinase and MAPK pathway activity relevant to tumor signaling.",
+    "synonym_terms_summary": [
+      "Constitutive Signaling by Ligand-Responsive EGFR Cancer Variants",
+      "ERBB2 Regulates Cell Motility",
+      "FCERI mediated MAPK activation",
+      "KEGG_MEDICUS_VARIANT_ERBB2_OVEREXPRESSION_TO_PI3K_SIGNALING_PATHWAY",
+      "KEGG_MEDICUS_VARIANT_HRAS_OVEREXPRESSION_TO_ERK_SIGNALING_PATHWAY"
+    ],
+    "upstream_triggers": [],
+    "mediators": [],
+    "downstream_programs": [
+      "HALLMARK_KRAS_SIGNALING_UP",
+      "FCERI mediated MAPK activation",
+      "activated TAK1 mediates p38 MAPK activation",
+      "KEGG_MEDICUS_ENV_FACTOR_METALS_TO_RAS_ERK_SIGNALING_PATHWAY"
+    ],
+    "mechanism_chain": [],
+    "ambiguity_notes": [
+      "This curated axis is rule-defined and should be interpreted together with weighted multi-membership evidence."
+    ],
+    "experiment_readouts": [],
+    "evidence_ids": {
+      "term_ids": [
+        "Constitutive Signaling by Ligand-Responsive EGFR Cancer Variants",
+        "ERBB2 Regulates Cell Motility",
+        "FCERI mediated MAPK activation",
+        "KEGG_MEDICUS_VARIANT_ERBB2_OVEREXPRESSION_TO_PI3K_SIGNALING_PATHWAY",
+        "KEGG_MEDICUS_VARIANT_HRAS_OVEREXPRESSION_TO_ERK_SIGNALING_PATHWAY",
+        "KEGG_MEDICUS_VARIANT_MUTATION_ACTIVATED_FGFR3_TO_RAS_ERK_SIGNALING_PATHWAY",
+        "KEGG_MEDICUS_VARIANT_MUTATION_ACTIVATED_KRAS_NRAS_TO_ERK_SIGNALING_PATHWAY",
+        "MET promotes cell motility"
+      ],
+      "axis_ids": [
+        "CUR_AXIS_00"
+      ]
+    }
+  },
+  {
+    "axis_id": "CUR_AXIS_01",
+    "canonical_name": "PI3K-AKT-mTOR signaling program",
+    "short_definition": "Growth and survival signaling centered on PI3K/AKT/mTOR/PTEN.",
+    "synonym_terms_summary": [
+      "HALLMARK_MTORC1_SIGNALING",
+      "AKT phosphorylates targets in the nucleus",
+      "Regulation of PTEN stability and activity"
+    ],
+    "upstream_triggers": [],
+    "mediators": [],
+    "downstream_programs": [
+      "HALLMARK_MTORC1_SIGNALING",
+      "Regulation of PTEN stability and activity",
+      "AKT phosphorylates targets in the nucleus"
+    ],
+    "mechanism_chain": [],
+    "ambiguity_notes": [
+      "This curated axis is rule-defined and should be interpreted together with weighted multi-membership evidence."
+    ],
+    "experiment_readouts": [],
+    "evidence_ids": {
+      "term_ids": [
+        "HALLMARK_MTORC1_SIGNALING",
+        "AKT phosphorylates targets in the nucleus",
+        "Regulation of PTEN stability and activity"
+      ],
+      "axis_ids": [
+        "CUR_AXIS_01"
+      ]
+    }
+  },
+  {
+    "axis_id": "CUR_AXIS_02",
+    "canonical_name": "WNT-TGF-NOTCH developmental signaling program",
+    "short_definition": "Developmental and lineage-plasticity signaling axes frequently reused in tumors.",
+    "synonym_terms_summary": [
+      "KEGG_MEDICUS_VARIANT_MUTATION_INACTIVATED_APC_TO_WNT_SIGNALING_PATHWAY",
+      "KEGG_MEDICUS_VARIANT_MUTATION_INACTIVATED_AXIN_TO_WNT_SIGNALING_PATHWAY",
+      "KEGG_MEDICUS_VARIANT_NOTCH_OVEREXPRESSION_TO_NOTCH_SIGNALING_PATHWAY",
+      "HALLMARK_WNT_BETA_CATENIN_SIGNALING",
+      "KEGG_TGF_BETA_SIGNALING_PATHWAY"
+    ],
+    "upstream_triggers": [],
+    "mediators": [],
+    "downstream_programs": [
+      "KEGG_TGF_BETA_SIGNALING_PATHWAY",
+      "HALLMARK_WNT_BETA_CATENIN_SIGNALING",
+      "Downregulation of TGF-beta receptor signaling"
+    ],
+    "mechanism_chain": [],
+    "ambiguity_notes": [
+      "This curated axis is rule-defined and should be interpreted together with weighted multi-membership evidence."
+    ],
+    "experiment_readouts": [],
+    "evidence_ids": {
+      "term_ids": [
+        "KEGG_MEDICUS_VARIANT_MUTATION_INACTIVATED_APC_TO_WNT_SIGNALING_PATHWAY",
+        "KEGG_MEDICUS_VARIANT_MUTATION_INACTIVATED_AXIN_TO_WNT_SIGNALING_PATHWAY",
+        "KEGG_MEDICUS_VARIANT_NOTCH_OVEREXPRESSION_TO_NOTCH_SIGNALING_PATHWAY",
+        "HALLMARK_WNT_BETA_CATENIN_SIGNALING",
+        "KEGG_TGF_BETA_SIGNALING_PATHWAY",
+        "Degradation of beta-catenin by the destruction complex",
+        "Downregulation of TGF-beta receptor signaling",
+        "Hedgehog ligand biogenesis"
+      ],
+      "axis_ids": [
+        "CUR_AXIS_02"
+      ]
+    }
+  },
+  {
+    "axis_id": "CUR_AXIS_03",
+    "canonical_name": "cell-cycle/proliferation program",
+    "short_definition": "Cell-cycle progression, proliferation, checkpoint, and MYC/E2F-associated activity.",
+    "synonym_terms_summary": [
+      "HALLMARK_E2F_TARGETS",
+      "HALLMARK_MYC_TARGETS_V1",
+      "HALLMARK_MYC_TARGETS_V2",
+      "KEGG_MEDICUS_VARIANT_AMPLIFIED_MYC_TO_CELL_CYCLE_G1_S",
+      "KEGG_MEDICUS_VARIANT_AMPLIFIED_MYC_TO_P27_CELL_CYCLE_G1_S"
+    ],
+    "upstream_triggers": [],
+    "mediators": [],
+    "downstream_programs": [
+      "HALLMARK_MYC_TARGETS_V1",
+      "HALLMARK_E2F_TARGETS",
+      "HALLMARK_G2M_CHECKPOINT"
+    ],
+    "mechanism_chain": [],
+    "ambiguity_notes": [
+      "This curated axis is rule-defined and should be interpreted together with weighted multi-membership evidence."
+    ],
+    "experiment_readouts": [],
+    "evidence_ids": {
+      "term_ids": [
+        "HALLMARK_E2F_TARGETS",
+        "HALLMARK_MYC_TARGETS_V1",
+        "HALLMARK_MYC_TARGETS_V2",
+        "KEGG_MEDICUS_VARIANT_AMPLIFIED_MYC_TO_CELL_CYCLE_G1_S",
+        "KEGG_MEDICUS_VARIANT_AMPLIFIED_MYC_TO_P27_CELL_CYCLE_G1_S",
+        "APC/C:Cdh1 mediated degradation of Cdc20 and other APC/C:Cdh1 targeted proteins in late mitosis/early G1",
+        "Autodegradation of Cdh1 by Cdh1:APC/C",
+        "Transcription of E2F targets under negative control by DREAM complex"
+      ],
+      "axis_ids": [
+        "CUR_AXIS_03"
+      ]
+    }
+  },
+  {
+    "axis_id": "CUR_AXIS_04",
+    "canonical_name": "DNA-damage/p53 apoptotic program",
+    "short_definition": "DNA damage sensing/repair and p53/cell death related mechanisms.",
+    "synonym_terms_summary": [
+      "HALLMARK_P53_PATHWAY",
+      "KEGG_P53_SIGNALING_PATHWAY",
+      "Regulation of TP53 Activity through Methylation",
+      "Regulation of TP53 Degradation",
+      "Stabilization of p53"
+    ],
+    "upstream_triggers": [],
+    "mediators": [],
+    "downstream_programs": [
+      "HALLMARK_APOPTOSIS",
+      "HALLMARK_P53_PATHWAY",
+      "KEGG_P53_SIGNALING_PATHWAY"
+    ],
+    "mechanism_chain": [],
+    "ambiguity_notes": [
+      "This curated axis is rule-defined and should be interpreted together with weighted multi-membership evidence."
+    ],
+    "experiment_readouts": [],
+    "evidence_ids": {
+      "term_ids": [
+        "HALLMARK_P53_PATHWAY",
+        "KEGG_P53_SIGNALING_PATHWAY",
+        "Regulation of TP53 Activity through Methylation",
+        "Regulation of TP53 Degradation",
+        "Stabilization of p53",
+        "TP53 Regulates Metabolic Genes",
+        "TP53 regulates transcription of several additional cell death genes whose specific roles in p53-dependent apoptosis remain uncertain",
+        "GO:0043518"
+      ],
+      "axis_ids": [
+        "CUR_AXIS_04"
+      ]
+    }
+  },
+  {
+    "axis_id": "CUR_AXIS_05",
+    "canonical_name": "immune antigen-presentation/TIL-associated program",
+    "short_definition": "Adaptive immune, antigen presentation, and TIL-associated processes.",
+    "synonym_terms_summary": [
+      "FCERI mediated NF-kB activation",
+      "macrophage chemotaxis",
+      "AMPK-induced ERAD and lysosome mediated degradation of PD-L1(CD274)",
+      "Antigen Presentation: Folding, assembly and peptide loading of class I MHC",
+      "Antigen activates B Cell Receptor (BCR) leading to generation of second messengers"
+    ],
+    "upstream_triggers": [],
+    "mediators": [],
+    "downstream_programs": [
+      "FCGR activation",
+      "CD22 mediated BCR regulation",
+      "Role of phospholipids in phagocytosis",
+      "KEGG_MEDICUS_REFERENCE_ARNO_ARF_ACTB_G_SIGNALING_PATHWAY"
+    ],
+    "mechanism_chain": [],
+    "ambiguity_notes": [
+      "This curated axis is rule-defined and should be interpreted together with weighted multi-membership evidence."
+    ],
+    "experiment_readouts": [],
+    "evidence_ids": {
+      "term_ids": [
+        "FCERI mediated NF-kB activation",
+        "GO:0048246",
+        "AMPK-induced ERAD and lysosome mediated degradation of PD-L1(CD274)",
+        "Antigen Presentation: Folding, assembly and peptide loading of class I MHC",
+        "Antigen activates B Cell Receptor (BCR) leading to generation of second messengers",
+        "Antigen processing-Cross presentation",
+        "Antigen processing: Ub, ATP-independent proteasomal degradation",
+        "GO:0050853"
+      ],
+      "axis_ids": [
+        "CUR_AXIS_05"
+      ]
+    }
+  },
+  {
+    "axis_id": "CUR_AXIS_06",
+    "canonical_name": "oxidative-inflammatory program",
+    "short_definition": "Inflammatory cytokine and oxidative stress signaling, including IL6/JAK/STAT and TNF/NFKB themes.",
+    "synonym_terms_summary": [
+      "HALLMARK_IL6_JAK_STAT3_SIGNALING",
+      "Gene and protein expression by JAK-STAT signaling after Interleukin-12 stimulation",
+      "leukocyte migration involved in inflammatory response",
+      "HALLMARK_INFLAMMATORY_RESPONSE",
+      "HALLMARK_TNFA_SIGNALING_VIA_NFKB"
+    ],
+    "upstream_triggers": [],
+    "mediators": [],
+    "downstream_programs": [
+      "HALLMARK_IL6_JAK_STAT3_SIGNALING",
+      "HALLMARK_INFLAMMATORY_RESPONSE",
+      "HALLMARK_TNFA_SIGNALING_VIA_NFKB",
+      "response to hydrogen peroxide",
+      "KEGG_OXIDATIVE_PHOSPHORYLATION"
+    ],
+    "mechanism_chain": [],
+    "ambiguity_notes": [
+      "This curated axis is rule-defined and should be interpreted together with weighted multi-membership evidence."
+    ],
+    "experiment_readouts": [],
+    "evidence_ids": {
+      "term_ids": [
+        "HALLMARK_IL6_JAK_STAT3_SIGNALING",
+        "Gene and protein expression by JAK-STAT signaling after Interleukin-12 stimulation",
+        "GO:0002523",
+        "HALLMARK_INFLAMMATORY_RESPONSE",
+        "HALLMARK_TNFA_SIGNALING_VIA_NFKB",
+        "HALLMARK_OXIDATIVE_PHOSPHORYLATION",
+        "HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY",
+        "KEGG_JAK_STAT_SIGNALING_PATHWAY"
+      ],
+      "axis_ids": [
+        "CUR_AXIS_06"
+      ]
+    }
+  },
+  {
+    "axis_id": "CUR_AXIS_07",
+    "canonical_name": "complement/humoral immune program",
+    "short_definition": "Humoral immune and complement-related signaling.",
+    "synonym_terms_summary": [
+      "Classical antibody-mediated complement activation",
+      "Complement cascade",
+      "Initial triggering of complement",
+      "Regulation of Complement cascade",
+      "complement activation, classical pathway"
+    ],
+    "upstream_triggers": [],
+    "mediators": [],
+    "downstream_programs": [
+      "Classical antibody-mediated complement activation",
+      "Initial triggering of complement",
+      "Regulation of Complement cascade"
+    ],
+    "mechanism_chain": [],
+    "ambiguity_notes": [
+      "This curated axis is rule-defined and should be interpreted together with weighted multi-membership evidence."
+    ],
+    "experiment_readouts": [],
+    "evidence_ids": {
+      "term_ids": [
+        "Classical antibody-mediated complement activation",
+        "Complement cascade",
+        "Initial triggering of complement",
+        "Regulation of Complement cascade",
+        "GO:0006958",
+        "Creation of C4 and C2 activators",
+        "GO:0044027",
+        "GO:0008228"
+      ],
+      "axis_ids": [
+        "CUR_AXIS_07"
+      ]
+    }
+  },
+  {
+    "axis_id": "CUR_AXIS_08",
+    "canonical_name": "ECM-adhesion/EMT remodeling program",
+    "short_definition": "Extracellular matrix, adhesion, EMT, stromal remodeling, and invasion-associated processes.",
+    "synonym_terms_summary": [
+      "TGF-beta receptor signaling in EMT (epithelial to mesenchymal transition)",
+      "HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION",
+      "Assembly of collagen fibrils and other multimeric structures",
+      "Cell-extracellular matrix interactions",
+      "Collagen biosynthesis and modifying enzymes"
+    ],
+    "upstream_triggers": [],
+    "mediators": [],
+    "downstream_programs": [
+      "HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION",
+      "KEGG_ECM_RECEPTOR_INTERACTION",
+      "Regulation of MITF-M-dependent genes involved in extracellular matrix, focal adhesion and epithelial-to-mesenchymal transition",
+      "HALLMARK_UV_RESPONSE_DN",
+      "nuclear migration"
+    ],
+    "mechanism_chain": [],
+    "ambiguity_notes": [
+      "This curated axis is rule-defined and should be interpreted together with weighted multi-membership evidence."
+    ],
+    "experiment_readouts": [],
+    "evidence_ids": {
+      "term_ids": [
+        "TGF-beta receptor signaling in EMT (epithelial to mesenchymal transition)",
+        "HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION",
+        "Assembly of collagen fibrils and other multimeric structures",
+        "Cell-extracellular matrix interactions",
+        "Collagen biosynthesis and modifying enzymes",
+        "Collagen chain trimerization",
+        "Collagen degradation",
+        "Collagen formation"
+      ],
+      "axis_ids": [
+        "CUR_AXIS_08"
+      ]
+    }
+  },
+  {
+    "axis_id": "CUR_AXIS_09",
+    "canonical_name": "angiogenesis/endothelial program",
+    "short_definition": "Vascular, endothelial, and angiogenic remodeling.",
+    "synonym_terms_summary": [
+      "HALLMARK_ANGIOGENESIS",
+      "Cell surface interactions at the vascular wall",
+      "blood vessel development",
+      "positive regulation of blood vessel endothelial cell migration",
+      "Basigin interactions"
+    ],
+    "upstream_triggers": [],
+    "mediators": [],
+    "downstream_programs": [
+      "HALLMARK_ANGIOGENESIS",
+      "Cell surface interactions at the vascular wall",
+      "positive regulation of blood vessel endothelial cell migration"
+    ],
+    "mechanism_chain": [],
+    "ambiguity_notes": [
+      "This curated axis is rule-defined and should be interpreted together with weighted multi-membership evidence."
+    ],
+    "experiment_readouts": [],
+    "evidence_ids": {
+      "term_ids": [
+        "HALLMARK_ANGIOGENESIS",
+        "Cell surface interactions at the vascular wall",
+        "GO:0001568",
+        "GO:0043536",
+        "Basigin interactions",
+        "Scavenging of heme from plasma",
+        "GO:0035904",
+        "GO:0046697"
+      ],
+      "axis_ids": [
+        "CUR_AXIS_09"
+      ]
+    }
+  },
+  {
+    "axis_id": "CUR_AXIS_10",
+    "canonical_name": "hypoxia-metabolic stress program",
+    "short_definition": "Hypoxia, ER stress, UPR, mitochondrial stress, and metabolic rewiring.",
+    "synonym_terms_summary": [
+      "HALLMARK_CHOLESTEROL_HOMEOSTASIS",
+      "HALLMARK_HYPOXIA",
+      "HALLMARK_UNFOLDED_PROTEIN_RESPONSE",
+      "ATF6 (ATF6-alpha) activates chaperone genes",
+      "ATF6 (ATF6-alpha) activates chaperones"
+    ],
+    "upstream_triggers": [],
+    "mediators": [],
+    "downstream_programs": [
+      "HALLMARK_HYPOXIA",
+      "HALLMARK_UNFOLDED_PROTEIN_RESPONSE",
+      "HALLMARK_CHOLESTEROL_HOMEOSTASIS",
+      "mitochondrial electron transport, cytochrome c to oxygen",
+      "Cellular response to hypoxia"
+    ],
+    "mechanism_chain": [],
+    "ambiguity_notes": [
+      "This curated axis is rule-defined and should be interpreted together with weighted multi-membership evidence."
+    ],
+    "experiment_readouts": [],
+    "evidence_ids": {
+      "term_ids": [
+        "HALLMARK_CHOLESTEROL_HOMEOSTASIS",
+        "HALLMARK_HYPOXIA",
+        "HALLMARK_UNFOLDED_PROTEIN_RESPONSE",
+        "ATF6 (ATF6-alpha) activates chaperone genes",
+        "ATF6 (ATF6-alpha) activates chaperones",
+        "GO:0036500",
+        "Cellular response to chemical stress",
+        "Cellular response to hypoxia"
+      ],
+      "axis_ids": [
+        "CUR_AXIS_10"
+      ]
+    }
+  },
+  {
+    "axis_id": "CUR_AXIS_11",
+    "canonical_name": "hormone-receptor signaling program",
+    "short_definition": "Steroid hormone and receptor signaling programs, especially relevant in breast and related tumors.",
+    "synonym_terms_summary": [
+      "KEGG_MEDICUS_REFERENCE_NUCLEAR_INITIATED_ESTROGEN_SIGNALING_PATHWAY",
+      "Estrogen-dependent gene expression",
+      "androgen receptor signaling pathway",
+      "cellular response to estradiol stimulus",
+      "regulation of androgen receptor signaling pathway"
+    ],
+    "upstream_triggers": [],
+    "mediators": [],
+    "downstream_programs": [
+      "KEGG_MEDICUS_REFERENCE_NUCLEAR_INITIATED_ESTROGEN_SIGNALING_PATHWAY",
+      "response to steroid hormone",
+      "androgen receptor signaling pathway"
+    ],
+    "mechanism_chain": [],
+    "ambiguity_notes": [
+      "This curated axis is rule-defined and should be interpreted together with weighted multi-membership evidence."
+    ],
+    "experiment_readouts": [],
+    "evidence_ids": {
+      "term_ids": [
+        "KEGG_MEDICUS_REFERENCE_NUCLEAR_INITIATED_ESTROGEN_SIGNALING_PATHWAY",
+        "Estrogen-dependent gene expression",
+        "GO:0030521",
+        "GO:0071392",
+        "GO:0060765",
+        "GO:0048545",
+        "FGFR2 alternative splicing",
+        "KEGG_MEDICUS_REFERENCE_TRANSCRIPTIONAL_ACTIVATION_BY_ACETYLATION_OF_H3K27"
+      ],
+      "axis_ids": [
+        "CUR_AXIS_11"
+      ]
+    }
+  },
+  {
+    "axis_id": "CUR_AXIS_12",
+    "canonical_name": "generic cancer pathway program",
+    "short_definition": "Cancer-specific pathway collections that are reportable but not yet cleanly assigned to a narrower curated mechanism axis.",
+    "synonym_terms_summary": [
+      "Signaling by Ligand-Responsive EGFR Variants in Cancer",
+      "Signaling by EGFR in Cancer",
+      "Signaling by ERBB2 in Cancer",
+      "KEGG_BLADDER_CANCER",
+      "Signaling by NOTCH1 HD Domain Mutants in Cancer"
+    ],
+    "upstream_triggers": [],
+    "mediators": [],
+    "downstream_programs": [
+      "Signaling by Ligand-Responsive EGFR Variants in Cancer",
+      "Signaling by EGFR in Cancer",
+      "KEGG_BLADDER_CANCER",
+      "Signaling by NOTCH1 HD Domain Mutants in Cancer"
+    ],
+    "mechanism_chain": [],
+    "ambiguity_notes": [
+      "This curated axis is rule-defined and should be interpreted together with weighted multi-membership evidence."
+    ],
+    "experiment_readouts": [],
+    "evidence_ids": {
+      "term_ids": [
+        "Signaling by Ligand-Responsive EGFR Variants in Cancer",
+        "Signaling by EGFR in Cancer",
+        "Signaling by ERBB2 in Cancer",
+        "KEGG_BLADDER_CANCER",
+        "Signaling by NOTCH1 HD Domain Mutants in Cancer",
+        "Constitutive Signaling by NOTCH1 HD Domain Mutants",
+        "NOTCH2 Activation and Transmission of Signal to the Nucleus",
+        "NOTCH3 Activation and Transmission of Signal to the Nucleus"
+      ],
+      "axis_ids": [
+        "CUR_AXIS_12"
+      ]
+    }
+  },
+  {
+    "axis_id": "CUR_AXIS_90",
+    "canonical_name": "organ-physiology context program",
+    "short_definition": "Organ-specific physiology and developmental context terms that are usually not suitable as dominant pan-cancer mechanisms.",
+    "synonym_terms_summary": [
+      "positive regulation of dendritic spine development",
+      "camera-type eye morphogenesis",
+      "cornification",
+      "detection of temperature stimulus involved in sensory perception of pain",
+      "embryonic skeletal system development"
+    ],
+    "upstream_triggers": [],
+    "mediators": [],
+    "downstream_programs": [],
+    "mechanism_chain": [],
+    "ambiguity_notes": [
+      "This curated axis is context-oriented and is usually not suitable as a dominant pan-cancer mechanism."
+    ],
+    "experiment_readouts": [],
+    "evidence_ids": {
+      "term_ids": [
+        "GO:0060999",
+        "GO:0048593",
+        "GO:0070268",
+        "GO:0050965",
+        "GO:0048706",
+        "GO:0003094",
+        "GO:0001701",
+        "GO:1900272"
+      ],
+      "axis_ids": [
+        "CUR_AXIS_90"
+      ]
+    }
+  },
+  {
+    "axis_id": "CUR_AXIS_91",
+    "canonical_name": "drug/xenobiotic context program",
+    "short_definition": "Drug ADME, xenobiotic, and exposure-response terms usually downgraded for reportability.",
+    "synonym_terms_summary": [
+      "KEGG_LIMONENE_AND_PINENE_DEGRADATION",
+      "Prednisone ADME"
+    ],
+    "upstream_triggers": [],
+    "mediators": [],
+    "downstream_programs": [],
+    "mechanism_chain": [],
+    "ambiguity_notes": [
+      "This curated axis is context-oriented and is usually not suitable as a dominant pan-cancer mechanism."
+    ],
+    "experiment_readouts": [],
+    "evidence_ids": {
+      "term_ids": [
+        "KEGG_LIMONENE_AND_PINENE_DEGRADATION",
+        "Prednisone ADME"
+      ],
+      "axis_ids": [
+        "CUR_AXIS_91"
+      ]
+    }
+  },
+  {
+    "axis_id": "CUR_AXIS_92",
+    "canonical_name": "viral/pathogen context program",
+    "short_definition": "Viral or pathogen-associated mechanisms that are usually not suitable for generic pan-cancer dominant mechanism reporting.",
+    "synonym_terms_summary": [
+      "Virus Assembly and Release",
+      "host-mediated activation of viral process",
+      "positive regulation of viral entry into host cell"
+    ],
+    "upstream_triggers": [],
+    "mediators": [],
+    "downstream_programs": [],
+    "mechanism_chain": [],
+    "ambiguity_notes": [
+      "This curated axis is context-oriented and is usually not suitable as a dominant pan-cancer mechanism."
+    ],
+    "experiment_readouts": [],
+    "evidence_ids": {
+      "term_ids": [
+        "Virus Assembly and Release",
+        "GO:0044794",
+        "GO:0046598"
+      ],
+      "axis_ids": [
+        "CUR_AXIS_92"
+      ]
+    }
+  },
+  {
+    "axis_id": "CUR_AXIS_93",
+    "canonical_name": "housekeeping RNA/trafficking context program",
+    "short_definition": "Housekeeping translation/RNA processing/trafficking terms with lower report specificity.",
+    "synonym_terms_summary": [
+      "lncRNA-mediated post-transcriptional gene silencing",
+      "selenocysteine incorporation",
+      "Golgi Associated Vesicle Biogenesis",
+      "KEGG_MEDICUS_REFERENCE_COPI_VESICLE_FORMATION",
+      "cytoplasmic translation"
+    ],
+    "upstream_triggers": [],
+    "mediators": [],
+    "downstream_programs": [],
+    "mechanism_chain": [],
+    "ambiguity_notes": [
+      "This curated axis is context-oriented and is usually not suitable as a dominant pan-cancer mechanism."
+    ],
+    "experiment_readouts": [],
+    "evidence_ids": {
+      "term_ids": [
+        "GO:0000512",
+        "GO:0001514",
+        "Golgi Associated Vesicle Biogenesis",
+        "KEGG_MEDICUS_REFERENCE_COPI_VESICLE_FORMATION",
+        "GO:0002181",
+        "GO:0002183",
+        "mRNA 3'-end processing",
+        "mRNA Polyadenylation"
+      ],
+      "axis_ids": [
+        "CUR_AXIS_93"
+      ]
+    }
+  }
+]

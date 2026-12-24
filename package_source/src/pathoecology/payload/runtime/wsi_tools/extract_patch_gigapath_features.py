@@ -1,0 +1,223 @@
+from __future__ import annotations
+import argparse
+import json
+import os
+from pathlib import Path
+from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
+import numpy as np
+from PIL import Image
+import torch
+from torch.utils.data import Dataset, DataLoader
+try:
+    from tqdm import tqdm
+except Exception:
+    tqdm = None
+import timm
+from torchvision import transforms
+try:
+    from huggingface_hub import login as hf_login
+except Exception:
+    hf_login = None
+
+def _read_sample_list(path: str) -> List[str]:
+    sids: List[str] = []
+    with open(path, 'r', encoding='utf-8') as f:
+        for line in f:
+            t = line.strip()
+            if not t or t.startswith('#'):
+                continue
+            sids.append(t)
+    return sids
+
+def _flatten_patch_metadata(meta_path: Path) -> Dict[str, Dict[str, Any]]:
+    if not meta_path.exists():
+        return {}
+    with open(meta_path, 'r', encoding='utf-8') as f:
+        payload = json.load(f)
+    mapping: Dict[str, Dict[str, Any]] = {}
+    if isinstance(payload, dict):
+        for (k, v) in payload.items():
+            if isinstance(v, dict):
+                mapping[str(k)] = v
+    elif isinstance(payload, list):
+        for entry in payload:
+            if isinstance(entry, dict):
+                for (k, v) in entry.items():
+                    if isinstance(v, dict):
+                        mapping[str(k)] = v
+    return mapping
+
+def _infer_row_col(name: str) -> Tuple[int, int]:
+    stem = Path(name).stem
+    parts = stem.rsplit('_', 2)
+    if len(parts) >= 3:
+        try:
+            row = int(parts[-2])
+            col = int(parts[-1])
+            return (row, col)
+        except ValueError:
+            pass
+    return (-1, -1)
+
+class PatchDataset(Dataset):
+
+    def __init__(self, patch_paths: Sequence[Path], transform, metadata_map: Optional[Dict[str, Dict[str, Any]]]=None) -> None:
+        self.patch_paths = list(patch_paths)
+        self.transform = transform
+        self.metadata_map = metadata_map or {}
+        self.rows: List[int] = []
+        self.cols: List[int] = []
+        self.bg: List[float] = []
+        for path in self.patch_paths:
+            name = path.name
+            meta = self.metadata_map.get(name, {})
+            row = meta.get('row')
+            col = meta.get('col')
+            if row is None or col is None:
+                (row, col) = _infer_row_col(name)
+            self.rows.append(int(row) if row is not None else -1)
+            self.cols.append(int(col) if col is not None else -1)
+            self.bg.append(float(meta.get('background_ratio', float('nan'))))
+
+    def __len__(self) -> int:
+        return len(self.patch_paths)
+
+    def __getitem__(self, idx: int):
+        path = self.patch_paths[idx]
+        with Image.open(path) as img:
+            img = img.convert('RGB')
+            tensor = self.transform(img)
+        return (tensor, self.rows[idx], self.cols[idx], self.bg[idx])
+
+def _collate_fn(batch: List[Tuple[torch.Tensor, int, int, float]]):
+    images = torch.stack([b[0] for b in batch], dim=0)
+    rows = torch.tensor([b[1] for b in batch], dtype=torch.long)
+    cols = torch.tensor([b[2] for b in batch], dtype=torch.long)
+    bgr = torch.tensor([b[3] for b in batch], dtype=torch.float32)
+    return (images, rows, cols, bgr)
+
+def _collect_sample_dirs(root: Path, samples: List[str]) -> List[Path]:
+    if samples:
+        dirs = []
+        for sid in samples:
+            candidate = root / sid
+            if not candidate.exists():
+                raise FileNotFoundError(f'Sample directory not found: {candidate}')
+            dirs.append(candidate)
+        return dirs
+    return sorted([p for p in root.iterdir() if p.is_dir()])
+
+def _build_transform():
+    return transforms.Compose([transforms.Resize(518, interpolation=transforms.InterpolationMode.BICUBIC), transforms.CenterCrop(518), transforms.ToTensor(), transforms.Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))])
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--patch-root', required=True)
+    parser.add_argument('--output-dir', required=True)
+    parser.add_argument('--samples', nargs='*', default=[])
+    parser.add_argument('--sample-list', default='')
+    parser.add_argument('--file-ext', default='.png')
+    parser.add_argument('--batch-size', type=int, default=128)
+    parser.add_argument('--num-workers', type=int, default=4)
+    parser.add_argument('--device', default='cuda:0')
+    parser.add_argument('--no-amp', action='store_true')
+    parser.add_argument('--skip-existing', action='store_true')
+    parser.add_argument('--continue-on-error', action='store_true')
+    parser.add_argument('--max-patches', type=int, default=0)
+    parser.add_argument('--hf-token', default=os.environ.get('GIGAPATH_HF_TOKEN') or os.environ.get('HF_TOKEN') or '')
+    parser.add_argument('--model-name', default='hf_hub:prov-gigapath/prov-gigapath', help='timm model identifier')
+    return parser.parse_args()
+
+def _login_hf(token: str) -> None:
+    if not token:
+        return
+    if hf_login is None:
+        raise RuntimeError('huggingface_hub is required to login but is not installed')
+    hf_login(token=token)
+
+def _build_model(model_name: str, device: torch.device):
+    model = timm.create_model(model_name, pretrained=True).eval()
+    model = model.to(device)
+    return model
+
+@torch.inference_mode()
+def encode_sample(sample_dir: Path, model, transform, device: torch.device, batch_size: int, num_workers: int, use_amp: bool, file_ext: str, max_patches: int=0) -> Dict[str, Any]:
+    patch_dir = sample_dir / 'patches'
+    if not patch_dir.exists():
+        raise FileNotFoundError(f'Patch directory missing: {patch_dir}')
+    patch_paths = sorted(patch_dir.glob(f'*{file_ext}'))
+    if not patch_paths:
+        raise RuntimeError(f"No patch files with extension '{file_ext}' under {patch_dir}")
+    if max_patches > 0:
+        patch_paths = patch_paths[:max_patches]
+    metadata_map = _flatten_patch_metadata(sample_dir / 'patch_metadata.json')
+    dataset = PatchDataset(patch_paths, transform, metadata_map)
+    loader = DataLoader(dataset, batch_size=batch_size, shuffle=False, num_workers=num_workers, pin_memory=device.type == 'cuda', collate_fn=_collate_fn)
+    feats: List[torch.Tensor] = []
+    rows: List[np.ndarray] = []
+    cols: List[np.ndarray] = []
+    bgrs: List[np.ndarray] = []
+    iterator: Iterable[Any]
+    if tqdm is not None:
+        iterator = tqdm(loader, desc=f'Encode {sample_dir.name}')
+    else:
+        iterator = loader
+    autocast_kwargs = None
+    if device.type == 'cuda' and use_amp:
+        autocast_kwargs = {'device_type': 'cuda', 'dtype': torch.float16}
+    for (images, batch_rows, batch_cols, batch_bgr) in iterator:
+        images = images.to(device, non_blocking=True)
+        if autocast_kwargs is not None:
+            with torch.autocast(**autocast_kwargs):
+                emb = model(images)
+        else:
+            emb = model(images)
+        feats.append(emb.detach().cpu().float())
+        rows.append(batch_rows.numpy())
+        cols.append(batch_cols.numpy())
+        bgrs.append(batch_bgr.numpy())
+    embeddings = torch.cat(feats, dim=0).numpy().astype(np.float32)
+    rows_arr = np.concatenate(rows, axis=0).astype(np.int32)
+    cols_arr = np.concatenate(cols, axis=0).astype(np.int32)
+    bgr_arr = np.concatenate(bgrs, axis=0).astype(np.float32)
+    return {'embeddings': embeddings, 'rows': rows_arr, 'cols': cols_arr, 'background_ratio': bgr_arr, 'num_patches': embeddings.shape[0], 'patch_dir': str(patch_dir)}
+
+def main() -> None:
+    args = parse_args()
+    _login_hf(args.hf_token)
+    patch_root = Path(args.patch_root).expanduser().resolve()
+    if not patch_root.exists():
+        raise SystemExit(f'Patch root not found: {patch_root}')
+    output_dir = Path(args.output_dir).expanduser().resolve()
+    output_dir.mkdir(parents=True, exist_ok=True)
+    sample_ids: List[str] = list(args.samples)
+    if args.sample_list:
+        sample_ids.extend(_read_sample_list(args.sample_list))
+    seen = set()
+    ordered_samples: List[str] = []
+    for sid in sample_ids:
+        if sid not in seen:
+            ordered_samples.append(sid)
+            seen.add(sid)
+    device = torch.device(args.device)
+    model = _build_model(args.model_name, device)
+    transform = _build_transform()
+    sample_dirs = _collect_sample_dirs(patch_root, ordered_samples)
+    use_amp = not args.no_amp
+    for sample_dir in sample_dirs:
+        sid = sample_dir.name
+        out_path = output_dir / f'{sid}.npz'
+        if args.skip_existing and out_path.exists():
+            print(f'[SKIP] {sid} (exists)')
+            continue
+        try:
+            payload = encode_sample(sample_dir=sample_dir, model=model, transform=transform, device=device, batch_size=args.batch_size, num_workers=args.num_workers, use_amp=use_amp, file_ext=args.file_ext, max_patches=args.max_patches)
+        except Exception as exc:
+            print(f'[ERROR] {sid}: {exc}')
+            if not args.continue_on_error:
+                raise
+            continue
+        np.savez_compressed(out_path, embeddings=payload['embeddings'], rows=payload['rows'], cols=payload['cols'], background_ratio=payload['background_ratio'])
+        print(f"[DONE] {sid}: {payload['num_patches']} patches -> {out_path}")
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PathoEcology · Clinical models</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3f0;color:#20283a;font:15px/1.55 Arial,sans-serif}main{max-width:1530px;margin:auto;padding:30px 4vw}header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1{margin:5px 0;font-size:30px}h2{font-size:17px;margin:0}small{color:#59667b;font-size:13px}b{color:#3e547e}section{border:1px solid #dce0e7;border-radius:12px;background:white;padding:18px 22px;margin-top:18px}input,select,button{padding:10px;background:white;border:1px solid #c5cad4;color:#34415a;border-radius:6px;font:inherit}input{min-width:200px;flex:1}button{cursor:pointer}button:disabled{opacity:.42;cursor:default}nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e6e9ef;padding:9px 8px}th{background:#f0f2f7;color:#34415a;white-space:nowrap}td:first-child,th:first-child{text-align:left}td:nth-child(2){text-align:left;overflow-wrap:anywhere;min-width:185px;max-width:460px}th:nth-child(2){text-align:left}tr:hover{background:#f5f7fb}summary{cursor:pointer;font-weight:bold}article{overflow-x:auto}#count{flex:1}p{margin:6px 0}.pill{font-size:13px;background:#eaf0fa;border-radius:14px;padding:5px 13px;color:#2b4067}
+button:enabled:hover{background:#eaf0fa;border-color:#3e547e}:focus-visible{outline:2px solid #3e547e;outline-offset:2px}
+</style>
+
+<link rel="stylesheet" href="/static/models.css">
+<main>
+<header><div><b>PathoEcology</b><h1>Clinical evidence</h1></div>
+<nav><button id="modelsTab" aria-pressed="true">Prediction models</button>
+<button id="assocTab" aria-pressed="false">Cohort associations</button></nav></header>
+<div id="overview">
+<p>Explore 26 endpoints across five cancers. Choose a row to inspect the model, its five folds and the features that contributed to predictions.</p>
+<section><nav><select id="organ" aria-label="Tissue"><option value="">All tissues</option></select>
+<input id="search" type="search" placeholder="Search endpoints and leading features" aria-label="Search endpoints">
+<span id="total"></span></nav>
+<article><table><thead><tr><th>Tissue</th><th>Endpoint</th><th>Total</th><th>Cases / events</th>
+<th>Leading image feature</th><th>AUROC or C-index<br>Mean ± s.d.</th></tr></thead><tbody id="overviewRows"></tbody></table></article>
+<p class="note">The study selected the RFE configuration and five-fold split separately for each endpoint using held-out performance. The reported results may overestimate performance on new data. Survival metrics include clinical information.</p></section>
+</div>
+<div id="detail" hidden>
+<nav><button id="back">← All models</button><select id="choose" aria-label="Select an endpoint"></select></nav>
+<section><div id="summary"></div><div id="foldTable"></div>
+<p class="note">Each row describes one fold of the selected split. AUROC applies to binary endpoints. C-index applies to survival endpoints. These are internal comparisons.</p></section>
+<section id="casePanel"><h2>Compare a slide</h2><p id="caseNote"></p>
+<form id="fields"></form><div id="results" aria-live="polite"></div></section>
+<section><h2>Image feature contributions</h2>
+<p class="note">Ranked by the mean absolute change in held-out predictions when one input was reset to its training center. Magnitudes are relative to the highest value in this model. Direction summarizes the signed effect. A dash marks a feature never retained.</p>
+<nav><input id="find" type="search" placeholder="Feature name or identifier" aria-label="Find a model feature">
+<select id="block" aria-label="Feature type"><option value="">All features</option><option>Pathway</option><option>PCEP</option><option>SEC</option></select>
+<span id="found"></span></nav><div id="ranking"></div><button id="more">Show more</button></section></div>
+<div id="assoc" hidden><p>Single-feature associations describe groups of patients. They are separate from the multivariable prediction models.</p><section><h2>Search 26,676 associations</h2>
+<nav><select id="ep" aria-label="Endpoint"><option value="">All endpoints</option></select><select id="family" aria-label="Feature"><option value="">All features</option><option value="pathway">Pathways</option><option>SEC</option></select><input id="query" placeholder="Try E2F, PCEP03 or kidney" aria-label="Search terms"><select id="filter" aria-label="Filter"><option value="">All results</option><option value="sig">q &lt; 0.05</option><option value="na">Not estimable</option></select><button id="reset">Reset</button></nav>
+<nav><small id="count" aria-live="polite"></small><button id="prev">Previous</button><button id="next">Next</button></nav>
+<article><table><thead><tr><th>Endpoint</th><th>Feature</th><th>Evaluable</th><th>Cases / events</th><th>OR or HR (95% CI)</th><th>P</th><th>q</th></tr></thead><tbody id="rows"></tbody></table></article>
+<p><small>Odds ratios (OR) and hazard ratios (HR) are per standard deviation. Spatial features use a signed log1p transform. Each test uses complete cases. Benjamini–Hochberg adjustment pools endpoints separately for pathways and SEC features. Non-estimable tests enter the correction with P = 1.</small></p>
+<p><small>HMC records the known metastatic site. The liver analysis used kidney as a proxy tissue context. Independence of FAHZU slides at the patient level was not established.</small></p></section>
+</div>
+<p role="status" id="message"></p><footer>Research use only. Slide scores are uncalibrated and cannot determine treatment or prognosis.</footer>
+</main><script src="/static/associations.js"></script><script src="/static/models.js"></script></html>

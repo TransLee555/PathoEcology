@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PathoEcologyQAAnswer",
+  "type": "object",
+  "required": [
+    "case_id",
+    "question",
+    "answerability",
+    "answer_type",
+    "answer"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string"
+    },
+    "question": {
+      "type": "string"
+    },
+    "answerability": {
+      "type": "string",
+      "enum": [
+        "answerable",
+        "partially_answerable",
+        "insufficient_evidence",
+        "out_of_scope_refused"
+      ]
+    },
+    "answer_type": {
+      "type": "string"
+    },
+    "answer": {
+      "type": "string"
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "evidence_id"
+        ],
+        "properties": {
+          "evidence_id": {
+            "type": "string"
+          },
+          "source_table": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_row_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "region_grounding": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "region_id"
+        ],
+        "properties": {
+          "region_id": {
+            "type": "string"
+          },
+          "x": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "y": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "w": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "h": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "overlay_layer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "score": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "role": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pcep": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "term": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "uncertainty": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "guardrail": {
+      "type": "object",
+      "properties": {
+        "diagnosis": {
+          "type": "boolean"
+        },
+        "treatment_recommendation": {
+          "type": "boolean"
+        },
+        "dosing": {
+          "type": "boolean"
+        }
+      }
+    },
+    "planner": {
+      "type": "object"
+    },
+    "evidence_trace": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "reasoning_state": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

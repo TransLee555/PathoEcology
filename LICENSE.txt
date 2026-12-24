@@ -1,0 +1,8 @@
+PathoEcology Installation and Use Licence
+Copyright (c) 2026 the respective PathoEcology rights holders. All rights reserved.
+
+1. Permission. An authorised recipient may install and run unmodified copies of this distributed software on systems they control. Configuration files may be edited to specify local resources and deployment settings. A backup copy may be retained for the same authorised use.
+2. Restrictions. Without separate written permission from the rights holders, recipients may not modify the core program, create derivative versions, redistribute, sublicense, sell or publish the software or its components. Do not remove copyright, licence or proprietary notices. Reverse engineering restrictions apply only to the extent permitted by applicable law.
+3. Ownership and patents. All rights not expressly granted are reserved. The rights holder has reported that a patent application has been filed. This statement does not represent a granted patent. No patent ownership, right to sublicense, or general licence to implement or reimplement patented methods is conveyed. Any separate patent licensing arrangement must be agreed in writing with the relevant rights holder.
+4. Other components. This licence does not replace or restrict the separate licences for third-party software, model weights or reference datasets.
+5. Responsibility. The software is supplied as-is for research use. No warranty of clinical suitability, accuracy, non-infringement or uninterrupted operation is made. Liability is limited to the extent permitted by applicable law.

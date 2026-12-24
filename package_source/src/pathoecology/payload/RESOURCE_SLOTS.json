@@ -1,0 +1,257 @@
+{
+  "python_cellvit": {
+    "path": "assets/python_cellvit",
+    "required_by": [
+      "pathoeco_online/backend/app/services/pipeline_service.py"
+    ]
+  },
+  "python_analysis": {
+    "path": "assets/python_analysis",
+    "required_by": [
+      "pathoeco_online/backend/app/services/pipeline_service.py",
+      "reporting/hipporag_store.py"
+    ]
+  },
+  "cellvit_script": {
+    "path": "assets/cellvit_script",
+    "required_by": [
+      "pathoeco_online/backend/app/services/pipeline_service.py"
+    ]
+  },
+  "conch_root": {
+    "path": "assets/conch_root",
+    "required_by": [
+      "pathoeco_online/backend/app/services/pipeline_service.py"
+    ]
+  },
+  "resource_bbec8d704bbd": {
+    "path": "assets/resource_bbec8d704bbd",
+    "required_by": [
+      "pathoeco_online/backend/app/services/pipeline_service.py"
+    ]
+  },
+  "knowledge_base": {
+    "path": "assets/knowledge_base",
+    "required_by": [
+      "vqa/grounded_dialogue.py",
+      "therapeutics/config.py"
+    ]
+  },
+  "resource_233ac5f47700": {
+    "path": "assets/resource_233ac5f47700",
+    "required_by": [
+      "reporting/agentic_query.py"
+    ]
+  },
+  "resource_c3a718fc024e": {
+    "path": "assets/resource_c3a718fc024e",
+    "required_by": [
+      "reporting/case_graph_llm.py",
+      "reporting/case_graph_llm_v2.py"
+    ]
+  },
+  "resource_7717ba45f641": {
+    "path": "assets/resource_7717ba45f641",
+    "required_by": [
+      "therapeutics/audit_external_drug_cellline_resources.py"
+    ]
+  },
+  "resource_a5aa63fe7820": {
+    "path": "assets/resource_a5aa63fe7820",
+    "required_by": [
+      "therapeutics/audit_external_drug_cellline_resources.py"
+    ]
+  },
+  "resource_9ae7d9d67741": {
+    "path": "assets/resource_9ae7d9d67741",
+    "required_by": [
+      "therapeutics/audit_txgame_evidence_states.py"
+    ]
+  },
+  "resource_a29ae1187996": {
+    "path": "assets/resource_a29ae1187996",
+    "required_by": [
+      "therapeutics/config.py"
+    ]
+  },
+  "resource_c6c4968c7faa": {
+    "path": "assets/resource_c6c4968c7faa",
+    "required_by": [
+      "therapeutics/config.py"
+    ]
+  },
+  "resource_c40b5af4e7a6": {
+    "path": "assets/resource_c40b5af4e7a6",
+    "required_by": [
+      "therapeutics/config.py"
+    ]
+  },
+  "resource_12373d67cd30": {
+    "path": "assets/resource_12373d67cd30",
+    "required_by": [
+      "therapeutics/config.py"
+    ]
+  },
+  "resource_91bd405aac86": {
+    "path": "assets/resource_91bd405aac86",
+    "required_by": [
+      "therapeutics/config.py"
+    ]
+  },
+  "resource_348b164fb6aa": {
+    "path": "assets/resource_348b164fb6aa",
+    "required_by": [
+      "therapeutics/config.py"
+    ]
+  },
+  "resource_7bc8c3a062bd": {
+    "path": "assets/resource_7bc8c3a062bd",
+    "required_by": [
+      "therapeutics/config.py"
+    ]
+  },
+  "resource_ed718a09c42e": {
+    "path": "assets/resource_ed718a09c42e",
+    "required_by": [
+      "therapeutics/config.py"
+    ]
+  },
+  "resource_43ba2b2fb0f5": {
+    "path": "assets/resource_43ba2b2fb0f5",
+    "required_by": [
+      "therapeutics/config.py"
+    ]
+  },
+  "resource_6a150eca7a27": {
+    "path": "assets/resource_6a150eca7a27",
+    "required_by": [
+      "therapeutics/config.py"
+    ]
+  },
+  "resource_d1e49a2f145d": {
+    "path": "assets/resource_d1e49a2f145d",
+    "required_by": [
+      "therapeutics/config.py"
+    ]
+  },
+  "resource_70895bd5a765": {
+    "path": "assets/resource_70895bd5a765",
+    "required_by": [
+      "therapeutics/config.py"
+    ]
+  },
+  "resource_cac19b0f9585": {
+    "path": "assets/resource_cac19b0f9585",
+    "required_by": [
+      "therapeutics/config.py"
+    ]
+  },
+  "resource_f568280e3a53": {
+    "path": "assets/resource_f568280e3a53",
+    "required_by": [
+      "therapeutics/config.py"
+    ]
+  },
+  "resource_6a8d6f9cecc4": {
+    "path": "assets/resource_6a8d6f9cecc4",
+    "required_by": [
+      "therapeutics/config.py"
+    ]
+  },
+  "resource_7fcac577f921": {
+    "path": "assets/resource_7fcac577f921",
+    "required_by": [
+      "therapeutics/config.py"
+    ]
+  },
+  "resource_60cbd2184db0": {
+    "path": "assets/resource_60cbd2184db0",
+    "required_by": [
+      "therapeutics/config.py"
+    ]
+  },
+  "resource_da3bcf6ce2f1": {
+    "path": "assets/resource_da3bcf6ce2f1",
+    "required_by": [
+      "therapeutics/config.py"
+    ]
+  },
+  "resource_80ef4c335c95": {
+    "path": "assets/resource_80ef4c335c95",
+    "required_by": [
+      "therapeutics/config.py"
+    ]
+  },
+  "resource_5ffb6e27b121": {
+    "path": "assets/resource_5ffb6e27b121",
+    "required_by": [
+      "therapeutics/config.py"
+    ]
+  },
+  "resource_5bcc98676cd7": {
+    "path": "assets/resource_5bcc98676cd7",
+    "required_by": [
+      "therapeutics/config.py"
+    ]
+  },
+  "resource_2e820e442740": {
+    "path": "assets/resource_2e820e442740",
+    "required_by": [
+      "therapeutics/config.py"
+    ]
+  },
+  "resource_7593f1b418fe": {
+    "path": "assets/resource_7593f1b418fe",
+    "required_by": [
+      "therapeutics/config.py"
+    ]
+  },
+  "resource_771de882ed40": {
+    "path": "assets/resource_771de882ed40",
+    "required_by": [
+      "therapeutics/config.py"
+    ]
+  },
+  "resource_6bcc6c8d6a66": {
+    "path": "assets/resource_6bcc6c8d6a66",
+    "required_by": [
+      "therapeutics/config.py"
+    ]
+  },
+  "resource_0d1cac39e47e": {
+    "path": "assets/resource_0d1cac39e47e",
+    "required_by": [
+      "therapeutics/review_mechanism_txgame_summary.py"
+    ]
+  },
+  "resource_bd4ab0d344da": {
+    "path": "assets/resource_bd4ab0d344da",
+    "required_by": [
+      "fudan/export_fudan_role_attention_B.py"
+    ]
+  },
+  "resource_e8799cc7ee13": {
+    "path": "assets/resource_e8799cc7ee13",
+    "required_by": [
+      "fudan/export_fudan_role_attention_B.py"
+    ]
+  },
+  "pathway_checkpoint": {
+    "path": "assets/pathway_checkpoint",
+    "required_by": [
+      "fudan/export_fudan_role_attention_B.py"
+    ]
+  },
+  "resource_a5cee4370573": {
+    "path": "assets/resource_a5cee4370573",
+    "required_by": [
+      "fudan/export_fudan_role_attention_B.py"
+    ]
+  },
+  "resource_a24c419ce052": {
+    "path": "assets/resource_a24c419ce052",
+    "required_by": [
+      "fudan/export_fudan_role_attention_B.py"
+    ]
+  }
+}
