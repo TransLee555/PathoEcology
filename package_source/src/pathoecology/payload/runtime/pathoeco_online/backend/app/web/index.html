@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PathoEcology | Spatial Mechanism Analysis and Question Answering</title>
+    <link rel="icon" href="/static/pathoecology-mark.svg?v=slate" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/app.css?v=1.1.1" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar software-topbar">
+        <img class="software-mark" src="/static/pathoecology-mark.svg?v=slate" alt="PathoEcology spatial network logo" width="48" height="48" />
+        <div class="software-topbar-name">
+          <h1>PathoEcology: Spatial Mechanism Analysis and Question Answering for Histology</h1>
+          <p>Local research workbench · 1.1.1</p>
+        </div>
+        <div class="software-features" aria-label="Platform capabilities">
+          <span>WSI Viewer</span>
+          <span>Spatial Mechanism Atlas</span>
+          <a id="modelBrowser" href="/static/clinical26.html">Clinical models · 26</a>
+        </div>
+      </header>
+
+      <section class="workbench-grid">
+        <aside class="control-rail">
+          <section class="rail-card upload-card">
+            <p class="section-kicker">01 Input</p>
+            <h2>Open WSI</h2>
+            <p class="quiet">Your slide is processed on this workstation. Research use only.</p>
+            <input id="caseIdInput" type="text" placeholder="Case label, optional" />
+            <label for="cancerTypeInput">Cancer context (required for inference)</label>
+            <select id="cancerTypeInput" required>
+              <option value="" selected>Select cancer context</option>
+              <option value="Bowel">Bowel</option>
+              <option value="Kidney">Kidney</option>
+              <option value="Breast">Breast</option>
+              <option value="Lung">Lung</option>
+            </select>
+            <div class="file-drop">
+              <input id="slideFileInput" type="file" accept=".svs,.tif,.tiff,.ndpi,.mrxs,.scn,.dcm,.czi,.vms,.vmu,.bif" />
+              <span>SVS, TIFF, NDPI, MRXS, DICOM WSI</span>
+            </div>
+            <button id="uploadSlideBtn" class="primary-action">Load slide locally</button>
+            <button id="clearSlideBtn" class="ghost-action">Clear selection</button>
+            <div class="progress-wrap">
+              <div id="uploadProgress" class="progress-bar"></div>
+            </div>
+            <div id="uploadStatus" class="quiet status-line">Open a WSI on this computer.</div>
+          </section>
+
+          <section class="rail-card">
+            <p class="section-kicker">02 Recent</p>
+            <h2>Slides</h2>
+            <div id="slideList" class="slide-list"></div>
+          </section>
+
+          <section class="rail-card privacy-card">
+            <p class="section-kicker">Evidence Layer</p>
+            <h2>Grounded output</h2>
+            <p class="quiet">Reports and dialogue are generated only after feature extraction and mechanism evidence are available.</p>
+          </section>
+        </aside>
+
+        <section class="viewer-stage">
+          <div class="stage-head">
+            <div>
+              <p class="section-kicker">Whole slide viewer</p>
+              <h2>Evidence canvas</h2>
+            </div>
+            <span id="viewerStatus" class="viewer-pill">No slide loaded</span>
+          </div>
+          <div class="comparison-toolbar">
+            <div class="map-tabs" role="group" aria-label="Evidence view">
+              <button type="button" data-map-mode="morphology" class="active">Tissue</button>
+              <button type="button" data-map-mode="term">Term</button>
+              <button type="button" data-map-mode="pcep">PCEP</button>
+            </div>
+            <div class="view-actions"><button id="selectPatchBtn" type="button" class="compact-action">Select region</button><button id="resetViewsBtn" type="button" class="compact-action">Reset view</button></div>
+          </div>
+          <div class="comparison-grid">
+            <section class="image-panel">
+              <div class="panel-heading"><strong>H&E original</strong><span>Pan &amp; zoom</span></div>
+              <div class="viewer-canvas original-canvas"><div id="originalViewer" class="wsi-viewer"></div></div>
+            </section>
+            <section class="image-panel evidence-panel">
+              <div class="panel-heading"><strong id="mapHeading">Tissue classification</strong><span id="mapSelection"></span></div>
+              <div class="viewer-canvas map-canvas">
+                <div id="wsiViewer" class="wsi-viewer"></div>
+                <canvas id="heatmapCanvas" class="heatmap-canvas"></canvas>
+                <div id="pcepProfile" class="pcep-profile" hidden></div>
+              </div>
+            </section>
+          </div>
+          <div class="overlay-toolbar">
+            <select id="overlayLayer" aria-label="Map layer" hidden><option value="morphology">Tissue</option><option value="term">Term</option><option value="pcep">PCEP</option></select>
+            <div class="term-picker" id="termControls" hidden>
+              <input id="overlayTermSearch" type="search" placeholder="Search pathway name or GO ID" aria-label="Search pathways" />
+              <select id="overlayTermTarget" aria-label="Select pathway"><option value="">Pathways load after analysis</option></select>
+            </div>
+            <select id="pcepTarget" aria-label="Select PCEP component" hidden><option value="">PCEP loads after analysis</option></select>
+            <button id="loadOverlayBtn" type="button" class="compact-action" hidden>Show map</button>
+          </div>
+          <details id="hotspots" style="padding:8px 14px"><summary>Compare three pathways and export coordinates</summary>
+          <div style="display:grid;gap:6px;padding:8px 0">
+          <label>A <select id="regionA" style="width:92%"></select></label>
+          <label>B <select id="regionB" style="width:92%"></select></label>
+          <label>C <select id="regionC" style="width:92%"></select></label>
+          <div>Top <input type="number" min="1" max="100" value="10" step="1" id="regionPct" style="width:65px">% of patches
+          <select id="regionMode"><option value="all">All three</option><option value="bc">B and C</option><option value="one">Exactly one</option><option value="a">A only</option><option value="b">B only</option><option value="c">C only</option></select>
+          <button type="button" id="regionCompare">Compare</button> <button type="button" id="regionCSV" disabled>Export CSV</button></div>
+          <small id="regionResult" aria-live="polite">Run an analysis to compare spatial ranks on this slide.</small></div></details>
+          <div id="overlayLegend" class="overlay-legend empty"></div>
+          <p class="viewer-note" id="vocabularyStatus" aria-live="polite"></p>
+          <div class="viewer-note" id="viewerNote"></div>
+          <div id="regionDetailBox" class="region-detail-box empty"></div>
+
+        </section>
+
+        <aside class="insight-rail">
+          <section class="rail-card workflow-card">
+            <p class="section-kicker">03 Analysis</p>
+            <h2>Mechanism workflow</h2>
+            <div class="pipeline-form">
+              <input id="pipelineSlideId" type="text" placeholder="Slide id" readonly />
+              <input id="pipelineCaseId" type="text" placeholder="Case label" />
+              <button id="createPlanBtn" class="primary-action">Start analysis</button>
+              <button id="stopRunBtn" class="ghost-action" disabled>Stop analysis</button>
+              <button id="releaseMemoryBtn" class="ghost-action">Release GPU memory</button>
+              <button id="deleteExitBtn" class="ghost-action">Delete data and exit</button>
+              <p class="quiet" id="sessionCleanupStatus" aria-live="polite">Exit deletes this session’s uploads, results, caches and dialogue.</p>
+              <div id="runPlanStatus" class="quiet status-line">Load a slide locally before starting the workflow.</div>
+            </div>
+            <div id="pipelineBox" class="pipeline-box">Loading pipeline stages...</div>
+          </section>
+
+          <section class="rail-card report-card">
+            <p class="section-kicker">04 Report</p>
+            <h2>Mechanism summary</h2>
+            <div id="reportBox" class="report-box empty">
+              A redacted mechanism report will appear here after analysis completes.
+            </div>
+          </section>
+
+          <section class="rail-card qa-card">
+            <p class="section-kicker">05 Dialogue</p>
+            <h2>Bounded dialogue</h2>
+            <div id="selectedSpatialContext" class="selected-spatial-context empty" hidden></div>
+            <textarea id="questionInput" rows="3">What are the main mechanisms in this case?</textarea>
+            <div class="qa-actions">
+              <button id="askBtn" class="primary-action">Ask</button>
+            </div>
+            <div id="answerBox" class="answer-box empty">
+              Dialogue is enabled only when analysis outputs have evidence citations.
+            </div>
+          </section>
+        </aside>
+      </section>
+    </main>
+    <dialog id="modelDialog" aria-label="Clinical models and cohort associations">
+      <form method="dialog"><button class="ghost-action">Back to slide ×</button></form>
+      <iframe id="modelView" title="Clinical models and cohort associations"></iframe>
+    </dialog>
+    <script src="/static/openseadragon.min.js"></script>
+    <script src="/static/app.js?v=1.1.1"></script>
+  </body>
+</html>

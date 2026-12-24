@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PathoEcologyCaseBundle",
+  "type": "object",
+  "required": [
+    "case_id",
+    "slide_id",
+    "pipeline_version",
+    "model_version"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string"
+    },
+    "slide_id": {
+      "type": "string"
+    },
+    "pipeline_version": {
+      "type": "string"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "scope_status": {
+      "type": "string",
+      "enum": [
+        "in_scope",
+        "borderline",
+        "out_of_scope",
+        "unknown"
+      ]
+    },
+    "scope_assessment_uri": {
+      "type": "string"
+    },
+    "mechanism_outputs_uri": {
+      "type": "string"
+    },
+    "regions_uri": {
+      "type": "string"
+    },
+    "edges_uri": {
+      "type": "string"
+    },
+    "axis_fields_uri": {
+      "type": "string"
+    },
+    "evidence_triage_uri": {
+      "type": "string"
+    },
+    "attribution_uri": {
+      "type": "string"
+    },
+    "txgame_uri": {
+      "type": "string"
+    },
+    "evidence_items_uri": {
+      "type": "string"
+    },
+    "report_uri": {
+      "type": "string"
+    },
+    "qa_index_uri": {
+      "type": "string"
+    },
+    "patch_evidence_uri": {
+      "type": "string"
+    },
+    "spatial_provenance_uri": {
+      "type": "string"
+    },
+    "wsi_uri": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

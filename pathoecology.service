@@ -1,0 +1,16 @@
+[Unit]
+Description=PathoEcology research workbench 1.1.1
+After=network.target
+
+[Service]
+Type=simple
+UMask=0077
+IPAddressDeny=any
+IPAddressAllow=localhost
+NoNewPrivileges=yes
+Environment=PYTHONNOUSERSITE=1
+UnsetEnvironment=PYTHONPATH PYTHONHOME HF_TOKEN HUGGING_FACE_HUB_TOKEN HUGGINGFACE_HUB_TOKEN
+ExecStart="%h/.local/share/pathoecology-1.1/launcher/bin/pathoecology" --home "%h/.local/share/pathoecology-1.1" --host 127.0.0.1 --port 8808 --gpu 0 serve
+
+[Install]
+WantedBy=default.target

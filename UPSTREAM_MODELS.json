@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "application_version": "1.1.1",
+  "models": [
+    {
+      "repo_id": "MahmoodLab/conch",
+      "revision": "f9ca9f877171a28ade80228fb195ac5d79003357",
+      "gated": true,
+      "access_url": "https://huggingface.co/MahmoodLab/CONCH",
+      "files": [
+        {
+          "filename": "meta.yaml",
+          "path": "assets/huggingface/hub/models--MahmoodLab--conch/snapshots/f9ca9f877171a28ade80228fb195ac5d79003357/meta.yaml",
+          "sha256": "152edc9b784bf2eeef01c7c2991904c2d67b20c4d734e628c54206fbd37bc32f",
+          "size": 37
+        },
+        {
+          "filename": "pytorch_model.bin",
+          "path": "assets/huggingface/hub/models--MahmoodLab--conch/snapshots/f9ca9f877171a28ade80228fb195ac5d79003357/pytorch_model.bin",
+          "sha256": "40a9644b9ba0e83a74576e0a5e5f7313599fa9c9cdaf3c20f8a3e271b0e9ae7c",
+          "size": 802235437
+        }
+      ],
+      "ref_path": "assets/huggingface/hub/models--MahmoodLab--conch/refs/main"
+    },
+    {
+      "repo_id": "prov-gigapath/prov-gigapath",
+      "revision": "64f9e26c15019f2d4f6d9113c6822f88bb16b01b",
+      "gated": true,
+      "access_url": "https://huggingface.co/prov-gigapath/prov-gigapath",
+      "files": [
+        {
+          "filename": "config.json",
+          "path": "assets/huggingface/hub/models--prov-gigapath--prov-gigapath/snapshots/64f9e26c15019f2d4f6d9113c6822f88bb16b01b/config.json",
+          "sha256": "6937eb16679f8de311d6edd824930c27a2b1a1029a24907be59ced33a908ae55",
+          "size": 829
+        },
+        {
+          "filename": "pytorch_model.bin",
+          "path": "assets/huggingface/hub/models--prov-gigapath--prov-gigapath/snapshots/64f9e26c15019f2d4f6d9113c6822f88bb16b01b/pytorch_model.bin",
+          "sha256": "877947214318afa9e011754b74bbc3894a1f480a253afc7bc8045b8321dedd63",
+          "size": 4540023137
+        }
+      ],
+      "ref_path": "assets/huggingface/hub/models--prov-gigapath--prov-gigapath/refs/main"
+    },
+    {
+      "repo_id": "Qwen/Qwen2.5-14B-Instruct",
+      "revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+      "gated": false,
+      "access_url": "https://huggingface.co/Qwen/Qwen2.5-14B-Instruct",
+      "files": [
+        {
+          "filename": "config.json",
+          "path": "assets/models/Qwen2.5-14B-Instruct/config.json",
+          "sha256": "0f2085dbbe2ee251bd6a6a0797d84a6ce34436044d629aa3cba793b43d311a9e",
+          "size": 663
+        },
+        {
+          "filename": "generation_config.json",
+          "path": "assets/models/Qwen2.5-14B-Instruct/generation_config.json",
+          "sha256": "ea35dfb6fc5051b01114f9b995820d55dab01ed33ee490f6378b442af82c09f9",
+          "size": 242
+        },
+        {
+          "filename": "merges.txt",
+          "path": "assets/models/Qwen2.5-14B-Instruct/merges.txt",
+          "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+          "size": 1671839
+        },
+        {
+          "filename": "model-00001-of-00008.safetensors",
+          "path": "assets/models/Qwen2.5-14B-Instruct/model-00001-of-00008.safetensors",
+          "sha256": "b477be7572f0ab3ae3cbba38d508cc33e70600b2045669c4ad848051c3432094",
+          "size": 3885154816
+        },
+        {
+          "filename": "model-00002-of-00008.safetensors",
+          "path": "assets/models/Qwen2.5-14B-Instruct/model-00002-of-00008.safetensors",
+          "sha256": "eb356aacae443e30f52712b1e98fadf206976365e2f5ee886321b0bb38c7cea8",
+          "size": 3995327992
+        },
+        {
+          "filename": "model-00003-of-00008.safetensors",
+          "path": "assets/models/Qwen2.5-14B-Instruct/model-00003-of-00008.safetensors",
+          "sha256": "cee9dbdf738ce61adb21c70ad5c5585747caaab6457c9ffc3bfa20d73127c2c6",
+          "size": 3995328080
+        },
+        {
+          "filename": "model-00004-of-00008.safetensors",
+          "path": "assets/models/Qwen2.5-14B-Instruct/model-00004-of-00008.safetensors",
+          "sha256": "b1201a6edcac8ef96a37040524fe37a5a84e446513ed40491e764a37302385fa",
+          "size": 3995338432
+        },
+        {
+          "filename": "model-00005-of-00008.safetensors",
+          "path": "assets/models/Qwen2.5-14B-Instruct/model-00005-of-00008.safetensors",
+          "sha256": "fbbda3cdee31895d0c57d617449af5579d219df34f3d63f7a23acbfe7fb0a647",
+          "size": 3979624824
+        },
+        {
+          "filename": "model-00006-of-00008.safetensors",
+          "path": "assets/models/Qwen2.5-14B-Instruct/model-00006-of-00008.safetensors",
+          "sha256": "f7ac652aa101717c97cfeccf5109985cca5b04529b57d3f4d2ec7a802266296b",
+          "size": 3995328080
+        },
+        {
+          "filename": "model-00007-of-00008.safetensors",
+          "path": "assets/models/Qwen2.5-14B-Instruct/model-00007-of-00008.safetensors",
+          "sha256": "e9115e615b575acb6e8b3a06524b32cbf7f680f07517125e4334f62c3f4acb0d",
+          "size": 3995328080
+        },
+        {
+          "filename": "model-00008-of-00008.safetensors",
+          "path": "assets/models/Qwen2.5-14B-Instruct/model-00008-of-00008.safetensors",
+          "sha256": "a77f603d8368749c19d3ac9cf2a300e476edcc794ea41af8e473ee12935eadb8",
+          "size": 1698703696
+        },
+        {
+          "filename": "model.safetensors.index.json",
+          "path": "assets/models/Qwen2.5-14B-Instruct/model.safetensors.index.json",
+          "sha256": "46627f7a9e851d9cede6a7a4c49999082148ced9c22d2b9cfaaa5ba8b65dc68f",
+          "size": 47472
+        },
+        {
+          "filename": "tokenizer.json",
+          "path": "assets/models/Qwen2.5-14B-Instruct/tokenizer.json",
+          "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "size": 7031645
+        },
+        {
+          "filename": "tokenizer_config.json",
+          "path": "assets/models/Qwen2.5-14B-Instruct/tokenizer_config.json",
+          "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+          "size": 7305
+        },
+        {
+          "filename": "vocab.json",
+          "path": "assets/models/Qwen2.5-14B-Instruct/vocab.json",
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "size": 2776833
+        }
+      ]
+    }
+  ],
+  "credential_policy": "Recipients obtain gated-model access individually. Credentials are never distributed. Public Qwen downloads use token=False."
+}
