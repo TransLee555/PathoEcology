@@ -1,6 +1,6 @@
 {
   "schema": "pathoecology_inference_resources_v1",
-  "application_version": "1.1.2",
+  "application_version": "1.1.3",
   "configuration": {
     "server": {
       "host": "127.0.0.1",
@@ -618,6 +618,18 @@
       "path": "assets/models/PCEP_B_ONLY_DMAX_MODEL.pkl",
       "size": 207313,
       "sha256": "ef76434a4691ddf62021fb9757c3fbeaea14c2cb0929fed984151384abb235ce",
+      "executable": false
+    },
+    {
+      "path": "assets/models/answer_adapter/adapter_config.json",
+      "size": 1314,
+      "sha256": "1922a5316979de873dbf1fbb5fde20169773e06ecc7d28b2b8ea4038e21e582a",
+      "executable": false
+    },
+    {
+      "path": "assets/models/answer_adapter/adapter_model.safetensors",
+      "size": 68835240,
+      "sha256": "730909009e2e91b9f2c09aaa4fd58bcc745ae4512f44e9f788b280780ca64ac0",
       "executable": false
     },
     {
@@ -2883,10 +2895,28 @@
       "executable": false
     },
     {
+      "path": "runtime/configs/PCEP_names.csv",
+      "executable": false,
+      "size": 861,
+      "sha256": "f27d72f327b5e371e292b708e61ee97f78892bfcff57540a78770b8b1106c85d"
+    },
+    {
       "path": "runtime/configs/SEC_FROZEN_METHOD.json",
       "size": 4267,
       "sha256": "f8119e5c94b666c99fc265c7c6447772ff452dd002d28053123b400a1264b666",
       "executable": false
+    },
+    {
+      "path": "runtime/configs/cohort_associations.csv",
+      "executable": false,
+      "size": 11858191,
+      "sha256": "87ecab10de560afc45ac23f0d6acf102a4be7b3f7bb3799878157d86bf208d4c"
+    },
+    {
+      "path": "runtime/configs/cohort_pathways.csv",
+      "executable": false,
+      "size": 20943,
+      "sha256": "7ea34751d80c1dd809b6891aad55638f1e52b018a38ec19f1dccc55b8b1f89b3"
     },
     {
       "path": "runtime/configs/frozen_physical_graph_spec.json",
@@ -3003,6 +3033,12 @@
       "executable": false
     },
     {
+      "path": "runtime/vendor/PLM/pathways/omnipath_edges.parquet",
+      "sha256": "539275f125a2a5522b948b855878f46bb27227cd9acee60f76bccb95986e1bec",
+      "size": 16918289,
+      "executable": false
+    },
+    {
       "path": "runtime/vendor/PLM/pathways/omnipath_lr_pairs.parquet",
       "size": 30653,
       "sha256": "bfa21c382660e4a70bcb9bf3f6bc7f5c71f0fa6a95b3ed968ac3cf3d45b60c9b",
@@ -3061,30 +3097,6 @@
       "size": 380304,
       "sha256": "b0367295208919dddbc3a79e17df9e105a6231d2b31dc472f330e3ed7866b55b",
       "executable": false
-    },
-    {
-      "path": "runtime/vendor/PLM/pathways/omnipath_edges.parquet",
-      "sha256": "539275f125a2a5522b948b855878f46bb27227cd9acee60f76bccb95986e1bec",
-      "size": 16918289,
-      "executable": false
-    },
-    {
-      "path": "runtime/configs/cohort_associations.csv",
-      "executable": false,
-      "size": 11858191,
-      "sha256": "87ecab10de560afc45ac23f0d6acf102a4be7b3f7bb3799878157d86bf208d4c"
-    },
-    {
-      "path": "runtime/configs/PCEP_names.csv",
-      "executable": false,
-      "size": 861,
-      "sha256": "f27d72f327b5e371e292b708e61ee97f78892bfcff57540a78770b8b1106c85d"
-    },
-    {
-      "path": "runtime/configs/cohort_pathways.csv",
-      "executable": false,
-      "size": 20943,
-      "sha256": "7ea34751d80c1dd809b6891aad55638f1e52b018a38ec19f1dccc55b8b1f89b3"
     }
   ],
   "patient_data_included": false,

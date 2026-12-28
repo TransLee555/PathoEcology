@@ -77,7 +77,7 @@ def local_pathway_rank(entry, sample_id):
     except (OSError, KeyError, IndexError, TypeError, ValueError, EOFError, BadZipFile):
         return None
 
-def compose_tissue_narrative(question, language, discovery, result, ledger, rejected, generator):
+def compose_tissue_narrative(question, language, discovery, result, ledger, rejected, generator, writer=None):
     facts = site_facts(result, ledger, rejected)
     locations = {k: f for (k, f) in facts.items() if f.get('kind') in {'shared patch-grid edge', 'retrieved site'}}
     scores = {f['term']: (k, f) for (k, f) in facts.items() if f.get('kind') == 'inferred whole-slide score'}
@@ -130,7 +130,7 @@ def compose_tissue_narrative(question, language, discovery, result, ledger, reje
             data['within_slide_pathway_rank'] = {k: rank[1][k] for k in ('rank', 'n_finite_pathways')}
         answer_schema = object_schema(text={'type': 'string', 'minLength': 1})
         for _ in range(2):
-            draft = ask_json(generator, instruction, data, answer_schema, 300)['text'].strip()
+            draft = ask_json(writer or generator, instruction, data, answer_schema, 300)['text'].strip()
             patch_ids = [focus.get('retrieved_patch', focus.get('patch'))]
             if 'neighboring_patch' in focus:
                 patch_ids.append(focus['neighboring_patch'])

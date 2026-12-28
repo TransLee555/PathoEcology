@@ -10,7 +10,7 @@ from app.core.config import get_settings
 
 def create_app() -> FastAPI:
     settings = get_settings()
-    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, title='PathoEcology Online Workbench API', version='1.1.2', description='Trust-aware WSI-to-mechanism-report-to-bounded-dialogue backend.')
+    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, title='PathoEcology Online Workbench API', version='1.1.3', description='Trust-aware WSI-to-mechanism-report-to-bounded-dialogue backend.')
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=['127.0.0.1','localhost'])
 
     @app.middleware("http")

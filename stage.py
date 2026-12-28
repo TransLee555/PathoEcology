@@ -14,7 +14,7 @@ if any(media.iterdir()):
     raise SystemExit("Choose a new, empty media directory.")
 pip = [sys.executable, "-m", "pip", "wheel"]
 uv = str(Path(sys.executable).parent / "uv")
-wheel = next(Path(__file__).parent.glob("pathoecology-1.1.2-*.whl"))
+wheel = next(Path(__file__).parent.glob("pathoecology-1.1.3-*.whl"))
 subprocess.run(pip + ["-w", str(media/"launcher"), str(wheel)], check=True)
 (media/"launcher"/wheel.name).unlink()
 for name in ("analysis", "tiling"):

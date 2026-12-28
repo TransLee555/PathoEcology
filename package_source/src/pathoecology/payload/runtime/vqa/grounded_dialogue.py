@@ -193,8 +193,10 @@ def build_packet(question, result, report, previous, bundle_path, *, kb=KB, sour
     for (index, item) in enumerate(graph_context(result.get('claims', []), report, kb)):
         sources.append({'id': f'K{index}', **item})
     history = previous.get('last_evidence_record') or {}
+    ops = {r.get('operation') for r in result.get('requests',[])}
+    focused = bool(ops.intersection({'spatial','validation'}) and not ops.intersection({'verification','verify','verify_previous'}))
     if result.get('claims') and history.get('case_id') == str(report.get('case_id') or report.get('sample_id')) and (history.get('case_key') == str(Path(bundle_path).resolve())) and history.get('claims'):
-        sources.append({'id': 'H0', 'scope': 'same_case_previous_verified_evidence', 'record': {'claims': compact(history['claims']), 'focal_entities': previous.get('focal_entities', [])}, 'source': {'case_bundle': str(bundle_path), 'previous_evidence_sha256': fingerprint(history['claims'])}})
+        sources.append({'id': 'H0', 'scope': 'same_case_previous_verified_evidence', 'record': {'claims': [] if focused else compact(history['claims']), 'focal_entities': previous.get('focal_entities', [])}, 'source': {'case_bundle': str(bundle_path), 'previous_evidence_sha256': fingerprint(history['claims'])}})
 
     def errors(value):
         out = []
@@ -297,7 +299,7 @@ def build_packet(question, result, report, previous, bundle_path, *, kb=KB, sour
             owners = [ident for (ident, values) in source_strings.items() if {canonical, binding['name']} & values]
             symbol_sources[marker] = list(dict.fromkeys(symbol_sources[marker] + owners))
             identity_provenance[marker] = {'canonical_id': canonical, **binding}
-    context = {'previous_question': previous.get('previous_user', ''), 'previous_verified_answer': (previous.get('last_evidence_record') or {}).get('answer_text', '')}
+    context = {'previous_question': previous.get('previous_user', ''), 'previous_verified_answer': '' if focused else history.get('answer_text', '')}
     packet = {'question': mask(question), 'language': requested_language(question), 'evidence': evidence, 'symbols': symbols, 'symbol_sources': symbol_sources, 'symbol_identity_provenance': identity_provenance, 'conversation': context, 'rules': {'case_model_scores_are_not_molecular_measurements': True, 'reference_edges_are_not_case_causal_edges': True, 'missing_query_parameters_are_not_verified_absence': True}}
     if source_checked:
         packet['background_source_coverage'] = background_coverage
@@ -454,10 +456,10 @@ def explanation_prompt(question, language, ledger, previous, *, allow_background
     if source_checked:
         system += ' Source-kind contract: an observation reports a recorded model value, assigned tissue role, patch location or mathematical quantity; it is not an observed cell identity or molecular event. A background paragraph is general reference biology and must cite reference IDs ONLY, never case C/H/J IDs. Keep the case value in a separate observation instead of mixing the sources in a background sentence. A hypothesis needs both case and reference IDs and an explicit unmeasured condition (if/whether), or must clearly state a testable hypothesis, not a likely patient event. Words such as may, suggests or possibly alone do not supply that condition. For example, distinguish what a reference mechanism requires from whether that premise was measured in this specimen.  A tissue-role classifier supplies coarse role labels and counts, not direct microscopic observations of cellularity, density, atypia or necrosis. Do not invent a visible morphological premise. A pathway name containing overexpression, mutation or activation does not establish that premise in this patient. Use each SEC record semantic_definition and value_unit exactly: finite persistence intervals are not patches, Gaussian h is a smoothing bandwidth, and a computed zero is distinct from missing and does not establish absent tissue or biology. For shared patch claims use the exact returned_patch_intersection records; all identities and coordinates in one statement must come from a matching tuple. Shared returned preview patches do not establish whole-slide co-localisation or molecular coactivation. Prospective measurement definitions support a clearly proposed future test appropriate to the hypothesised premise, not an assertion that it was performed. State a specific unavailable part briefly rather than replace the requested interpretation with the initial Top5 list.'
     history = previous.get('last_evidence_record') or {}
-    context = history.get('unreviewed_answer_text') or history.get('answer_text', '')
-    if allow_background:
-        context = 'Previous user question: ' + previous.get('previous_user', '')
-    return [{'role': 'system', 'content': system}, {'role': 'user', 'content': 'Question: ' + question + '\nPrevious model answer (conversation context, not factual authority): ' + context + '\nSource facts:\n' + '\n'.join(facts)}]
+    context = ''
+    if 'H0' in ledger:
+        context = json.dumps(ledger['H0']['record'].get('focal_entities', []), ensure_ascii=False)
+    return [{'role': 'system', 'content': system}, {'role': 'user', 'content': 'Question: ' + question + '\nSame-case topic references: ' + context + '\nSource facts:\n' + '\n'.join(facts)}]
 
 def validate_response(response, packet, ledger, *, allow_background=False, source_checked=False):
     schema = biology_schema(ledger, source_checked=source_checked) if allow_background else response_schema(ledger)
@@ -718,6 +720,8 @@ def compose(question, result, report, previous, bundle_path, *, generator=None, 
         try:
             if log_root:
                 os.environ['PATHOECO_VQA_INFERENCE_LOG_DIR'] = str(Path(log_root) / stage)
+            if generator is None and stage.startswith('answer_'):
+                kwargs['use_writer'] = packet['language'] == 'en'
             return caller(call_messages, **kwargs)
         finally:
             if old is None:

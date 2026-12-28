@@ -263,6 +263,7 @@ def functional_evidence_paragraphs(discovery, report, ledger, bundle_path, langu
 def compose_atlas(question, result, report, previous, bundle_path, *, generator=None, kb=None, **_unused):
     from .grounded_dialogue import KB, build_packet, explanation_prompt, biology_schema, validate_response, render_registered_symbols, score_display_values, fingerprint
     from .qwen_planner_backend import call_semantic_planner
+    from functools import partial
     from .case_context import case_context_prompt, known_case_context
     from .source_verifier import case_inference_errors, source_kind_errors, representation_errors, source_semantic_errors
     from .relational_source_checks import binding_errors
@@ -274,13 +275,21 @@ def compose_atlas(question, result, report, previous, bundle_path, *, generator=
         import re
         if re.search('\\b(?:unrounded|exact|raw)\\b', question, re.I):
             packet['score_display_values'] = {k: v for (k, v) in packet['score_display_values'].items() if all((x['rule'].startswith('Exact integer') for x in v))}
+        writer = generator or partial(call_semantic_planner, use_writer=packet['language'] == 'en')
         record.update(packet=packet, source_ledger=ledger, atomic_source_ledger=ledger, packet_sha256=fingerprint(packet), validation_scope='schema, cited identities, literal quantities, coordinate/set bindings and source types; not semantic truth')
         drug_sources = returned_drug_sources(result, ledger)
         if not any((s['scope'] not in {'supplied_case_metadata', 'query_execution_receipt'} and (not s['scope'].startswith('query_execution')) for s in ledger.values())):
             record.update(error='No retrieved records for a biological explanation', validation_errors=[{'code': 'NO_EXPLANATION_SOURCE'}])
             return record
+        from .evidence_checks import focus, guidance_errors
+        operations = {req.get('operation') for req in result.get('requests', [])}
+        validation = 'validation' in operations or any(
+            claim.get('source') == 'prospective_validation_definition' for claim in result.get('claims', []))
+        prior = previous.get('last_evidence_record') or {}
+        followup = bool(prior and 'H0' in ledger and operations.intersection({'spatial','validation'})
+                        and not operations.intersection({'verification','verify','verify_previous'}))
         discovery = result.get('semantic_discovery') or {}
-        if discovery.get('task') in {'pathway_evidence', 'pathway_evidence_and_sites'}:
+        if not (validation or followup) and discovery.get('task') in {'pathway_evidence', 'pathway_evidence_and_sites'}:
             (paragraphs, audit, rejected_sites) = functional_evidence_paragraphs(discovery, report, ledger, bundle_path, packet['language'])
             if not paragraphs:
                 record.update(error='No selected pathway score could be verified', validation_errors=[{'code': 'MISSING_THEME_SCORE'}])
@@ -289,12 +298,12 @@ def compose_atlas(question, result, report, previous, bundle_path, *, generator=
             if (overview or discovery['task'] == 'pathway_evidence_and_sites') and all((n['covered'] for n in audit)):
                 if overview:
                     from .case_overview import compose_case_overview
-                    narrative = compose_case_overview(question, packet['language'], discovery, result, report, ledger, rejected_sites, generator or call_semantic_planner)
+                    narrative = compose_case_overview(question, packet['language'], discovery, result, report, ledger, rejected_sites, generator or call_semantic_planner, writer)
                     if not narrative or not narrative['paragraph']:
                         audit.append(dict(need='case-level synthesis of tissue and pathway evidence', domain='interpretation', covered=False))
                 else:
                     from .tissue_narrative import compose_tissue_narrative
-                    narrative = compose_tissue_narrative(question, packet['language'], discovery, result, ledger, rejected_sites, generator or call_semantic_planner)
+                    narrative = compose_tissue_narrative(question, packet['language'], discovery, result, ledger, rejected_sites, generator or call_semantic_planner, writer)
                 if narrative:
                     record['tissue_narrative_attempts'] = narrative['attempts']
                     if narrative['paragraph']:
@@ -315,7 +324,9 @@ def compose_atlas(question, result, report, previous, bundle_path, *, generator=
             messages[0]['content'] += ' Answer the drug question first. In the first drug sentence copy the exact full drug name and paired gene symbol together from ONE matching record. Cite that same record in evidence_ids. Use the original JSON schema. For a research nomination select exactly one matching ranking_eligible=true row when available unless the user requests multiple pairs. Respect any named entity, exclusions and explicit list or comparison request. Never select by input order or claim a best drug. If none qualifies, state that no qualified nomination is supported. A missing eligibility flag is unknown. For a returned database relation with unverified or failed eligibility, distinguish the documented pair explicitly as a database association only and never nominate it as eligible. For a nomination include the associated pathway, exact model score and database source whenever supplied, unless the user excludes those details. Otherwise follow the requested level of detail. Cite each fact using evidence_ids. Do not borrow the target from a pathway title or combine fields from different links. Explain the documented link using only supplied evidence. Separate predicted scores from reference events and hypotheses. Do not infer measured expression, binding, efficacy, approval, patient suitability or treatment from a database link. Follow the language and paragraph rules. Never append a free-text decision footer.'
         elif any((r.get('operation') == 'collection' or (r.get('operation') == 'links' and re.search('\\b(?:drugs?|inhibitors?)\\b', question, re.I)) for r in result.get('requests', []))):
             messages[0]['content'] += ' No matching drug-target pair is supplied here. For a drug request state the evidence gap and do not name a drug. Distinguish missing records from failed qualification only if documented. Never infer that no therapy exists.'
-        caller = generator or call_semantic_planner
+        if packet['language'] == 'en':
+            focus(messages, validation, followup)
+        caller = writer
         for attempt in range(2):
             raw = caller(messages, max_new_tokens=768, json_schema=biology_schema(ledger, source_checked=True), repetition_penalty=1.05)
             audit = {'attempt': attempt, 'raw_output': raw}
@@ -336,6 +347,16 @@ def compose_atlas(question, result, report, previous, bundle_path, *, generator=
                 p['text'] = render_registered_symbols(p['text'], packet, ledger)
                 failures = case_inference_errors(p['text'], p['evidence_ids'], ledger) + source_kind_errors(p, ledger) + representation_errors(p['text'], p['evidence_ids'], ledger) + binding_errors(p['text'], p['evidence_ids'], ledger) + source_semantic_errors(p['text'], p['evidence_ids'], ledger)
                 errors.extend(({'paragraph': i, **e} for e in failures))
+            if packet['language'] == 'en':
+                checks = guidance_errors(parsed['paragraphs'], ledger,
+                    prior.get('answer_text','') if followup else '', validation)
+                if checks and not errors and attempt == 0:
+                    audit['deterministic_errors'] = checks
+                    messages = list(messages) + [{'role':'user','content':
+                        'Write a fresh answer using the same JSON schema. Correct these issues using only the current records: '
+                        + ', '.join(x['code'] for x in checks) + '. Omit unsupported comparisons.'}]
+                    continue
+                errors.extend(checks)
             coverage = drug_answer_coverage(parsed['paragraphs'], drug_sources)
             record['drug_task_coverage'] = coverage
             if not errors and (not coverage['covered']):

@@ -35,6 +35,7 @@ def configure(path):
     data=local(cfg['storage']['root']);assets=local(cfg['assets']['root'])
     for name in ['uploads','artifacts','runs']: (Path(data)/name).mkdir(parents=True,exist_ok=True)
     os.environ.update(PATHOECO_DATA_ROOT=data,PATHOECO_ASSET_ROOT=assets,PATHOECO_ONLINE_PUBLIC_MODE='1',PATHOECO_ONLINE_ARTIFACT_ROOT=str(Path(data)/'artifacts'),PATHOECO_ONLINE_SLIDE_ROOT=str(Path(data)/'uploads'),PATHOECO_ONLINE_UPLOAD_ROOT=str(Path(data)/'uploads'),PATHOECO_ONLINE_RUN_ROOT=str(Path(data)/'runs'),PATHOECO_FORMAL_CASE_BUNDLE_ROOT='',PATHOECO_VQA_ROUTER_MODE='semantic_dialogue',PATHOECO_VQA_MODEL_NAME=cfg['qwen']['model_name'],PATHOECO_VQA_DEVICE=cfg['qwen']['device'],PATHOECO_VQA_LOCAL_FILES_ONLY='1' if cfg['qwen']['local_files_only'] else '0',CUDA_VISIBLE_DEVICES=str(cfg['gpu']['visible_devices']))
+    os.environ['PATHOECO_ANSWER_ADAPTER']=str(Path(assets)/'models'/'answer_adapter')
     paths={key:local(value) for key,value in cfg.get('resource_paths',{}).items()}
     paths['knowledge_base']=local(cfg['assets']['knowledge_base'])
     os.environ['PATHOECO_BIOLOGY_SOURCES']=local(cfg['assets']['biology_sources'])

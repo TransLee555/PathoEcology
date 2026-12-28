@@ -1,4 +1,4 @@
-# Install PathoEcology 1.1.2
+# Install PathoEcology 1.1.3
 
 The installer creates a launcher and separate analysis and tiling environments in `~/.local/share/pathoecology-1.1`. Use an ordinary, dedicated Linux account. No root access is needed for the application.
 
@@ -14,18 +14,20 @@ nvidia-smi
 df -h "$HOME"
 ```
 
+The English answer adapter is included and enabled automatically. For an upgrade, use the new Linux package and its matching resources.
+
 Use CPython 3.10 with venv, an NVIDIA driver compatible with CUDA 11.8 and a current browser. The bundled scan extension was built for the RTX A6000 generation. Test a small de-identified slide on your hardware before processing a cohort. The local language model is Qwen2.5-14B-Instruct. GPU memory requirements depend on available memory and context length.
 
 Reserve at least 100 GB for the installation, with extra space for downloads, temporary files, slides and results. The upstream models alone occupy about 35 GB. Request access to CONCH and Prov-GigaPath using the links in [MODELS.md](MODELS.md). Use a personal Hugging Face read token with access to both models. Enter it at the hidden prompt on the connected machine. Do not put credentials in scripts or issue reports.
 
 ## Connected installation
 
-Download **PathoEcology-1.1.2-Linux.zip** and **SHA256SUMS** from the [release](https://github.com/TransLee555/PathoEcology/releases/tag/v1.1.2). Run the commands in the folder containing those files. The first checksum applies to the downloaded ZIP and the second to its contents.
+Download **PathoEcology-1.1.3-Linux.zip** and **SHA256SUMS** from the [release](https://github.com/TransLee555/PathoEcology/releases/tag/v1.1.3). Run the commands in the folder containing those files. The first checksum applies to the downloaded ZIP and the second to its contents.
 
 ```bash
 sha256sum --check --ignore-missing SHA256SUMS
-unzip PathoEcology-1.1.2-Linux.zip
-cd PathoEcology-1.1.2-Linux
+unzip PathoEcology-1.1.3-Linux.zip
+cd PathoEcology-1.1.3-Linux
 bash setup.sh check
 bash setup.sh install
 bash setup.sh doctor

@@ -8,3 +8,5 @@ The [PathoEcology license](LICENSE.txt) covers the authors’ software. Third-pa
 - The viewer uses [OpenSeadragon](https://openseadragon.github.io/license/).
 - Reference data include [Reactome](https://reactome.org/), [Gene Ontology](https://geneontology.org/), [MSigDB](https://www.gsea-msigdb.org/gsea/msigdb/), [OmniPath](https://omnipathdb.org/), [Open Targets](https://platform.opentargets.org/), [DGIdb](https://www.dgidb.org/), [UniProt](https://www.uniprot.org/), [PubChem](https://pubchem.ncbi.nlm.nih.gov/) and [Drugs@FDA](https://www.accessdata.fda.gov/scripts/cder/daf/). A drug–target link alone does not establish an indication or patient eligibility.
 - [Model providers and access](MODELS.md) explains how to provision upstream weights. Those weights are excluded from this distribution.
+
+The workbench uses [PEFT](https://github.com/huggingface/peft) under the Apache License 2.0 to load the English answer adapter.

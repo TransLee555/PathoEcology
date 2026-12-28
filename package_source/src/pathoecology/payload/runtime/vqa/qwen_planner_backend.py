@@ -3,6 +3,7 @@ import os
 import json
 import time
 import uuid
+from contextlib import nullcontext
 from pathlib import Path
 from typing import Any
 from functools import wraps
@@ -54,7 +55,7 @@ def _load() -> tuple[Any, Any]:
     from .runtime_config import model_settings
     from .model_integrity import validate_model_lock
     (model_name, model_lock) = model_settings()
-    validate_model_lock(model_name, model_lock)
+    identity = validate_model_lock(model_name, model_lock)
     if _TOKENIZER is not None and _MODEL is not None:
         if _LOADED_MODEL_NAME is not None and _LOADED_MODEL_NAME != model_name:
             raise ValueError('MODEL_CHANGED_WITHIN_PROCESS: start a new process for a different checkpoint')
@@ -79,16 +80,22 @@ def _load() -> tuple[Any, Any]:
     kwargs: dict[str, Any] = {'dtype': torch.bfloat16 if torch.cuda.is_available() and torch.cuda.is_bf16_supported() else torch.float16, 'trust_remote_code': True, 'local_files_only': local_only}
     if device_map is not None:
         kwargs['device_map'] = device_map
-    _MODEL = AutoModelForCausalLM.from_pretrained(model_name, **kwargs)
+    base = AutoModelForCausalLM.from_pretrained(model_name, **kwargs)
     if device_map is None and torch.cuda.is_available():
-        _MODEL = _MODEL.to(device_name if device_name.startswith('cuda') else 'cuda')
-    _MODEL.eval()
+        base = base.to(device_name if device_name.startswith('cuda') else 'cuda')
+    folder = os.environ.get('PATHOECO_ANSWER_ADAPTER')
+    if folder:
+        from .answer_adapter import attach_adapter
+        base = attach_adapter(base, folder, identity['official_revision'])
+    elif os.environ.get('PATHOECO_ONLINE_PUBLIC_MODE') == '1':
+        raise RuntimeError('Missing workbench answer model configuration.')
+    _MODEL = base.eval()
     _LOADED_MODEL_NAME = model_name
     _LOADED_MODEL_LOCK = model_lock
     return (_TOKENIZER, _MODEL)
 
 @serialized_inference
-def call_semantic_planner(messages: list[dict[str, str]], *, max_new_tokens: int=96, json_schema: dict | None=None, repetition_penalty: float=1.0, no_repeat_ngram_size: int=0) -> str:
+def call_semantic_planner(messages: list[dict[str, str]], *, max_new_tokens: int=96, json_schema: dict | None=None, repetition_penalty: float=1.0, no_repeat_ngram_size: int=0, use_writer: bool=False) -> str:
     import torch
     global _LOAD_ERROR
     _record_audit({'status': 'INITIALIZING', 'messages': messages, 'constrained': json_schema is not None})
@@ -112,7 +119,11 @@ def call_semantic_planner(messages: list[dict[str, str]], *, max_new_tokens: int
         generation_kwargs['logits_processor'] = [build_json_logits_processor(tokenizer, json_schema, int(model.config.vocab_size))]
     audit = {'messages': messages, 'rendered_prompt': rendered, 'input_token_ids': inputs['input_ids'][0].tolist(), 'input_tokens': prompt_len, 'model_name': _LOADED_MODEL_NAME, 'model_integrity_lock': _LOADED_MODEL_LOCK, 'tokenizer_name': getattr(tokenizer, 'name_or_path', None), 'device': str(model.device), 'dtype': str(getattr(model, 'dtype', None)), 'chat_template': getattr(tokenizer, 'chat_template', None), 'thinking_argument': template_kwargs or 'not supplied; native checkpoint template used', 'model_generation_config': model.generation_config.to_dict() if hasattr(model, 'generation_config') else None, 'constrained': json_schema is not None, 'json_schema': json_schema, 'generation': {'max_new_tokens': max(32, int(max_new_tokens)), 'do_sample': False, 'temperature': None, 'top_p': None, 'top_k': None, 'repetition_penalty': float(repetition_penalty), 'no_repeat_ngram_size': int(no_repeat_ngram_size), 'eos_token_id': tokenizer.eos_token_id, 'pad_token_id': tokenizer.eos_token_id}}
     try:
-        with torch.inference_mode():
+        adapted = hasattr(model, 'peft_config')
+        audit['answer_adapter'] = bool(adapted and use_writer)
+        # Inference is serialized. Restore the writing adapter on every exit.
+        mode = model.disable_adapter() if adapted and not use_writer else nullcontext()
+        with mode, torch.inference_mode():
             output = model.generate(**inputs, max_new_tokens=max(32, int(max_new_tokens)), do_sample=False, temperature=None, top_p=None, top_k=None, repetition_penalty=float(repetition_penalty), no_repeat_ngram_size=int(no_repeat_ngram_size), eos_token_id=tokenizer.eos_token_id, pad_token_id=tokenizer.eos_token_id, **generation_kwargs)
     except Exception as exc:
         audit.update(status='GENERATION_ERROR', error=repr(exc))

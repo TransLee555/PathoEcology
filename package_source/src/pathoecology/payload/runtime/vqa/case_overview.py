@@ -56,7 +56,7 @@ def matched_tissue_quantities(observation, count, total):
         return False
     return absolute <= {count, total} and count in absolute and (total in absolute or bool(percentages))
 
-def compose_case_overview(question, language, discovery, result, report, ledger, rejected, generator):
+def compose_case_overview(question, language, discovery, result, report, ledger, rejected, generator, writer=None):
     groups = discovery['plan_comparison']['groups']
     pathways = pathway_landscape(groups, report)
     path = (report.get('source_provenance') or {}).get('pathway_field')
@@ -82,10 +82,11 @@ def compose_case_overview(question, language, discovery, result, report, ledger,
         attempts.append(dict(selected_role=selected))
         schema = object_schema(tissue_observation={'type': 'string', 'minLength': 1}, functional_interpretation={'enum': choices})
         for _ in range(2):
-            draft = ask_json(generator, 'Write a concise tissue observation in the requested language for the pathologist. Describe what the tissue map classified, how many of the mapped patches carry this label, and where these regions lie relative to the supplied tissue types. Use digits for the count and denominator. A neighboring type means some patches share an edge; different patches may have different neighbors. Mention only the map findings in this part. Then select the whole-slide molecular finding in the answer schema.', context, schema, 310)
+            draft = ask_json(writer or generator, 'Write a concise tissue observation in the requested language for the pathologist. Describe what the tissue map classified, how many of the mapped patches carry this label, and where these regions lie relative to the supplied tissue types. Use digits for the count and denominator. A neighboring type means some patches share an edge; different patches may have different neighbors. Mention only the map findings in this part. Then select the whole-slide molecular finding in the answer schema.', context, schema, 310)
             observation = draft['tissue_observation'].strip()
             text = ' '.join([observation, draft['functional_interpretation']])
-            if not matched_tissue_quantities(observation, count, total):
+            from .evidence_checks import numeric_issues
+            if numeric_issues(observation) or not matched_tissue_quantities(observation, count, total):
                 issue = 'Use the supplied tissue patch count and total only.'
             elif re.search('surround|encircl|enclos', observation, re.I):
                 issue = 'Sharing a patch edge establishes adjacency only. Describe the tissues as neighbors.'
