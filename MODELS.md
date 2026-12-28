@@ -2,7 +2,7 @@
 
 ## Included in the Linux download
 
-The installer verifies and extracts the resource archive. The paths below are relative to `~/.local/share/pathoecology-1.1/applications/1.1.1/`.
+The installer verifies and extracts the resource archive. The paths below are relative to `~/.local/share/pathoecology-1.1/applications/1.1.2/`.
 
 | Resource | Installed path |
 |---|---|
@@ -18,7 +18,7 @@ The [resource manifest](resource_manifest.json) records file sizes and SHA-256 d
 
 ```bash
 root="$HOME/.local/share/pathoecology-1.1"
-"$root/environments/1.1.1/analysis/bin/python" check_term_order.py /path/to/prediction.npz
+"$root/environments/1.1.2/analysis/bin/python" check_term_order.py /path/to/prediction.npz
 ```
 
 ## Upstream models
@@ -33,7 +33,7 @@ The installer obtains each model under your own provider access. See [UPSTREAM_M
 
 ## Optional language model adapter
 
-[PathoEcology-1.1.1-LoRA.zip](https://github.com/TransLee555/PathoEcology/releases/download/v1.1.1/PathoEcology-1.1.1-LoRA.zip) contains the final low-rank adapter after continual pretraining, supervised fine-tuning and group relative policy optimization. It targets the last 12 transformer layers of Qwen2.5-14B-Instruct with rank 16 and alpha 32.
+[PathoEcology-1.1.2-LoRA.zip](https://github.com/TransLee555/PathoEcology/releases/download/v1.1.2/PathoEcology-1.1.2-LoRA.zip) contains the final low-rank adapter after continual pretraining, supervised fine-tuning and group relative policy optimization. It targets the last 12 transformer layers of Qwen2.5-14B-Instruct with rank 16 and alpha 32.
 
 The workbench uses the verified upstream Qwen model by default. The adapter is a separate research artifact. It is not loaded by the standard installer. Do not merge it into the verified installation. Loading an adapter changes the model and can change the answers.
 
@@ -48,7 +48,7 @@ base = AutoModelForCausalLM.from_pretrained(
     base_path, local_files_only=True, torch_dtype="auto"
 )
 model = PeftModel.from_pretrained(
-    base, "./PathoEcology-1.1.1-LoRA", is_trainable=False
+    base, "./PathoEcology-1.1.2-LoRA", is_trainable=False
 )
 model.eval()
 ```

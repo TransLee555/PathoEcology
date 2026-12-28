@@ -1,6 +1,6 @@
 {
   "schema": "pathoecology_inference_resources_v1",
-  "application_version": "1.1.1",
+  "application_version": "1.1.2",
   "configuration": {
     "server": {
       "host": "127.0.0.1",

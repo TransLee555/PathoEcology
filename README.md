@@ -2,13 +2,13 @@
 
 Explore a whole-slide H&E image, see where inferred pathway activity varies and ask questions about the tissue regions behind an answer. PathoEcology runs on a local Linux workstation. Once provisioned, it can analyze slides and answer questions offline.
 
-**[Download PathoEcology 1.1.1 for Linux](https://github.com/TransLee555/PathoEcology/releases/download/v1.1.1/PathoEcology-1.1.1-Linux.zip)** · [Checksums and weights](https://github.com/TransLee555/PathoEcology/releases/tag/v1.1.1) · [Installation guide](INSTALL.md) · [Source code](package_source/src/pathoecology)
+**[Download PathoEcology 1.1.2 for Linux](https://github.com/TransLee555/PathoEcology/releases/download/v1.1.2/PathoEcology-1.1.2-Linux.zip)** · [Checksums and weights](https://github.com/TransLee555/PathoEcology/releases/tag/v1.1.2) · [Installation guide](INSTALL.md) · [Source code](package_source/src/pathoecology)
 
 ## Which file do I need?
 
 | Goal | Start here |
 |---|---|
-| Use the workbench | Download **PathoEcology-1.1.1-Linux.zip**. It includes the installer, trained image predictor, tissue analysis weights, frozen projections, spatial descriptors and reference data. |
+| Use the workbench | Download **PathoEcology-1.1.2-Linux.zip**. It includes the installer, trained image predictor, tissue analysis weights, frozen projections, spatial descriptors and reference data. |
 | Inspect the trained weights | The [model guide](MODELS.md) lists file locations, loading instructions and the optional language model adapter. |
 | Review the code | Open the [source guide](package_source/SOURCE_BUILD.md). GitHub's automatic source archives omit the large model files and native scan extension. |
 | Install on an isolated computer | Follow the [offline instructions](INSTALL.md#offline-installation) to prepare the dependencies and upstream models on an authorized computer. |
@@ -17,11 +17,11 @@ Explore a whole-slide H&E image, see where inferred pathway activity varies and 
 
 Use Linux x86-64, Python 3.10 with pip and venv, an NVIDIA GPU with a CUDA 11.8-compatible driver, and at least 100 GB of free space plus storage for your slides. You will need access to [CONCH](https://huggingface.co/MahmoodLab/CONCH) and [Prov-GigaPath](https://huggingface.co/prov-gigapath/prov-gigapath). See [upstream models](MODELS.md) before starting.
 
-After downloading the Linux ZIP and checking its [SHA-256 digest](https://github.com/TransLee555/PathoEcology/releases/download/v1.1.1/SHA256SUMS), open a terminal in the download folder.
+After downloading the Linux ZIP and checking its [SHA-256 digest](https://github.com/TransLee555/PathoEcology/releases/download/v1.1.2/SHA256SUMS), open a terminal in the download folder.
 
 ```bash
-unzip PathoEcology-1.1.1-Linux.zip
-cd PathoEcology-1.1.1-Linux
+unzip PathoEcology-1.1.2-Linux.zip
+cd PathoEcology-1.1.2-Linux
 bash setup.sh check
 bash setup.sh install
 bash setup.sh start

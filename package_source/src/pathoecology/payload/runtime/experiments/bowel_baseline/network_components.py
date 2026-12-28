@@ -1,11 +1,9 @@
 from __future__ import annotations
 import importlib
-import importlib.util
-import json
 import logging
 import math
 import sys
-from collections import Counter, OrderedDict
+from collections import OrderedDict
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
@@ -15,11 +13,12 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from .model import AxisProjection
+from .pathway_attention import PathwayPatchAttention
+
 LOGGER = logging.getLogger(__name__)
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 VENDOR_ROOT = PROJECT_ROOT / 'vendor'
 VENDOR_2DMAMBA_ROOT = VENDOR_ROOT / '2DMamba' / '2DMambaMIL'
-VENDOR_BIDIRECTIONAL_ATTENTION_ROOT = VENDOR_ROOT / 'SurvPath'
 
 @contextmanager
 def _temporary_import_root(path: Path, package_hint: str) -> Any:
@@ -41,28 +40,11 @@ def _temporary_import_root(path: Path, package_hint: str) -> Any:
         for (name, module) in preserved.items():
             sys.modules[name] = module
 
-def _load_bidirectional_attention() -> Optional[type]:
-    module_path = VENDOR_BIDIRECTIONAL_ATTENTION_ROOT / 'models' / 'layers' / 'cross_attention.py'
-    if not module_path.exists():
-        return None
-    spec = importlib.util.spec_from_file_location('patho_bidirectional_cross_attention', module_path)
-    if spec is None or spec.loader is None:
-        return None
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return getattr(module, 'MMAttentionLayer', None)
-
 def _load_vendor_mamba() -> Tuple[Any, Any]:
     with _temporary_import_root(VENDOR_2DMAMBA_ROOT, 'models'):
         mamba_simple = importlib.import_module('models.mamba_simple')
         mamba_mil = importlib.import_module('models.MambaMIL_2D')
     return (mamba_simple, mamba_mil)
-BIDIRECTIONAL_ATTENTION_LAYER = None
-BIDIRECTIONAL_ATTENTION_IMPORT_ERROR: Optional[Exception] = None
-try:
-    BIDIRECTIONAL_ATTENTION_LAYER = _load_bidirectional_attention()
-except Exception as exc:
-    BIDIRECTIONAL_ATTENTION_IMPORT_ERROR = exc
 VENDOR_MAMBA_SIMPLE = None
 VENDOR_MAMBA_MIL = None
 VENDOR_MAMBA_IMPORT_ERROR: Optional[Exception] = None
@@ -121,12 +103,6 @@ class LocalVisualEncoder(nn.Module):
         morphology_tokens = self.morphology_norm(patches)
         return {'local_tokens': local_tokens, 'morphology_tokens': morphology_tokens}
 
-    def load_dinov2_initializer(self, state_dict: Dict[str, torch.Tensor]) -> None:
-        (missing, unexpected) = self.adapter.load_state_dict(state_dict, strict=False)
-        if unexpected:
-            raise RuntimeError(f'Unexpected keys when loading DINO init: {unexpected}')
-        if missing:
-            print(f'LocalVisualEncoder: partial DINO init applied, missing={missing}')
 
 class CancerTermInteraction(nn.Module):
 
@@ -158,15 +134,8 @@ class TermPatchInteraction(nn.Module):
         super().__init__()
         self.term_count = term_count
         self.hidden_dim = hidden_dim
-        self.use_bidirectional_attention = BIDIRECTIONAL_ATTENTION_LAYER is not None
-        if not self.use_bidirectional_attention:
-            raise RuntimeError('TermPatchInteraction requires the configured bidirectional attention module; the formal model does not use a vanilla-attention fallback.')
         self.attention_dim = attention_dim or hidden_dim
-        if self.attention_dim % heads != 0:
-            raise ValueError(f'Attention dim {self.attention_dim} must be divisible by heads={heads} to configure dim_head')
-        dim_head = max(1, self.attention_dim // heads)
-        self.cross_attender = BIDIRECTIONAL_ATTENTION_LAYER(dim=self.attention_dim, dim_head=dim_head, heads=heads, num_pathways=term_count)
-        self.attention_status = 'enabled'
+        self.cross_attender = PathwayPatchAttention(self.attention_dim, heads)
         if self.attention_dim != hidden_dim:
             self.attention_in = nn.Linear(hidden_dim, self.attention_dim)
             self.attention_out = nn.Linear(self.attention_dim, hidden_dim)
@@ -178,29 +147,26 @@ class TermPatchInteraction(nn.Module):
         self.term_proj = nn.Sequential(nn.LayerNorm(hidden_dim), nn.Linear(hidden_dim, hidden_dim))
 
     def forward(self, patch_tokens: torch.Tensor, term_tokens: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-        try:
-            proj_terms = term_tokens if self.attention_in is None else self.attention_in(term_tokens)
-            proj_patches = patch_tokens if self.attention_in is None else self.attention_in(patch_tokens)
-            fused = self.cross_attender(x=torch.cat([proj_terms, proj_patches], dim=1))
-            fused_terms = fused[:, :self.term_count, :]
-            fused_images = fused[:, self.term_count:, :]
-            if self.attention_out is not None:
-                fused_terms = self.attention_out(fused_terms)
-                fused_images = self.attention_out(fused_images)
-            term_context = fused_terms + term_tokens
-            image_context = fused_images + patch_tokens
-            if not torch.isfinite(term_context).all() or not torch.isfinite(image_context).all():
-                term_context = torch.nan_to_num(term_context, nan=0.0, posinf=10000.0, neginf=-10000.0).clamp_(-10000.0, 10000.0)
-                image_context = torch.nan_to_num(image_context, nan=0.0, posinf=10000.0, neginf=-10000.0).clamp_(-10000.0, 10000.0)
-        except Exception as exc:
-            raise RuntimeError(f'Bidirectional term-patch attention failed without fallback: {exc}') from exc
+        if term_tokens.size(1) != self.term_count:
+            raise ValueError(f"Expected {self.term_count} pathway tokens, got {term_tokens.size(1)}")
+        proj_terms = term_tokens if self.attention_in is None else self.attention_in(term_tokens)
+        proj_patches = patch_tokens if self.attention_in is None else self.attention_in(patch_tokens)
+        fused_terms, fused_images = self.cross_attender(proj_terms, proj_patches)
+        if self.attention_out is not None:
+            fused_terms = self.attention_out(fused_terms)
+            fused_images = self.attention_out(fused_images)
+        term_context = fused_terms + term_tokens
+        image_context = fused_images + patch_tokens
+        if not torch.isfinite(term_context).all() or not torch.isfinite(image_context).all():
+            term_context = torch.nan_to_num(term_context, nan=0.0, posinf=10000.0, neginf=-10000.0).clamp_(-10000.0, 10000.0)
+            image_context = torch.nan_to_num(image_context, nan=0.0, posinf=10000.0, neginf=-10000.0).clamp_(-10000.0, 10000.0)
         term_context = term_context + self.term_mlp(term_context)
         image_context = image_context + self.image_mlp(image_context)
         term_basis = self.term_proj(term_context)
         return (image_context, term_context, term_basis)
 
     def describe_bidirectional_attention(self) -> str:
-        return self.attention_status
+        return 'enabled'
 
 class NormalizedTermDecoder(nn.Module):
 
@@ -962,8 +928,6 @@ class BasePathwayModel(nn.Module):
         mapped = OrderedDict()
         has_shared = any((key.startswith('shared_spatial_encoder.') for key in state_dict))
         for (key, value) in state_dict.items():
-            key = key.replace('.survpath_in.', '.attention_in.')
-            key = key.replace('.survpath_out.', '.attention_out.')
             if key.startswith(('bulk_token_norm.', 'bulk_token_scale', 'bulk_token_bias', 'bulk_head.')):
                 continue
             if key.startswith('bulk_encoder.') and (not has_shared):

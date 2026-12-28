@@ -552,9 +552,7 @@ class MambaBlock(nn.Module):
         return y, h
 
 def reconstruct_2d_wsi(feats, coords, max_w, max_h, patch_size, pad_token):
-    """
-    Transform a raster 1D sequence extract by CLAM tool into padded 2D feature
-    """
+    """Place patch features on a padded grid using their slide coordinates."""
     normalized_coords = coords // patch_size
     w_indexes = normalized_coords[:, 0].int()
     h_indexes = normalized_coords[:, 1].int()

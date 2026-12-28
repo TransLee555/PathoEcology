@@ -6,7 +6,7 @@ import numpy as np
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('npz',type=Path)
-    parser.add_argument('--checkpoint',type=Path,default=Path.home()/'.local/share/pathoecology-1.1/applications/1.1.1/assets/models/best_joint.pt')
+    parser.add_argument('--checkpoint',type=Path,default=Path.home()/'.local/share/pathoecology-1.1/applications/1.1.2/assets/models/best_joint.pt')
     args=parser.parse_args()
     import torch
     ck=torch.load(args.checkpoint,map_location='cpu',weights_only=True)
