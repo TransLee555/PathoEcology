@@ -11,7 +11,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent
 src = root / "src"
-version = "1.1.3"
+version = "1.1.4"
 dist = f"pathoecology-{version}.dist-info"
 tag = "cp310-cp310-linux_x86_64"
 parser = argparse.ArgumentParser(description=__doc__)

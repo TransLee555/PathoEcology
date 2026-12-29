@@ -1,6 +1,6 @@
 {
   "schema": "pathoecology_inference_resources_v1",
-  "application_version": "1.1.3",
+  "application_version": "1.1.4",
   "configuration": {
     "server": {
       "host": "127.0.0.1",
@@ -25,7 +25,7 @@
     },
     "inference": {
       "worker_script": "run_pipeline.py",
-      "resume_worker_script": "runtime/pathoeco_online/scripts/resume_cached_case.py"
+      "resume_worker_script": "runtime/pipeline/resume_case.py"
     },
     "resource_paths": {
       "formal_core_checkpoint": "assets/formal_core/training/best.pt",

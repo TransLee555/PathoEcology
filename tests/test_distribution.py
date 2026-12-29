@@ -22,6 +22,15 @@ class DistributionTests(unittest.TestCase):
         for path in (PAYLOAD / "runtime").rglob("*.py"):
             self.assertIn(path.relative_to(PAYLOAD).as_posix(), manifest["code_sha256"])
 
+    def test_resource_catalog(self):
+        catalog = json.loads((PAYLOAD.parent / "resource_catalog.json").read_text())
+        data = (ROOT / "resource_manifest.json").read_bytes()
+        manifest = json.loads(data)
+        self.assertEqual(hashlib.sha256(data).hexdigest(), catalog["manifest_sha256"])
+        self.assertEqual(manifest["application_version"], catalog["application_version"])
+        for script in manifest["configuration"]["inference"].values():
+            self.assertTrue((PAYLOAD / script).is_file(), script)
+
     def test_pipeline_help(self):
         for name in ("analyze_slide", "build_case", "resume_case"):
             path = PAYLOAD / "runtime" / "pipeline" / f"{name}.py"

@@ -1550,7 +1550,7 @@ $("modelBrowser").addEventListener("click", (event) => {
       },
       location.origin,
     );
-  frame.src = "/static/clinical26.html";
+  frame.src = event.currentTarget.href;
   $("modelDialog").showModal();
 });
 $("modelDialog").addEventListener("close", () => {

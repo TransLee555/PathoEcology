@@ -28,7 +28,7 @@ def create_app() -> FastAPI:
         redoc_url=None,
         openapi_url=None,
         title="PathoEcology Workbench",
-        version="1.1.3",
+        version="1.1.4",
         description="Local slide analysis and evidence-based question answering.",
     )
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
@@ -46,6 +46,7 @@ def create_app() -> FastAPI:
             "frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
         )
         if request.url.path == "/static/clinical26.html":
+            response.headers["Cache-Control"] = "no-store"
             policy = response.headers["Content-Security-Policy"]
             response.headers["Content-Security-Policy"] = policy.replace(
                 "frame-ancestors 'none'", "frame-ancestors 'self'"
