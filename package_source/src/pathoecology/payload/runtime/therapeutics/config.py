@@ -1,5 +1,5 @@
 from __future__ import annotations
-from pathoecology_runtime import asset_path as _release_asset, project_path as _release_project
+from pipeline.resources import asset_path as _release_asset, project_path as _release_project
 from dataclasses import dataclass
 from pathlib import Path
 

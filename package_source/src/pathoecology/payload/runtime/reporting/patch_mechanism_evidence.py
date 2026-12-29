@@ -5,7 +5,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 import torch
-from postprocess.spatial_ecology import region_role
+from spatial.regions import region_role
 from reporting.role_pathway_encoder import PLAYER_ROLES
 TERM_COUNT = 728
 AXIS_COUNT = 17

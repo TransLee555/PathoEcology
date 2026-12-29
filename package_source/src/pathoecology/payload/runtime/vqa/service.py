@@ -1,18 +1,18 @@
-from .interactive_engine import ConversationSession, load_case_bundle
+from vqa.interactive_engine import ConversationSession, load_case_bundle
 
 class DialogueSession(ConversationSession):
 
     def __init__(self, bundle_path, *, use_llm_planner=True, router_mode='semantic_dialogue'):
         super().__init__(bundle_path, use_llm_planner=use_llm_planner, router_mode=router_mode)
-        from .case_context import initial_report_context
+        from vqa.evidence.case_context import initial_report_context
         (bundle, report) = self.loaded_case
         _require_release_bundle(bundle, report, self.bundle_path)
         report['_query_report_context'] = initial_report_context(report, bundle)
 
 def answer_once(bundle_path, question, *, loaded_case=None, use_llm_planner=True, **selection):
-    from .interactive_engine import answer_case_bundle
-    from .conversation import ConversationState
-    from .case_context import initial_report_context
+    from vqa.interactive_engine import answer_case_bundle
+    from vqa.planning.conversation import ConversationState
+    from vqa.evidence.case_context import initial_report_context
     loaded_case = loaded_case if loaded_case is not None else load_case_bundle(bundle_path)
     (bundle, report) = loaded_case
     _require_release_bundle(bundle, report, bundle_path)

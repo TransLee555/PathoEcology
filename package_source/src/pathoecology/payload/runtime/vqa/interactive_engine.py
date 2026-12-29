@@ -1,17 +1,17 @@
 from __future__ import annotations
 from pathlib import Path
 from typing import Any
-from .answer_grounder import build_grounded_answer
-from .evidence_executor import execute_plan
-from .evidence_retriever import load_case_bundle, retrieve_evidence
-from .question_planner import QuestionPlan, plan_question
-from .question_router import ANSWERABLE, RoutedQuestion
-from .spatial_region_resolver import resolve_formal_spatial_evidence
+from vqa.answers.answer_grounder import build_grounded_answer
+from vqa.evidence.evidence_executor import execute_plan
+from vqa.evidence.evidence_retriever import load_case_bundle, retrieve_evidence
+from vqa.planning.question_planner import QuestionPlan, plan_question
+from vqa.planning.question_router import ANSWERABLE, RoutedQuestion
+from vqa.spatial.spatial_region_resolver import resolve_formal_spatial_evidence
 UNSAFE_DIAGNOSIS = ('diagnose', 'diagnosis', 'pathologic diagnosis')
 UNSAFE_TREATMENT = ('dose', 'dosing', 'prescribe', 'recommend treatment', 'should this patient', 'should the patient', 'can this patient', 'could this patient')
 
 def safety_refusal(question: str) -> dict[str, Any] | None:
-    from .clinical_boundary import mixed_research_treatment
+    from vqa.answers.clinical_boundary import mixed_research_treatment
     if mixed_research_treatment(question):
         return None
     low = str(question or '').casefold()
@@ -99,19 +99,19 @@ def answer_case_bundle(bundle_path: str | Path, question: str, *, use_llm_planne
         return {'case_id': '', 'sample_id': '', 'question': question, **refused, 'planner': {'planner': 'deterministic_safety', 'intents': [], 'entities': []}, 'reasoning_state': {}, 'evidence_trace': [], 'citations': [], 'region_grounding': [], 'uncertainty': ['Diagnosis, treatment recommendation and dosing remain outside the supported interface.']}
     bundle_path = Path(bundle_path)
     (bundle, case_report) = loaded_case or load_case_bundle(bundle_path)
-    from .conversation import ConversationState, DiscourseResolver, PlanValidator
+    from vqa.planning.conversation import ConversationState, DiscourseResolver, PlanValidator
     memory = conversation_state if conversation_state is not None else ConversationState()
     memory.bind(str(case_report.get('case_id') or case_report.get('sample_id')), str(bundle_path.resolve()))
     import os
     mode = router_mode or os.environ.get('PATHOECO_VQA_ROUTER_MODE', 'legacy')
     if mode == 'semantic_dialogue' and _compiled_plan is None:
-        from .grounded_dialogue import answer_dialogue
+        from vqa.answers.grounded_dialogue import answer_dialogue
         return answer_dialogue(bundle_path, question, memory, (bundle, case_report), use_llm=use_llm_planner is not False, spatial_selection={k: v for (k, v) in {'selected_region_id': selected_region_id, 'selected_patch_index': selected_patch_index}.items() if v is not None})
     if mode == 'semantic_contract' and _compiled_plan is None:
-        from .request_contract import answer_contract
+        from vqa.planning.request_contract import answer_contract
         return answer_contract(bundle_path, question, memory, (bundle, case_report), use_llm=use_llm_planner is not False)
     if mode == 'semantic_query' and _compiled_plan is None:
-        from .hybrid_router import route_semantic_request
+        from vqa.planning.hybrid_router import route_semantic_request
         return route_semantic_request(bundle_path, question, memory, (bundle, case_report), use_llm=use_llm_planner, selected_region_id=selected_region_id, selected_patch_index=selected_patch_index)
     offset_before = memory.offset
     if _compiled_plan is not None:
@@ -130,7 +130,7 @@ def answer_case_bundle(bundle_path: str | Path, question: str, *, use_llm_planne
         raw_planner = plan.to_dict()
         plan = PlanValidator().normalize(plan, discourse, case_report)
     else:
-        from .hybrid_router import route
+        from vqa.planning.hybrid_router import route
         decision = route(question, case_report, memory, discourse, mode=mode, use_llm=use_llm_planner)
         routing = decision.audit
         raw_planner = decision.raw_plan
@@ -158,10 +158,10 @@ def answer_case_bundle(bundle_path: str | Path, question: str, *, use_llm_planne
     spatial_receipt = {}
     if plan.return_regions and case_report.get('spatial_evidence') and (not regions or (mode == 'semantic_query' and case_report['spatial_evidence'].get('kind') == 'canonical_pathway_patch_scores')):
         if mode == 'semantic_query':
-            from .spatial_queries import query_spatial
+            from vqa.spatial.spatial_queries import query_spatial
             spatial_query = query_spatial(case_report, state, plan.spatial_parameters, selected_patch_index=selected_patch_index)
         else:
-            from .spatial_region_resolver import resolve_current_spatial_evidence
+            from vqa.spatial.spatial_region_resolver import resolve_current_spatial_evidence
             spatial_query = resolve_current_spatial_evidence(case_report, state, selected_patch_index=selected_patch_index, with_receipt=True)
         regions = spatial_query['records']
         spatial_receipt = spatial_query['query_receipt']
@@ -177,10 +177,10 @@ def answer_case_bundle(bundle_path: str | Path, question: str, *, use_llm_planne
         state['spatial_provenance'] = formal_spatial['provenance']
     for local in state['local_spatial_evidence'][:8]:
         state['evidence_trace'].append({'kind': 'local_spatial_term_evidence', 'label': f"{local.get('term_name') or local.get('term_id')} · {local.get('role')}", 'detail': f"mean support={local.get('mean_term_support_score', 0.0):.6f}; patches={local.get('support_patch_count', 0)}", 'term': local.get('term_name') or local.get('term_id'), 'ecological_role': local.get('role'), 'spatial_scope': state['spatial_scope'], 'citations': [f"formal_spatial:{state['spatial_scope']}"] if state['spatial_scope'] else []})
-    from .answer_composer import AnswerComposer, validate_claims
+    from vqa.answers.answer_composer import AnswerComposer, validate_claims
     composed = AnswerComposer().compose(case_report, state, plan, discourse)
     validation = validate_claims(composed, state, case_report)
-    from .case_context import claim_source_citation
+    from vqa.evidence.case_context import claim_source_citation
     for claim in composed['claims']:
         value = claim['value']
         if claim['source'] == 'region_grounding' and isinstance(value, dict) and value.get('source'):
@@ -230,7 +230,7 @@ def answer_case_bundle(bundle_path: str | Path, question: str, *, use_llm_planne
 class ConversationSession:
 
     def __init__(self, bundle_path, *, use_llm_planner=None, router_mode=None):
-        from .conversation import ConversationState
+        from vqa.planning.conversation import ConversationState
         self.bundle_path = Path(bundle_path).resolve()
         self.loaded_case = load_case_bundle(self.bundle_path)
         self.state = ConversationState()
@@ -246,6 +246,6 @@ class ConversationSession:
         return result
 
     def clear(self):
-        from .conversation import ConversationState
+        from vqa.planning.conversation import ConversationState
         self.state = ConversationState()
         self.last_result = None

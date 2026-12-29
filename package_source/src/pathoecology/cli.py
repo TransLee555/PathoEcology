@@ -57,7 +57,7 @@ def main(argv=None):
             config,cfg=app.offline(gpu=args.gpu,port=args.port)
         if args.command=='install':print('PathoEcology is ready. Run pathoecology to open the workbench.');return
         if args.command=='qa':
-            cmd=[str(app.runtime_python('analysis')),str(app.root/'runtime/scripts/run_pathoeco_vqa_interactive.py'),
+            cmd=[str(app.runtime_python('analysis')),str(app.root/'runtime/vqa/cli.py'),
                  '--case-bundle',str(args.case_bundle.resolve()),'--question',args.question]
             if args.output_json:cmd.extend(['--output-json',str(args.output_json.resolve())])
             if args.no_llm_planner:cmd.append('--no-llm-planner')

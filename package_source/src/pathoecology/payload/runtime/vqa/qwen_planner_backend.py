@@ -52,8 +52,8 @@ def build_json_logits_processor(tokenizer, schema: dict, vocab_size: int):
 
 def _load() -> tuple[Any, Any]:
     global _TOKENIZER, _MODEL, _LOADED_MODEL_NAME, _LOADED_MODEL_LOCK
-    from .runtime_config import model_settings
-    from .model_integrity import validate_model_lock
+    from vqa.runtime_config import model_settings
+    from vqa.model_integrity import validate_model_lock
     (model_name, model_lock) = model_settings()
     identity = validate_model_lock(model_name, model_lock)
     if _TOKENIZER is not None and _MODEL is not None:
@@ -85,7 +85,7 @@ def _load() -> tuple[Any, Any]:
         base = base.to(device_name if device_name.startswith('cuda') else 'cuda')
     folder = os.environ.get('PATHOECO_ANSWER_ADAPTER')
     if folder:
-        from .answer_adapter import attach_adapter
+        from vqa.answer_adapter import attach_adapter
         base = attach_adapter(base, folder, identity['official_revision'])
     elif os.environ.get('PATHOECO_ONLINE_PUBLIC_MODE') == '1':
         raise RuntimeError('Missing workbench answer model configuration.')

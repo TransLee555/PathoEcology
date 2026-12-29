@@ -19,7 +19,7 @@ def verify_release():
 def configure(path):
     lock=verify_release()
     for name,module in tuple(sys.modules.items()):
-        if name.split('.')[0] not in {'vqa','therapeutics','pathoecology_runtime'}:
+        if name.split('.')[0] not in {'vqa','therapeutics','pipeline'}:
             continue
         origin=getattr(module,'__file__',None)
         if origin and not Path(origin).resolve().is_relative_to(BASE/'runtime'):
@@ -58,7 +58,7 @@ def configure(path):
     os.environ['PATHOECO_VQA_MODEL_NAME']=vqa_cfg['model_path']
     os.environ['PATHOECO_VQA_MODEL_INTEGRITY_LOCK']=vqa_cfg['integrity_lock']
     os.environ['PATHOECO_RESOURCE_PATHS_JSON']=json.dumps(paths)
-    sys.path.insert(0,str(BASE/'runtime'));sys.path.insert(0,str(BASE/'runtime/pathoeco_online/backend'))
+    sys.path.insert(0,str(BASE/'runtime'))
     return cfg
 
 if __name__=='__main__':
@@ -68,11 +68,11 @@ if __name__=='__main__':
     cfg=configure(a.config)
     if cfg['server']['host']!='127.0.0.1':
         raise SystemExit('Use the workstation loopback interface.')
-    import app.main
+    import workbench.main
     if a.check:
         print('Application imports successfully; configuration is readable. No models or GPU jobs were started.')
         worker=os.environ.get('PATHOECO_WSI_WORKER','')
         print('WSI worker: '+('configured' if worker and Path(worker).is_file() else 'not configured; new-slide analysis is unavailable'))
     else:
         import uvicorn
-        uvicorn.run('app.main:app',host=cfg['server']['host'],port=int(cfg['server']['port']),access_log=False)
+        uvicorn.run('workbench.main:app',host=cfg['server']['host'],port=int(cfg['server']['port']),access_log=False)

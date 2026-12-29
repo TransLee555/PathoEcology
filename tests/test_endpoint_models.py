@@ -6,7 +6,7 @@ from pathlib import Path
 
 RUNTIME = Path(__file__).resolve().parents[1] / "package_source/src/pathoecology/payload/runtime"
 sys.path.insert(0, str(RUNTIME))
-import endpoint_models as models
+from clinical import endpoint_models as models
 
 
 class EndpointModels(unittest.TestCase):

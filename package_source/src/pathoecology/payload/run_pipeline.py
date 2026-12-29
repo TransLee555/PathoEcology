@@ -24,7 +24,7 @@ def main():
         module=runpy.run_path(str(BASE/'run.py'))
         module['configure'](args.config)
     paths=json.loads(os.environ['PATHOECO_RESOURCE_PATHS_JSON'])
-    cmd=[paths['python_analysis'],str(BASE/'runtime/pathoeco_online/scripts/run_wsi_online_inference.py'),
+    cmd=[paths['python_analysis'],str(BASE/'runtime/pipeline/analyze_slide.py'),
          '--wsi-path',args.wsi_path,'--output-dir',args.output_dir,'--case-id',args.case_id,
          '--cancer-type',args.cancer_type,'--cancer-type-id',args.cancer_type_id,
          '--cellvit-python',paths['python_cellvit'],'--hippo-python',paths['python_analysis'],

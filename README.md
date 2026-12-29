@@ -2,7 +2,7 @@
 
 Explore a whole-slide H&E image, see where inferred pathway activity varies and ask questions about the tissue regions behind an answer. PathoEcology runs on a local Linux workstation. Once provisioned, it can analyze slides and answer questions offline.
 
-**[Download PathoEcology 1.1.3 for Linux](https://github.com/TransLee555/PathoEcology/releases/download/v1.1.3/PathoEcology-1.1.3-Linux.zip)** · [Checksums and weights](https://github.com/TransLee555/PathoEcology/releases/tag/v1.1.3) · [Installation guide](INSTALL.md) · [Source code](package_source/src/pathoecology)
+**[Download PathoEcology 1.1.3 for Linux](https://github.com/TransLee555/PathoEcology/releases/download/v1.1.3/PathoEcology-1.1.3-Linux.zip)** · [Checksums and weights](https://github.com/TransLee555/PathoEcology/releases/tag/v1.1.3) · [Installation guide](INSTALL.md) · [Source code](package_source/src/pathoecology/payload/runtime/)
 
 The Linux download includes the trained English answer adapter. Setup obtains the upstream Qwen model separately.
 

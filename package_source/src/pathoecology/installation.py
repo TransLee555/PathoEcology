@@ -203,7 +203,10 @@ class Installation:
         cfg['resource_paths']={key:resolve(value) for key,value in cfg['resource_paths'].items()}
         cfg['resource_paths'].update({f'python_{key}':str(self.runtime_python(value)) for key,value in
             [('analysis','analysis'),('cellvit','tiling'),('gigapath','analysis')]})
-        cfg['inference']={key:resolve(value) for key,value in cfg['inference'].items()}
+        cfg['inference'] = {
+            'worker_script': resolve('run_pipeline.py'),
+            'resume_worker_script': resolve('runtime/pipeline/resume_case.py'),
+        }
         cfg['inference']['python']=str(self.runtime_python('analysis'))
         cfg['resource_paths']['python_analysis']=str(self.runtime_python('analysis'))
         path=self.home/'config.json';write_json(path,cfg)

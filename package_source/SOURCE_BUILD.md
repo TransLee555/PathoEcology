@@ -6,14 +6,16 @@ The workbench and the command line share the same Python modules. Start with [th
 |---|---|
 | Start a local server | [run.py](src/pathoecology/payload/run.py) |
 | Analyze a slide | [run_pipeline.py](src/pathoecology/payload/run_pipeline.py) |
-| Load the joint predictor | [joint_gft.py](src/pathoecology/payload/runtime/joint_gft.py) |
-| Inspect pathway and patch attention | [pathway_attention.py](src/pathoecology/payload/runtime/experiments/bowel_baseline/pathway_attention.py) |
-| Project ecological programs | [pcep_b8.py](src/pathoecology/payload/runtime/pathoeco_online/scripts/pcep_b8.py) |
-| Compute spatial features | [frozen_sec](src/pathoecology/payload/runtime/frozen_sec) |
-| Score a slide with the study models | [endpoint_models.py](src/pathoecology/payload/runtime/endpoint_models.py) |
-| Inspect the planning instructions | [semantic_task_dispatch.py](src/pathoecology/payload/runtime/vqa/semantic_task_dispatch.py) |
-| Inspect the query schema | [atlas_runtime.py](src/pathoecology/payload/runtime/vqa/atlas_runtime.py) |
-| Trace answer generation | [grounded_dialogue.py](src/pathoecology/payload/runtime/vqa/grounded_dialogue.py) |
+| Load the joint predictor | [predict.py](src/pathoecology/payload/runtime/predictor/predict.py) |
+| Inspect pathway and patch attention | [pathway_attention.py](src/pathoecology/payload/runtime/predictor/pathway_attention.py) |
+| Project ecological programs | [programs.py](src/pathoecology/payload/runtime/spatial/programs.py) |
+| Compute spatial features | [spatial](src/pathoecology/payload/runtime/spatial) |
+| Score a slide with the study models | [clinical/endpoint_models.py](src/pathoecology/payload/runtime/clinical/endpoint_models.py) |
+| Inspect the planning instructions | [semantic_task_dispatch.py](src/pathoecology/payload/runtime/vqa/planning/semantic_task_dispatch.py) |
+| Inspect the query schema | [atlas_runtime.py](src/pathoecology/payload/runtime/vqa/evidence/atlas_runtime.py) |
+| Trace answer generation | [grounded_dialogue.py](src/pathoecology/payload/runtime/vqa/answers/grounded_dialogue.py) |
+
+See the [runtime guide](src/pathoecology/payload/runtime) for the full source layout.
 
 ## Rebuild the distribution wheel
 

@@ -7,7 +7,7 @@ import torch
 
 RUNTIME = Path(__file__).resolve().parents[1] / "package_source/src/pathoecology/payload/runtime"
 sys.path.insert(0, str(RUNTIME))
-from experiments.bowel_baseline.pathway_attention import PathwayPatchAttention
+from predictor.pathway_attention import PathwayPatchAttention
 
 
 class PathwayAttentionTests(unittest.TestCase):

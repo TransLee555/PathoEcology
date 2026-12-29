@@ -6,7 +6,7 @@ import json
 import math
 import re
 import pandas as pd
-from vqa.compound_evidence import reference_table
+from vqa.evidence.compound_evidence import reference_table
 POLICY = 'same_cancer_pathway_reference_v1'
 ROOT = Path(__file__).resolve().parents[1]
 SYMBOL = re.compile('(?<![A-Za-z0-9])[A-Z][A-Z0-9-]{1,}(?![A-Za-z0-9])')
@@ -75,7 +75,7 @@ def pharmacology_index():
     return index
 
 def pathway_drug_links(report, wanted, genes, drugs):
-    from vqa.compound_evidence import reference_context
+    from vqa.evidence.compound_evidence import reference_context
     records = {r['term_id']: r for r in report['mechanism'].get('formal_terms', []) if isinstance(r, dict) and r.get('term_id') and isinstance(r.get('score'), (int, float))}
     ref = reference_context(report)
     if ref is None:
