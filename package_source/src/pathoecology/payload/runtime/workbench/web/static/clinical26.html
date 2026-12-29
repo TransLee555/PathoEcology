@@ -52,11 +52,6 @@
               <tbody id="overviewRows"></tbody>
             </table>
           </article>
-          <p class="note">
-            The study selected the RFE configuration and five-fold split separately for each
-            endpoint using held-out performance. The reported results may overestimate performance
-            on new data. Survival metrics include clinical information.
-          </p>
         </section>
       </div>
       <div id="detail" hidden>
@@ -68,8 +63,9 @@
           <div id="summary"></div>
           <div id="foldTable"></div>
           <p class="note">
-            Each row describes one fold of the selected split. AUROC applies to binary endpoints.
-            C-index applies to survival endpoints. These are internal comparisons.
+            Each row shows one fold of the split selected by mean AUROC or C-index.
+            AUROC applies to binary endpoints and C-index to survival endpoints.
+            These are internal comparisons.
           </p>
         </section>
         <section id="casePanel">

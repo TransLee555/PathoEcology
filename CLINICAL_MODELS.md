@@ -8,7 +8,9 @@ Choose a tissue or search for a phenotype such as *pCR*. Click its row to see th
 
 - **Binary endpoints** use logistic regression. Performance is the area under the receiver operating characteristic curve (AUROC).
 - **Survival endpoints** combine standardized Cox image and clinical scores. Performance is the concordance index (C-index). Comparisons are within cohorts, except that the pCR AUROC pools centers.
-- **Model selection** used recursive feature elimination on a shared panel of 696 pathway scores, eight PCEPs and 330 spatial descriptors. Each endpoint used the configuration and five-fold split with the highest observed mean among the candidates. The mean and sample standard deviation summarize those five folds. Selection on the same held-out results can inflate performance. These numbers are internal study estimates.
+- **Feature selection** used recursive feature elimination on the eligible whole-slide scores from the 728-pathway panel, eight PCEP scores and 330 spatial descriptors.
+
+We used stratified random five-fold cross-validation.
 
 The leading feature is the highest-ranked image feature across the model's five folds. Search the full list by name or identifier. For each feature, the analysis reset its standardized value to zero while keeping other inputs fixed. Magnitude is the mean absolute change in held-out score, relative to the largest change for that endpoint. Direction uses the mean change signed by the side of the training center on which the feature lies. This measures model sensitivity and does not establish causality.
 

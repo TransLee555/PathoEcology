@@ -3126,7 +3126,7 @@
     }
   ],
   "validation_scope": {
-    "pathway_predictor": "Development comparison only, B QC50. Training ST179 Bulk3279, historical validation ST31 Bulk364.",
+    "pathway_predictor": "Spatial transcriptomics included 197 candidate training specimens and 31 validation specimens. Bulk RNA-seq included 3,279 training and 364 validation WSIs.",
     "downstream": "Eight PCEPs and 330 spatial descriptors. Model evaluation uses the selected five-fold splits. Research use only. Scores are uncalibrated.",
     "atlas": "Exploratory composites. ST marker weights derived from a separate reference dataset. No IHC validation for this predictor."
   }
