@@ -28,6 +28,19 @@ def records(frame):
     return json.loads(frame.to_json(orient="records", double_precision=15))
 
 
+def open_targets_association(scored):
+    code = scored.get("ot_overall_disease_id")
+    name = scored.get("ot_overall_disease_name")
+    score = scored.get("ot_overall_score")
+    if code and name and isinstance(score, (float, int)) and 0 < score <= 1:
+        record = {"disease_id": code, "disease_name": name, "context_score": score}
+        raw = scored.get("ot_overall_direct_score")
+        if isinstance(raw, (int, float)) and 0 < raw <= 1:
+            record["direct_score"] = raw
+        return record
+    return None
+
+
 def build_payload(
     *, formal_dir: Path, base_dir: Path, formal_root: Path, sample_id: str, cancer_type: str
 ) -> dict:
@@ -250,6 +263,7 @@ def build_payload(
                 },
                 "therapeutic_evidence": {
                     "best_knowledge_source": source,
+                    "open_targets_association": open_targets_association(scored),
                     "drug_evidence_available": False,
                 },
                 "counterfactual_evidence_audit": {

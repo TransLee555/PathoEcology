@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "application_version": "1.1.4",
+  "application_version": "1.1.5",
   "models": [
     {
       "repo_id": "MahmoodLab/conch",

@@ -311,10 +311,15 @@ def apply_literal_constraints(question, packet):
         )
         and re.search("\\b(?:exported|source records|coordinates|manifest)\\b", text, re.I)
     )
+    from vqa.evidence.target_ranking import asks_target_association
+
+    association_query = asks_target_association(question)
     relation_requested = bool(re.search("evidence[ -]chain|membership|relationship", text, re.I))
     link_context = bool(
         re.search("relationship|member|database|pathway|mechanism|source|support", text)
     )
+    if association_query:
+        link_context = bool(re.search(r"\b(?:drugs?|pathways?|members?|mechanisms?)\b", text, re.I))
     guard["evidence_links"] = bool(
         any(
             (
@@ -371,7 +376,7 @@ def apply_literal_constraints(question, packet):
         )
     )
     guard["target_relationship"] = bool(
-        re.search("\\btargets?\\b", text, re.I)
+        not association_query and re.search(r"\btargets?\b", text, re.I)
         and re.search("\\b(?:relationships?|associations?|documented)\\b", text, re.I)
         and (not guard["drug_label"])
         and (not guard["limits"])
@@ -382,7 +387,8 @@ def apply_literal_constraints(question, packet):
             (start, end) = anchor["span"]
             rank_discourse = rank_discourse[:start] + " " * (end - start) + rank_discourse[end:]
     rank_request = bool(
-        re.search("\\brank|top[- ]target", rank_discourse, re.I)
+        association_query
+        or re.search("\\brank|top[- ]target", rank_discourse, re.I)
         or (
             re.search("why|how", rank_discourse, re.I)
             and re.search("\\btop\\s*\\d+\\b", rank_discourse, re.I)
@@ -681,8 +687,11 @@ def validate_contract(parsed, packet):
                 ),
             }
         )
+    ranked = identities(
+        ref for r in requests if r["operation"] == "target_ranking" for ref in r["subjects"]
+    )
     for ref in guard.get("target_ranking_subjects", []):
-        if not any((r["operation"] == "target_ranking" and ref in r["subjects"] for r in requests)):
+        if not identities([ref]) <= ranked:
             errors.append({"code": "TARGET_RANKING_OMITTED", "ref": ref})
     if (
         guard.get("target_ranking_subjects")

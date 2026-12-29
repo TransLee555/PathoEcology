@@ -1,6 +1,6 @@
 {
   "schema": "pathoecology_inference_resources_v1",
-  "application_version": "1.1.4",
+  "application_version": "1.1.5",
   "configuration": {
     "server": {
       "host": "127.0.0.1",
@@ -111,12 +111,6 @@
       "executable": false
     },
     {
-      "path": "assets/knowledge/EXCLUDED_UNUSED_KNOWLEDGE_FILES.json",
-      "size": 664,
-      "sha256": "6f08ca04c5852112b404c606addbecdc0aaa9c05988bdc858154402a53f8a203",
-      "executable": false
-    },
-    {
       "path": "assets/knowledge/Open_Targets/association_overall_direct/_SUCCESS",
       "size": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -162,6 +156,12 @@
       "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00006-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
       "size": 15142240,
       "sha256": "5fd9d3b95ecff8ab2b19b57546843b91c9da6e1330b8730c563cd1580db1940e",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00007-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
+      "size": 15227056,
+      "sha256": "98482be0cfbf31cc7b00abb939b9baf9a1342cce5964a7bd502fbc73bde00a8b",
       "executable": false
     },
     {
@@ -372,6 +372,12 @@
       "path": "assets/knowledge/Open_Targets/association_overall_direct/part-00042-938e9416-f471-4b70-ad7a-2bf763e65ff4-c000.snappy.parquet",
       "size": 12544023,
       "sha256": "cc37c58995d3866814ddd9eef537ec40fc275d8cac5b40f249fd0047f1a4b430",
+      "executable": false
+    },
+    {
+      "path": "assets/knowledge/Open_Targets/disease/disease.parquet",
+      "size": 7312633,
+      "sha256": "32de7e47b6a9ee724aaed380cc4295ceb1476f5e29b2261890ee7ff68ed3d4fd",
       "executable": false
     },
     {

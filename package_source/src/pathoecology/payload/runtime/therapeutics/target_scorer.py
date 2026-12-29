@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Any
 
 import numpy as np
 import pandas as pd
 
 from .config import TherapeuticsConfig
-from .report_contract import infer_cancer_context_details
+from .opentargets_loader import CANCER_SITES
+from .report_contract import infer_cancer_context_details, infer_cancer_family
 
 
 @dataclass
@@ -538,7 +540,7 @@ def compute_ot_support(
     sample_df: pd.DataFrame,
     cfg: TherapeuticsConfig,
 ) -> pd.DataFrame:
-    out_cols = [
+    columns = [
         "sample_id",
         "gene_symbol",
         "ot_overall_score",
@@ -548,86 +550,89 @@ def compute_ot_support(
         "ot_pan_overall_score",
         "ot_pan_datasource_score",
         "ot_pan_disease_prior",
+        "ot_overall_disease_id",
+        "ot_overall_disease_name",
+        "ot_datasource_disease_id",
+        "ot_datasource_disease_name",
+        "ot_overall_direct_score",
     ]
+    if candidate_gene_df.empty:
+        return pd.DataFrame(columns=columns)
+    contexts = {
+        r.sample_id: (
+            str(getattr(r, "cancer_type", "") or ""),
+            str(getattr(r, "disease_name", "") or ""),
+        )
+        for r in sample_df.itertuples(index=False)
+    }
 
-    def norm_disease(v: Any) -> str:
-        text = str(v or "").strip().lower()
-        return " ".join(text.replace("_", " ").split())
+    @lru_cache(maxsize=8192)
+    def match(cancer_type, disease_name, label, site):
+        family = infer_cancer_family(cancer_type, disease_name)
+        if site and family in CANCER_SITES.values() and site != family:
+            return 0.0, "none"
+        detail = infer_cancer_context_details(cancer_type, disease_name, label, True, False)
+        if detail["match_level"] in {"unknown", "contradictory"}:
+            return 0.0, "none"
+        return float(detail["cancer_context_score"]), detail["match_level"]
 
-    contexts = {}
-    for _, r in sample_df.iterrows():
-        contexts[r["sample_id"]] = {
-            "cancer_type": str(r.get("cancer_type", "") or ""),
-            "disease_name": str(r.get("disease_name", "") or ""),
-        }
-    overall = ot_overall_df.copy()
-    datasource = ot_datasource_df.copy()
-    if "disease_name" in overall.columns:
-        overall["disease_name"] = overall["disease_name"].map(norm_disease)
-    if "disease_name" in datasource.columns:
-        datasource["disease_name"] = datasource["disease_name"].map(norm_disease)
-
-    def best_context_score(
-        frame: pd.DataFrame, score_col: str, cancer_type: str, disease_name: str
-    ) -> tuple[float, str]:
+    def by_gene(frame, score):
         if frame.empty:
-            return (0.0, "none")
-        best_score = 0.0
-        best_source = "none"
-        for _, rr in frame.iterrows():
-            candidate_disease = str(rr.get("disease_name", "") or "")
-            if not candidate_disease:
-                continue
-            detail = infer_cancer_context_details(
-                cancer_type=cancer_type,
-                disease_name=disease_name,
-                disease_context=candidate_disease,
-                anti_neoplastic=True,
-                approved=False,
-            )
-            level = detail["match_level"]
-            if level in {"contradictory", "unknown"}:
-                continue
-            context_weight = float(detail["cancer_context_score"])
-            raw = float(rr.get(score_col, 0.0) or 0.0)
-            value = raw * context_weight
-            if value > best_score:
-                best_score = value
-                best_source = level
-        return (float(np.clip(best_score, 0.0, 1.0)), best_source)
+            return {}, {}
+        pan = frame.groupby("gene_symbol", sort=False)[score].max().to_dict()
+        eligible = frame["disease_name"].fillna("").ne("")
+        if "disease_site" in frame:
+            eligible &= frame["disease_site"].ne("noncancer")
+        selected = frame.loc[eligible].reindex(
+            columns=["gene_symbol", "disease_name", "disease_id", "disease_site", score],
+            fill_value="",
+        )
+        records = {}
+        for gene, label, code, site, raw in selected.itertuples(index=False, name=None):
+            records.setdefault(gene, []).append((label, code, site, raw))
+        return records, pan
 
+    def best(records, gene, context):
+        result = (0.0, "none", "", "", 0.0)
+        for label, code, site, raw in records.get(gene, ()):
+            weight, level = match(*context, label, site)
+            value = weight * float(raw)
+            if value > result[0]:
+                result = (min(value, 1.0), level, code, label, float(raw))
+        return result
+
+    overall, pan_overall = by_gene(ot_overall_df, "ot_overall_score")
+    datasource, pan_datasource = by_gene(ot_datasource_df, "ot_datasource_score")
     rows = []
-    for _, row in candidate_gene_df.drop_duplicates(["sample_id", "gene_symbol"]).iterrows():
-        sid = row["sample_id"]
-        gene = row["gene_symbol"]
-        ctx = contexts.get(sid, {"cancer_type": "", "disease_name": ""})
-        og = overall[overall["gene_symbol"] == gene].copy()
-        dg = datasource[datasource["gene_symbol"] == gene].copy()
-        pan_o = float(og["ot_overall_score"].max()) if not og.empty else 0.0
-        pan_d = float(dg["ot_datasource_score"].max()) if not dg.empty else 0.0
-        (context_o, source_o) = best_context_score(
-            og, "ot_overall_score", ctx["cancer_type"], ctx["disease_name"]
-        )
-        (context_d, source_d) = best_context_score(
-            dg, "ot_datasource_score", ctx["cancer_type"], ctx["disease_name"]
-        )
-        ot_support = cfg.LAMBDA_OT_OVERALL * context_o + cfg.LAMBDA_OT_DATASOURCE * context_d
-        pan_prior = cfg.LAMBDA_OT_OVERALL * pan_o + cfg.LAMBDA_OT_DATASOURCE * pan_d
-        sources = [x for x in [source_o, source_d] if x != "none"]
+    pairs = candidate_gene_df[["sample_id", "gene_symbol"]].drop_duplicates()
+    for sid, gene in pairs.itertuples(index=False, name=None):
+        context = contexts.get(sid, ("", ""))
+        score_o, source_o, id_o, label_o, direct = best(overall, gene, context)
+        score_d, source_d, id_d, label_d, _ = best(datasource, gene, context)
+        pan_o = pan_overall.get(gene, 0.0)
+        pan_d = pan_datasource.get(gene, 0.0)
+        support = cfg.LAMBDA_OT_OVERALL * score_o + cfg.LAMBDA_OT_DATASOURCE * score_d
+        prior = cfg.LAMBDA_OT_OVERALL * pan_o + cfg.LAMBDA_OT_DATASOURCE * pan_d
+        sources = ";".join(sorted({source_o, source_d} - {"none"})) or "none"
         rows.append(
-            {
-                "sample_id": sid,
-                "gene_symbol": gene,
-                "ot_overall_score": context_o,
-                "ot_datasource_score": context_d,
-                "ot_support": float(np.clip(ot_support, 0.0, 1.0)),
-                "ot_context_match_source": ";".join(sorted(set(sources))) if sources else "none",
-                "ot_pan_overall_score": pan_o,
-                "ot_pan_datasource_score": pan_d,
-                "ot_pan_disease_prior": float(np.clip(pan_prior, 0.0, 1.0)),
-            }
+            (
+                sid,
+                gene,
+                score_o,
+                score_d,
+                float(np.clip(support, 0.0, 1.0)),
+                sources,
+                pan_o,
+                pan_d,
+                float(np.clip(prior, 0.0, 1.0)),
+                id_o,
+                label_o,
+                id_d,
+                label_d,
+                direct,
+            )
         )
-    return pd.DataFrame(rows, columns=out_cols)
+    return pd.DataFrame(rows, columns=columns)
 
 
 def compute_clinical_proxy(

@@ -951,6 +951,17 @@ def export_therapeutic_hypotheses(
                         "lr_support",
                         "ot_overall_score",
                         "ot_datasource_score",
+                        *[
+                            key
+                            for key in (
+                                "ot_overall_direct_score",
+                                "ot_overall_disease_id",
+                                "ot_overall_disease_name",
+                                "ot_datasource_disease_id",
+                                "ot_datasource_disease_name",
+                            )
+                            if key in sub_targets
+                        ],
                         "clinical_proxy",
                         "mechanism_confidence",
                         "spatial_confidence",
@@ -1098,9 +1109,9 @@ def main() -> None:
         )
         log(f"[5b/9] Loaded {len(lr_pairs_df)} ligand-receptor pairs")
         log("[6/9] Loading Open Targets tables...")
-        load_ot_target_table(cfg.OT_TARGET_DIR)
-        ot_overall_df = load_ot_overall_associations(cfg.OT_ASSOC_OVERALL_DIR)
-        ot_datasource_df = load_ot_datasource_associations(cfg.OT_ASSOC_DATASOURCE_DIR)
+        genes = set(expanded_term_gene_df["gene_symbol"])
+        ot_overall_df = load_ot_overall_associations(cfg.OT_ASSOC_OVERALL_DIR, genes)
+        ot_datasource_df = load_ot_datasource_associations(cfg.OT_ASSOC_DATASOURCE_DIR, genes)
         ot_cgc_df = load_ot_cgc_evidence(cfg.OT_EVIDENCE_CGC_DIR)
         ot_clinical_df = load_ot_clinical_precedence_evidence(cfg.OT_EVIDENCE_CLINICAL_DIR)
         ot_biomarker_df = load_ot_biomarker_evidence(cfg.OT_EVIDENCE_BIOMARKER_DIR)

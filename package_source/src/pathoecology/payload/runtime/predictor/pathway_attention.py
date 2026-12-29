@@ -1,7 +1,4 @@
-"""Pathway and patch attention for the joint spatial and slide predictor.
-
-The attention pattern and its source are documented in THIRD_PARTY.md.
-"""
+"""Pathway and patch attention for the joint spatial and slide predictor."""
 
 import torch
 from torch import Tensor, nn

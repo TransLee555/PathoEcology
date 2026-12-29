@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+import re
 from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pyarrow.parquet as pq
 
 
 def _iter_parquet_files(path: Path) -> list[Path]:
@@ -23,21 +25,14 @@ def _load_frames(path: Path, columns: list[str] | None = None) -> pd.DataFrame:
     files = _iter_parquet_files(Path(path))
     if not files:
         return pd.DataFrame()
-    frames: list[pd.DataFrame] = []
+    frames = []
     for file in files:
         try:
-            if columns is None:
-                frames.append(pd.read_parquet(file))
-            else:
-                frames.append(pd.read_parquet(file, columns=columns))
-        except Exception:
-            try:
-                frames.append(pd.read_parquet(file))
-            except Exception:
-                continue
-    if not frames:
-        return pd.DataFrame()
-    return pd.concat(frames, axis=0, ignore_index=True)
+            with pq.ParquetFile(file) as part:
+                frames.append(part.read(columns=columns, use_threads=False).to_pandas())
+        except (OSError, ValueError) as exc:
+            raise ValueError(f"Cannot read Open Targets partition {file.name}") from exc
+    return pd.concat(frames, axis=0, ignore_index=True, copy=False)
 
 
 def _normalize_gene_symbol(value: object) -> str:
@@ -56,7 +51,10 @@ def _normalize_disease_name(value: object) -> str:
 
 def _resolve_ot_root(path: Path) -> Path:
     path = Path(path)
+    if path.is_file():
+        path = path.parent
     if path.name in {
+        "disease",
         "target",
         "association_overall_direct",
         "association_by_datasource_direct",
@@ -74,7 +72,7 @@ def _resolve_ot_root(path: Path) -> Path:
 def _load_target_symbol_map_cached(root_str: str) -> dict[str, str]:
     root = Path(root_str)
     target_dir = root / "target"
-    target_df = _load_frames(target_dir)
+    target_df = _load_frames(target_dir, ["id", "approvedSymbol"])
     if target_df.empty:
         return {}
     id_col = "id" if "id" in target_df.columns else None
@@ -105,7 +103,7 @@ def _with_gene_symbol(df: pd.DataFrame, base_path: Path) -> pd.DataFrame:
 
 
 def load_ot_target_table(path: Path) -> pd.DataFrame:
-    df = _load_frames(Path(path))
+    df = _load_frames(Path(path), ["id", "approvedSymbol", "proteinIds"])
     if df.empty:
         return pd.DataFrame(columns=["id", "approvedSymbol", "proteinIds"])
     if "approvedSymbol" not in df.columns:
@@ -117,71 +115,125 @@ def load_ot_target_table(path: Path) -> pd.DataFrame:
     return df[["id", "approvedSymbol", "proteinIds"]]
 
 
-def load_ot_overall_associations(path: Path) -> pd.DataFrame:
-    df = _load_frames(Path(path))
-    if df.empty:
-        return pd.DataFrame(columns=["gene_symbol", "disease_name", "ot_overall_score"])
-    df = _with_gene_symbol(df, Path(path))
-    if "associationScore" in df.columns:
-        df["ot_overall_score"] = pd.to_numeric(df["associationScore"], errors="coerce")
-    elif "score" in df.columns:
-        df["ot_overall_score"] = pd.to_numeric(df["score"], errors="coerce")
-    else:
-        df["ot_overall_score"] = 0.0
-    disease_col_candidates = [
-        "diseaseName",
-        "diseaseFromSource",
-        "disease",
-        "diseaseId",
-        "diseaseFromSourceMappedId",
-    ]
-    disease_col = next((c for c in disease_col_candidates if c in df.columns), None)
-    if disease_col is None:
-        df["disease_name"] = ""
-    else:
-        df["disease_name"] = df[disease_col].map(_normalize_disease_name)
-    out = df.loc[
-        df["gene_symbol"] != "", ["gene_symbol", "disease_name", "ot_overall_score"]
-    ].copy()
-    out["ot_overall_score"] = out["ot_overall_score"].fillna(0.0).astype(float).clip(lower=0.0)
-    out = out.groupby(["gene_symbol", "disease_name"], as_index=False)["ot_overall_score"].max()
-    return out
+_DISEASE_NAMES = ("diseaseFromSource", "diseaseName", "disease_name", "disease")
+_DISEASE_IDS = ("diseaseId", "diseaseFromSourceMappedId", "disease_id")
+_ONTOLOGY_ID = re.compile(r"[A-Za-z][A-Za-z0-9]*[_:][A-Za-z]*[0-9]+")
+CANCER_SITES = {
+    "MONDO_0007254": "breast",
+    "MONDO_0005575": "colorectal",
+    "MONDO_0002367": "renal",
+    "MONDO_0008903": "lung",
+    "MONDO_0002691": "liver",
+}
 
 
-def load_ot_datasource_associations(path: Path) -> pd.DataFrame:
-    df = _load_frames(Path(path))
-    if df.empty:
-        return pd.DataFrame(columns=["gene_symbol", "disease_name", "ot_datasource_score"])
-    df = _with_gene_symbol(df, Path(path))
-    score_col = (
-        "associationScore"
-        if "associationScore" in df.columns
-        else "score"
-        if "score" in df.columns
-        else None
+@lru_cache(maxsize=8)
+def _disease_index(root: Path) -> dict[str, tuple[str, str, str]]:
+    """Keep the disease identifier, preferred label and cancer site from the same release."""
+    path = root / "disease"
+    if not path.exists():
+        path = root / "disease.parquet"
+    table = _load_frames(path, ["id", "name", "ancestors"])
+    if table.empty:
+        return {}
+    if not {"id", "name"} <= set(table):
+        raise ValueError("Open Targets disease records require id and name")
+    index = {}
+    for row in table.dropna(subset=["id", "name"]).itertuples(index=False):
+        key = str(row.id).strip()
+        name = str(row.name).strip()
+        if not key or not name:
+            continue
+        site = ""
+        if getattr(row, "ancestors", None) is not None:
+            lineage = {key, *_as_list(row.ancestors)}
+            sites = lineage.intersection(CANCER_SITES)
+            if len(sites) == 1:
+                site = CANCER_SITES[sites.pop()]
+            else:
+                site = "other" if "MONDO_0004992" in lineage else "noncancer"
+        value = (key, name, site)
+        if index.setdefault(key.upper(), value) != value:
+            raise ValueError(f"Conflicting Open Targets entries for {key}")
+    return index
+
+
+def _first_value(frame: pd.DataFrame, columns: tuple[str, ...]) -> pd.Series:
+    result = None
+    for key in columns:
+        if key not in frame:
+            continue
+        values = frame[key].fillna("").astype(str).str.strip()
+        result = values if result is None else result.where(result.ne(""), values)
+        if result.ne("").all():
+            break
+    return result if result is not None else pd.Series("", index=frame.index, dtype=object)
+
+
+def _resolve_diseases(frame: pd.DataFrame, path: Path) -> pd.DataFrame:
+    """Preserve specific evidence text and resolve identifier-only rows independently."""
+    text = _first_value(frame, _DISEASE_NAMES)
+    ids = _first_value(frame, _DISEASE_IDS)
+    if text.ne("").any():
+        coded = text.str.fullmatch(_ONTOLOGY_ID)
+        ids = ids.mask(ids.eq("") & coded, text)
+        text = text.mask(coded, "")
+    index = _disease_index(_resolve_ot_root(path).resolve())
+    if not index and ids.ne("").any() and text.eq("").all():
+        raise ValueError("Open Targets disease identifiers require the matching disease table")
+    lookup = {key: index.get(key.upper().replace(":", "_"), (key, "", "")) for key in ids.unique()}
+    return pd.DataFrame(
+        {
+            "disease_id": ids.map({k: v[0] for k, v in lookup.items()}),
+            "disease_name": text.where(text.ne(""), ids.map({k: v[1] for k, v in lookup.items()})),
+            "disease_site": ids.map({k: v[2] for k, v in lookup.items()}),
+        },
+        index=frame.index,
     )
-    if score_col is None:
-        df["ot_datasource_score"] = 0.0
-    else:
-        df["ot_datasource_score"] = pd.to_numeric(df[score_col], errors="coerce").fillna(0.0)
-    disease_col_candidates = [
-        "diseaseName",
-        "diseaseFromSource",
-        "disease",
-        "diseaseId",
-        "diseaseFromSourceMappedId",
-    ]
-    disease_col = next((c for c in disease_col_candidates if c in df.columns), None)
-    if disease_col is None:
-        df["disease_name"] = ""
-    else:
-        df["disease_name"] = df[disease_col].map(_normalize_disease_name)
-    out = df.loc[
-        df["gene_symbol"] != "", ["gene_symbol", "disease_name", "ot_datasource_score"]
-    ].copy()
-    out["ot_datasource_score"] = out["ot_datasource_score"].astype(float).clip(lower=0.0)
-    out = out.groupby(["gene_symbol", "disease_name"], as_index=False)["ot_datasource_score"].max()
-    return out
+
+
+def _evidence_names(frame: pd.DataFrame, path: Path) -> pd.Series:
+    if "diseaseFromSource" in frame:
+        names = frame["diseaseFromSource"].fillna("").astype(str).str.strip()
+        missing = names.eq("") | names.str.fullmatch(_ONTOLOGY_ID)
+        if missing.any():
+            names.loc[missing] = _resolve_diseases(frame.loc[missing], path)["disease_name"]
+        return names
+    return _resolve_diseases(frame, path)["disease_name"]
+
+
+def _associations(path: Path, score: str, genes: set[str] | None) -> pd.DataFrame:
+    keys = ["gene_symbol", "disease_id", "disease_name", "disease_site"]
+    scores = ("associationScore", "score")
+    df = _load_frames(
+        path, ["targetId", "targetFromSourceId", *_DISEASE_IDS, *_DISEASE_NAMES, *scores]
+    )
+    if df.empty:
+        return pd.DataFrame(columns=[*keys, score])
+    df = _with_gene_symbol(df, path)
+    keep = df.gene_symbol.ne("") if genes is None else df.gene_symbol.isin(genes)
+    df = df.loc[keep]
+    if df.empty:
+        return pd.DataFrame(columns=[*keys, score])
+    if not set(scores).intersection(df):
+        raise ValueError("Missing Open Targets association score")
+    out = _resolve_diseases(df, path)
+    out["gene_symbol"] = df["gene_symbol"]
+    labels = {name: _normalize_disease_name(name) for name in out["disease_name"].unique()}
+    out["disease_name"] = out["disease_name"].map(labels)
+    values = df[[k for k in scores if k in df]]
+    out[score] = (
+        pd.to_numeric(values.bfill(axis=1).iloc[:, 0], errors="coerce").fillna(0.0).clip(lower=0.0)
+    )
+    return out.groupby(keys, as_index=False, sort=False)[score].max()
+
+
+def load_ot_overall_associations(path: Path, genes: set[str] | None = None) -> pd.DataFrame:
+    return _associations(Path(path), "ot_overall_score", genes)
+
+
+def load_ot_datasource_associations(path: Path, genes: set[str] | None = None) -> pd.DataFrame:
+    return _associations(Path(path), "ot_datasource_score", genes)
 
 
 def _binary_evidence_flag(
@@ -251,18 +303,7 @@ def _context_evidence_table(
     if df is None or df.empty:
         return pd.DataFrame(columns=columns)
     work = _with_gene_symbol(df.copy(), Path(path))
-    disease_candidates = [
-        "diseaseFromSource",
-        "diseaseName",
-        "disease_name",
-        "disease",
-        "diseaseId",
-        "diseaseFromSourceMappedId",
-    ]
-    disease_col = next((c for c in disease_candidates if c in work.columns), None)
-    if disease_col is None:
-        return pd.DataFrame(columns=columns)
-    work["disease_name"] = work[disease_col].map(_normalize_disease_name)
+    work["disease_name"] = _evidence_names(work, path).map(_normalize_disease_name)
     score_col = next((c for c in score_col_candidates if c in work.columns), None)
     if score_col is None:
         flag = pd.Series(1.0, index=work.index, dtype=float)
@@ -484,11 +525,7 @@ def load_ot_clinical_drug_candidates(path: Path) -> pd.DataFrame:
         if "clinicalStage" in df.columns
         else pd.Series("", index=df.index)
     )
-    disease = (
-        df["diseaseFromSource"].fillna("").astype(str)
-        if "diseaseFromSource" in df.columns
-        else pd.Series("", index=df.index)
-    )
+    disease = _evidence_names(df, path)
     indication_approval = stage.str.upper().eq("APPROVAL")
     out = pd.DataFrame(
         {
@@ -519,11 +556,7 @@ def load_ot_biomarker_drug_candidates(path: Path) -> pd.DataFrame:
         if "confidence" in df.columns
         else pd.Series("", index=df.index)
     )
-    disease = (
-        df["diseaseFromSource"].fillna("").astype(str)
-        if "diseaseFromSource" in df.columns
-        else pd.Series("", index=df.index)
-    )
+    disease = _evidence_names(df, path)
     indication_approval = confidence.str.contains("FDA", case=False, na=False)
     out = pd.DataFrame(
         {

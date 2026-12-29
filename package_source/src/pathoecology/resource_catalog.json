@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "application_version": "1.1.4",
+  "application_version": "1.1.5",
   "archive_names": [
-    "PathoEcology-resources-1.1.4.tar"
+    "PathoEcology-resources-1.1.5.tar"
   ],
   "urls": [],
-  "manifest_sha256": "eac9cc2f48466f8ca7e756ab4426552a7ae01be7edc3bf65005addffeddf4058",
-  "total_resource_bytes": 1979999856
+  "manifest_sha256": "d0ec6a03a712217bc43fa797fd9b7c05a370b0b76e155fc365813c33b9082259",
+  "total_resource_bytes": 2002538881
 }

@@ -333,12 +333,18 @@ def build_packet(
         if metadata["cancer_type"]
         else []
     )
-    for index, claim in enumerate(result.get("claims", [])):
+    from vqa.evidence.target_ranking import association_sources
+
+    claims = result.get("claims", [])
+    for index, claim in enumerate(claims):
+        value = compact(claim.get("value"))
+        if claim["source"] == "target_ranking" and isinstance(value, dict):
+            value.pop("open_targets_association", None)
         sources.append(
             {
                 "id": f"C{index}",
                 "scope": "retrieved_case_evidence",
-                "record": {"source_kind": claim["source"], "value": compact(claim.get("value"))},
+                "record": {"source_kind": claim["source"], "value": value},
                 "source": {
                     "case_bundle": str(bundle_path),
                     "claim_index": index,
@@ -346,6 +352,9 @@ def build_packet(
                 },
             }
         )
+    for index, ref in enumerate(association_sources(report, claims)):
+        sources.append({"id": f"OT{index}", **ref})
+
     from vqa.answers.relational_source_checks import intersection_sources
 
     for index, joined in enumerate(intersection_sources({s["id"]: s for s in sources})):
@@ -602,7 +611,7 @@ def grouped_sources(ledger):
     for ident, item in ledger.items():
         group = (
             "GRAPH"
-            if ident.startswith("K")
+            if ident.startswith(("K", "OT"))
             else "HISTORY"
             if ident.startswith("H")
             else "QUERY"
@@ -750,6 +759,17 @@ def attach_evidence_scope(response, ledger):
 def entailment_contract(item):
     record = item["record"]
     scope = item["scope"]
+    if scope == "reference_target_disease":
+        return {
+            "scope": "reference_background",
+            "relation": "direct_target_disease_association",
+            "subject": record["gene_symbol"],
+            "object": record["disease_id"],
+            "ceiling": (
+                "This score describes a database association. It does not enter the case ranking "
+                "or measure target expression, a drug link or treatment response."
+            ),
+        }
     if scope == "reference_method_definition":
         return {
             "scope": "method_definition",
@@ -968,6 +988,17 @@ def explanation_prompt(
                     ". This is provided cancer context, not an inferred diagnosis or molecular "
                     "measurement."
                 )
+            )
+        elif scope == "reference_target_disease":
+            text = (
+                f"Open Targets association between {record['gene_symbol']} and "
+                f"{record['disease_name']} ({record['disease_id']}). "
+            )
+            if "direct_score" in record:
+                text += f"Direct database score {record['direct_score']}. "
+            text += (
+                f"Score after cancer context matching {record['context_score']}. "
+                "Cite this record for disease evidence only."
             )
         elif scope == "reference_method_definition":
             text = "Registered method definition: " + record["definition"]
@@ -2326,6 +2357,21 @@ def _answer_dialogue(
         memory.__dict__.update(copy.deepcopy(working.__dict__))
         return result
     requests = result.get("requests") or []
+    if (result.get("raw_semantic") or {}).get("direct_target_lookup"):
+        from vqa.evidence.target_ranking import association_answer
+
+        _, ledger = build_packet(question, result, loaded_case[1], {}, bundle_path)
+        result["answer_sources"] = ledger
+        result["answer"] = association_answer(result, ledger)
+        result["routing"]["task_dispatch"] = "target_record_lookup"
+        result["answer_generation"] = {
+            "status": "not_required_record_query",
+            "review_status": "validated_source_records",
+        }
+        if working.turn > memory.turn:
+            working.last_evidence_record["answer_text"] = result["answer"]
+        memory.__dict__.update(copy.deepcopy(working.__dict__))
+        return result
     if requests and all((r.get("operation") == "spatial_sets" for r in requests)):
         from vqa.spatial.spatial_set_presentation import (
             SpatialSetIntegrityError,
@@ -2407,34 +2453,7 @@ def _answer_dialogue(
     from vqa.answers.clinical_boundary import mixed_research_treatment
 
     mixed = mixed_research_treatment(question)
-    ranked_targets = [
-        c["value"]["target"]
-        for c in result.get("claims", [])
-        if c.get("source") == "target_ranking"
-    ]
-    if ranked_targets and any((r.get("operation") == "links" for r in requests)):
-        research = copy.deepcopy(result)
-        research["claims"] = [
-            c for c in research.get("claims", []) if c.get("source") != "target_ranking"
-        ]
-        research["requests"] = [
-            r for r in research.get("requests", []) if r.get("operation") != "target_ranking"
-        ]
-        research["query_results"] = [
-            r
-            for r in research.get("query_results", [])
-            if r.get("contract", {}).get("operation") != "target_ranking"
-        ]
-        names = ", ".join(ranked_targets)
-        drug_question = (
-            f"What drug research is related to {names}? State the actual drug target, cancer "
-            "studied, and clinical study stage."
-        )
-        research["anchoring"]["text"] = drug_question
-        explanation = compose_answer(
-            drug_question, research, loaded_case[1], before, bundle_path, **kwargs
-        )
-    elif mixed:
+    if mixed:
         research = copy.deepcopy(result)
         research["claims"] = [
             c for c in research.get("claims", []) if c.get("source") != "clinical_treatment_context"

@@ -79,10 +79,14 @@ def finalize_case(
         background_threshold=provenance["upstream_background_threshold"],
     )
     previous = json.loads(ledger.read_text()) if ledger.exists() else {}
+    disease_table = Path(asset_path("open_targets")) / "disease" / "disease.parquet"
+    disease_hash = sha256(disease_table) if disease_table.is_file() else None
     reuse = previous.get("status") == "ok" and previous.get("input_hashes") == inputs
     reuse = (
         reuse
         and previous.get("nomination_policy") == POLICY
+        and disease_hash is not None
+        and previous.get("disease_table_sha256") == disease_hash
         and (previous.get("scoring_context") == context)
     )
     reuse = (
@@ -136,6 +140,9 @@ def finalize_case(
             "input_hashes": inputs,
             "scoring_context": context,
             "nomination_policy": previous.get("nomination_policy") if base_dir else POLICY,
+            "disease_table_sha256": previous.get("disease_table_sha256")
+            if base_dir
+            else disease_hash,
             "reuse_authority": "explicit_user_validated_diagnostic_base"
             if base_dir
             else "pipeline_execution",

@@ -660,6 +660,15 @@ def plan_contract_request(packet: dict, repair: dict | None = None):
         if enabled():
             from vqa.planning.query_discovery import plan_functional_evidence
 
+            from vqa.evidence.target_ranking import association_lookup
+
+            lookup = association_lookup(packet)
+            if lookup:
+                return {
+                    "interface": "typed_contract_calls",
+                    "raw_output": json.dumps({"requests": [lookup]}),
+                    "direct_target_lookup": True,
+                }
             register_subjects(packet)
             direct = plan_functional_evidence(packet, call_semantic_planner)
             if direct is not None:

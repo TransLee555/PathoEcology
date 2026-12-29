@@ -16,7 +16,8 @@ TOOLS = {
     ),
     "target_ranking": (
         "Read a named candidate target’s stored rank, score components, ranking rule and "
-        "comparisons. Biology alone does not explain a model ranking."
+        "comparisons. Use this call for the candidate’s Open Targets disease association "
+        "score as well. Retrieve drug relationships separately with evidence_links."
     ),
     "evidence_links": (
         "Look up named target/pathway/drug relations, and retrieve relevant reference drug "
@@ -326,7 +327,8 @@ def review_task_coverage(packet, requests, *, generator=None):
                 "complete only when every requested need has an appropriate call and no unrelated "
                 "calls were added. Tool operations in the compiled plan: target_ranking retrieves "
                 "the stored rank PLUS score components, ranking formula, comparison scores and "
-                "recorded mechanistic anchors; links retrieves target/pathway drug relations PLUS "
+                "recorded mechanistic anchors, plus the Open Targets disease association when "
+                "available. The links operation retrieves target/pathway drug relations PLUS "
                 "relevant published clinical/preclinical drug research; records reads requested "
                 "values/context; report reads the initial report; collection reads case "
                 "targets/drugs; treatment_context reads the clinical information gap; spatial "
