@@ -1,6 +1,8 @@
 from __future__ import annotations
+
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
+
 
 @dataclass
 class MechanismSummary:
@@ -22,6 +24,7 @@ class MechanismSummary:
     game_solver_diagnostics: Dict[str, Any] = field(default_factory=dict)
     clinical_marker_hotspots: List[Dict[str, Any]] = field(default_factory=list)
 
+
 @dataclass
 class MorphologySummary:
     dominant_label: Optional[str] = None
@@ -29,6 +32,7 @@ class MorphologySummary:
     class_fractions: Dict[str, float] = field(default_factory=dict)
     annotations: List[str] = field(default_factory=list)
     immune_context: Dict[str, float] = field(default_factory=dict)
+
 
 @dataclass
 class TherapeuticHypothesis:
@@ -41,10 +45,12 @@ class TherapeuticHypothesis:
     drug_evidence_sources: List[Dict[str, Any]] = field(default_factory=list)
     clinical_conclusion_summary: List[Dict[str, Any]] = field(default_factory=list)
 
+
 @dataclass
 class RetrievalEvidence:
     axis_evidence: List[Dict[str, Any]] = field(default_factory=list)
     target_evidence: List[Dict[str, Any]] = field(default_factory=list)
+
 
 @dataclass
 class SampleReport:
@@ -56,11 +62,15 @@ class SampleReport:
     clinical_context: Dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> Dict[str, Any]:
-        payload = {'sample_id': self.sample_id, 'mechanism': self.mechanism.__dict__, 'clinical_context': self.clinical_context}
+        payload = {
+            "sample_id": self.sample_id,
+            "mechanism": self.mechanism.__dict__,
+            "clinical_context": self.clinical_context,
+        }
         if self.morphology:
-            payload['morphology'] = self.morphology.__dict__
+            payload["morphology"] = self.morphology.__dict__
         if self.therapeutics:
-            payload['therapeutics'] = self.therapeutics.__dict__
+            payload["therapeutics"] = self.therapeutics.__dict__
         if self.retrieval:
-            payload['retrieval'] = self.retrieval.__dict__
+            payload["retrieval"] = self.retrieval.__dict__
         return payload

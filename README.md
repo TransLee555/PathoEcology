@@ -37,7 +37,7 @@ Open **[http://127.0.0.1:8808/en](http://127.0.0.1:8808/en)** on the same workst
 2. Open a pathway map and compare high-scoring regions with the underlying H&E image. Use **Compare** and **Export CSV** to save candidate regions for independent assays.
 3. Ask in English, *Which areas of this slide should I review more closely?* Then try *What evidence supports an immune-associated interpretation, and where is it located?* Follow the cited records back to the slide.
 4. Open **[Clinical models · 26](CLINICAL_MODELS.md)** to inspect five-fold results, search the feature rankings and compare a slide with reference groups. Choose **Cohort associations** to look up a single feature.
-5. Save any authorized exports before choosing **Delete data and exit**. Closing the browser tab alone leaves local case data on disk.
+5. Save any authorized exports before choosing **Delete data and exit**. Closing the tab alone does not remove completed analyses.
 
 ## Clinical models and associations
 

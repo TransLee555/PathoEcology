@@ -1,11 +1,11 @@
-"""Regression checks for the published panel. No patient files required."""
 import statistics
 import sys
 import unittest
 from pathlib import Path
 
-RUNTIME = Path(__file__).resolve().parents[1] / "package_source/src/pathoecology/payload/runtime"
-sys.path.insert(0, str(RUNTIME))
+sys.path.insert(
+    0, str(Path(__file__).resolve().parents[1] / "package_source/src/pathoecology/payload/runtime")
+)
 from clinical import endpoint_models as models
 
 

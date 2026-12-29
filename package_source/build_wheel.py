@@ -1,5 +1,5 @@
 """Build the Linux wheel with the checked native extension from the release."""
-from pathlib import Path
+
 import argparse
 import base64
 import csv
@@ -7,6 +7,7 @@ import hashlib
 import io
 import json
 import zipfile
+from pathlib import Path
 
 root = Path(__file__).resolve().parent
 src = root / "src"
@@ -27,8 +28,11 @@ else:
     binary = args.kernel.read_bytes()
 if hashlib.sha256(binary).hexdigest() != lock["code_sha256"][native]:
     raise SystemExit("The native scan extension does not match the release.")
-files = {str(f.relative_to(src)): f.read_bytes() for f in (src / "pathoecology").rglob("*")
-         if f.is_file() and "__pycache__" not in f.parts and not f.name.startswith(".")}
+files = {
+    str(f.relative_to(src)): f.read_bytes()
+    for f in (src / "pathoecology").rglob("*")
+    if f.is_file() and "__pycache__" not in f.parts and not f.name.startswith(".")
+}
 files[kernel] = binary
 for path, digest in lock["code_sha256"].items():
     if hashlib.sha256(files["pathoecology/payload/" + path]).hexdigest() != digest:
@@ -51,7 +55,9 @@ Requires-Dist: huggingface-hub==1.33.0
 PathoEcology local research workbench. See the installation guide in the release.
 """.encode()
 files[dist + "/entry_points.txt"] = b"[console_scripts]\npathoecology = pathoecology.cli:main\n"
-files[dist + "/WHEEL"] = f"Wheel-Version: 1.0\nGenerator: PathoEcology\nRoot-Is-Purelib: false\nTag: {tag}\n".encode()
+files[dist + "/WHEEL"] = (
+    f"Wheel-Version: 1.0\nGenerator: PathoEcology\nRoot-Is-Purelib: false\nTag: {tag}\n".encode()
+)
 record = io.StringIO()
 writer = csv.writer(record)
 for path, data in sorted(files.items()):

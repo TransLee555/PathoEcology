@@ -1,193 +1,134 @@
 {
+  "candidate_target_drugs": {
+    "archive_key": "resource_7593f1b418fe",
+    "filename": "candidate_target_drugs.parquet"
+  },
+  "candidate_target_features": {
+    "archive_key": "resource_2e820e442740",
+    "filename": "candidate_target_features.parquet"
+  },
   "cellvit_script": {
-    "path": "assets/cellvit_script",
-    "required_by": [
-      "pipeline/analyze_slide.py",
-      "workbench/services/pipeline_service.py"
-    ]
+    "filename": "main_extraction.py"
   },
   "conch_root": {
-    "path": "assets/conch_root",
-    "required_by": [
-      "pipeline/analyze_slide.py",
-      "workbench/services/pipeline_service.py"
-    ]
+    "filename": "CONCH_main"
+  },
+  "dgidb": {
+    "archive_key": "resource_c6c4968c7faa",
+    "filename": "DGIdb"
+  },
+  "dgidb_categories": {
+    "archive_key": "resource_6a8d6f9cecc4",
+    "filename": "categories.tsv"
+  },
+  "dgidb_drugs": {
+    "archive_key": "resource_cac19b0f9585",
+    "filename": "drugs.tsv"
+  },
+  "dgidb_genes": {
+    "archive_key": "resource_70895bd5a765",
+    "filename": "genes.tsv"
+  },
+  "dgidb_interactions": {
+    "archive_key": "resource_f568280e3a53",
+    "filename": "interactions.tsv"
+  },
+  "formal_core": {
+    "archive_key": "resource_63329f2e40a3",
+    "filename": "formal_core"
+  },
+  "formal_core_checkpoint": {
+    "archive_key": "resource_bbec8d704bbd",
+    "filename": "best.pt"
+  },
+  "knowledge_base": {
+    "filename": "pathways"
+  },
+  "mechanism_outputs": {
+    "archive_key": "resource_7fcac577f921",
+    "filename": "sample_mechanism_outputs.parquet"
+  },
+  "open_targets": {
+    "archive_key": "resource_a29ae1187996",
+    "filename": "Open_Targets"
+  },
+  "ot_cancer_biomarkers": {
+    "archive_key": "resource_ed718a09c42e",
+    "filename": "evidence_cancer_biomarkers"
+  },
+  "ot_cancer_gene_census": {
+    "archive_key": "resource_7bc8c3a062bd",
+    "filename": "evidence_cancer_gene_census"
+  },
+  "ot_clinical_precedence": {
+    "archive_key": "resource_43ba2b2fb0f5",
+    "filename": "evidence_clinical_precedence"
+  },
+  "ot_drug_mechanisms": {
+    "archive_key": "resource_6a150eca7a27",
+    "filename": "drug_mechanism_of_action"
+  },
+  "ot_gene_ontology": {
+    "archive_key": "resource_d1e49a2f145d",
+    "filename": "go"
+  },
+  "ot_overall_associations": {
+    "archive_key": "resource_12373d67cd30",
+    "filename": "association_overall_direct"
+  },
+  "ot_reactome": {
+    "archive_key": "resource_348b164fb6aa",
+    "filename": "evidence_reactome"
+  },
+  "ot_source_associations": {
+    "archive_key": "resource_91bd405aac86",
+    "filename": "association_by_datasource_direct"
+  },
+  "ot_targets": {
+    "archive_key": "resource_c40b5af4e7a6",
+    "filename": "target"
   },
   "pathway_checkpoint": {
-    "path": "assets/pathway_checkpoint",
-    "required_by": [
-      "pipeline/build_case.py"
-    ]
+    "filename": "best_joint.pt"
   },
-  "python_analysis": {
-    "path": "assets/python_analysis",
-    "required_by": [
-      "pipeline/analyze_slide.py",
-      "workbench/services/pipeline_service.py"
-    ]
+  "pcep_projection": {
+    "archive_key": "resource_a5cee4370573",
+    "filename": "PCEP_B_ONLY_DMAX_MODEL.pkl"
   },
-  "python_cellvit": {
-    "path": "assets/python_cellvit",
-    "required_by": [
-      "pipeline/analyze_slide.py",
-      "workbench/services/pipeline_service.py"
-    ]
+  "qwen_model": {
+    "archive_key": "resource_c3a718fc024e",
+    "filename": "Qwen2.5-14B-Instruct"
   },
-  "resource_12373d67cd30": {
-    "path": "assets/resource_12373d67cd30",
-    "required_by": [
-      "therapeutics/config.py"
-    ]
+  "spatial_edges": {
+    "archive_key": "resource_da3bcf6ce2f1",
+    "filename": "sample_mechanism_spatial_edges.parquet"
   },
-  "resource_2e820e442740": {
-    "path": "assets/resource_2e820e442740",
-    "required_by": [
-      "therapeutics/config.py"
-    ]
+  "spatial_graph_spec": {
+    "archive_key": "resource_a7e865445143",
+    "filename": "frozen_physical_graph_spec.json"
   },
-  "resource_348b164fb6aa": {
-    "path": "assets/resource_348b164fb6aa",
-    "required_by": [
-      "therapeutics/config.py"
-    ]
+  "spatial_regions": {
+    "archive_key": "resource_60cbd2184db0",
+    "filename": "sample_mechanism_spatial_regions.parquet"
   },
-  "resource_43ba2b2fb0f5": {
-    "path": "assets/resource_43ba2b2fb0f5",
-    "required_by": [
-      "therapeutics/config.py"
-    ]
+  "spatial_support": {
+    "archive_key": "resource_80ef4c335c95",
+    "filename": "sample_mechanism_spatial_support.parquet"
   },
-  "resource_5bcc98676cd7": {
-    "path": "assets/resource_5bcc98676cd7",
-    "required_by": [
-      "therapeutics/config.py"
-    ]
+  "term_gene_expansion": {
+    "archive_key": "resource_5bcc98676cd7",
+    "filename": "term_gene_expansion.parquet"
   },
-  "resource_5ffb6e27b121": {
-    "path": "assets/resource_5ffb6e27b121",
-    "required_by": [
-      "therapeutics/config.py"
-    ]
+  "therapeutic_evidence_chains": {
+    "archive_key": "resource_771de882ed40",
+    "filename": "sample_tx_evidence_chains.parquet"
   },
-  "resource_60cbd2184db0": {
-    "path": "assets/resource_60cbd2184db0",
-    "required_by": [
-      "therapeutics/config.py"
-    ]
+  "therapeutic_hypotheses": {
+    "archive_key": "resource_6bcc6c8d6a66",
+    "filename": "therapeutic_hypothesis.jsonl"
   },
-  "resource_6a150eca7a27": {
-    "path": "assets/resource_6a150eca7a27",
-    "required_by": [
-      "therapeutics/config.py"
-    ]
-  },
-  "resource_6a8d6f9cecc4": {
-    "path": "assets/resource_6a8d6f9cecc4",
-    "required_by": [
-      "therapeutics/config.py"
-    ]
-  },
-  "resource_6bcc6c8d6a66": {
-    "path": "assets/resource_6bcc6c8d6a66",
-    "required_by": [
-      "therapeutics/config.py"
-    ]
-  },
-  "resource_70895bd5a765": {
-    "path": "assets/resource_70895bd5a765",
-    "required_by": [
-      "therapeutics/config.py"
-    ]
-  },
-  "resource_7593f1b418fe": {
-    "path": "assets/resource_7593f1b418fe",
-    "required_by": [
-      "therapeutics/config.py"
-    ]
-  },
-  "resource_771de882ed40": {
-    "path": "assets/resource_771de882ed40",
-    "required_by": [
-      "therapeutics/config.py"
-    ]
-  },
-  "resource_7bc8c3a062bd": {
-    "path": "assets/resource_7bc8c3a062bd",
-    "required_by": [
-      "therapeutics/config.py"
-    ]
-  },
-  "resource_7fcac577f921": {
-    "path": "assets/resource_7fcac577f921",
-    "required_by": [
-      "therapeutics/config.py"
-    ]
-  },
-  "resource_80ef4c335c95": {
-    "path": "assets/resource_80ef4c335c95",
-    "required_by": [
-      "therapeutics/config.py"
-    ]
-  },
-  "resource_91bd405aac86": {
-    "path": "assets/resource_91bd405aac86",
-    "required_by": [
-      "therapeutics/config.py"
-    ]
-  },
-  "resource_a29ae1187996": {
-    "path": "assets/resource_a29ae1187996",
-    "required_by": [
-      "therapeutics/config.py"
-    ]
-  },
-  "resource_bbec8d704bbd": {
-    "path": "assets/resource_bbec8d704bbd",
-    "required_by": [
-      "pipeline/analyze_slide.py",
-      "workbench/services/pipeline_service.py"
-    ]
-  },
-  "resource_c40b5af4e7a6": {
-    "path": "assets/resource_c40b5af4e7a6",
-    "required_by": [
-      "therapeutics/config.py"
-    ]
-  },
-  "resource_c6c4968c7faa": {
-    "path": "assets/resource_c6c4968c7faa",
-    "required_by": [
-      "therapeutics/config.py"
-    ]
-  },
-  "resource_cac19b0f9585": {
-    "path": "assets/resource_cac19b0f9585",
-    "required_by": [
-      "therapeutics/config.py"
-    ]
-  },
-  "resource_d1e49a2f145d": {
-    "path": "assets/resource_d1e49a2f145d",
-    "required_by": [
-      "therapeutics/config.py"
-    ]
-  },
-  "resource_da3bcf6ce2f1": {
-    "path": "assets/resource_da3bcf6ce2f1",
-    "required_by": [
-      "therapeutics/config.py"
-    ]
-  },
-  "resource_ed718a09c42e": {
-    "path": "assets/resource_ed718a09c42e",
-    "required_by": [
-      "therapeutics/config.py"
-    ]
-  },
-  "resource_f568280e3a53": {
-    "path": "assets/resource_f568280e3a53",
-    "required_by": [
-      "therapeutics/config.py"
-    ]
+  "therapeutics_outputs": {
+    "archive_key": "resource_5ffb6e27b121",
+    "filename": "therapeutics_outputs"
   }
 }

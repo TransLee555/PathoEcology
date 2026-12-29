@@ -1,6 +1,9 @@
 from __future__ import annotations
+
 from typing import Any
+
 from pydantic import BaseModel, Field
+
 
 class QARequest(BaseModel):
     question: str = Field(..., min_length=1)
@@ -9,10 +12,12 @@ class QARequest(BaseModel):
     selected_region_id: str | None = None
     selected_patch_index: int | None = Field(default=None, ge=0)
 
+
 class Citation(BaseModel):
     evidence_id: str
     source_table: str | None = None
     source_row_id: str | None = None
+
 
 class RegionGrounding(BaseModel):
     region_id: str
@@ -28,10 +33,12 @@ class RegionGrounding(BaseModel):
     term: str | None = None
     source: str | None = None
 
+
 class Guardrail(BaseModel):
     diagnosis: bool = False
     treatment_recommendation: bool = False
     dosing: bool = False
+
 
 class QAResponse(BaseModel):
     case_id: str

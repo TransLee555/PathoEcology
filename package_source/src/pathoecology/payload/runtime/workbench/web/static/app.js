@@ -1,6 +1,5 @@
 const state = {
   activeCaseId: null,
-  bundle: null,
   viewer: null,
   originalViewer: null,
   viewerSlideId: null,
@@ -17,7 +16,6 @@ const state = {
   overlayValueStats: null,
   overlayCanvasRaf: null,
   termIds: [],
-  axisIds: [],
   selectedSpatialContext: null,
 };
 
@@ -104,12 +102,9 @@ async function loadSlides() {
   }
 }
 
-async function loadViewer() {
-  await loadViewerForSlide(state.bundle && state.bundle.slide_id, state.activeCaseId);
-}
-
 async function loadViewerForSlide(slideId, caseId = null) {
   const status = $("viewerStatus");
+  $("removeSlideBtn").hidden = true;
   if ((caseId || null) !== state.activeCaseId || slideId !== state.viewerSlideId) {
     setSelectedSpatialContext(null);
     state.termIds = [];
@@ -133,23 +128,37 @@ async function loadViewerForSlide(slideId, caseId = null) {
     return;
   }
   try {
-    const source = await fetchJson(`/api/slides/tilesource?slide_id=${encodeURIComponent(slideId)}`);
+    const source = await fetchJson(
+      `/api/slides/tilesource?slide_id=${encodeURIComponent(slideId)}`,
+    );
     state.viewerSlideId = slideId;
-    const makeViewer = (id) => OpenSeadragon({
-      id, prefixUrl: "/static/osd_images/", showNavigator: false,
-      showNavigationControl: id === "originalViewer", showFullPageControl: false,
-      animationTime: 0.25, blendTime: 0, minZoomImageRatio: 0.85,
-      visibilityRatio: 0.8, constrainDuringPan: true,
-      tileSources: {
-        width: source.width, height: source.height, tileSize: source.tileSize || 256,
-        minLevel: source.levelOffset + source.nativeMinLevel,
-        maxLevel: source.osdMaxLevel,
-        getTileUrl(level, x, y) {
-          const z = Math.max(source.nativeMinLevel, Math.min(source.nativeMaxLevel, level - source.levelOffset));
-          return `/api/slides/tile?slide_id=${encodeURIComponent(slideId)}&z=${z}&x=${x}&y=${y}&session_id=${encodeURIComponent(state.sessionId)}`;
+    const makeViewer = (id) =>
+      OpenSeadragon({
+        id,
+        prefixUrl: "/static/osd_images/",
+        showNavigator: false,
+        showNavigationControl: id === "originalViewer",
+        showFullPageControl: false,
+        animationTime: 0.25,
+        blendTime: 0,
+        minZoomImageRatio: 0.85,
+        visibilityRatio: 0.8,
+        constrainDuringPan: true,
+        tileSources: {
+          width: source.width,
+          height: source.height,
+          tileSize: source.tileSize || 256,
+          minLevel: source.levelOffset + source.nativeMinLevel,
+          maxLevel: source.osdMaxLevel,
+          getTileUrl(level, x, y) {
+            const z = Math.max(
+              source.nativeMinLevel,
+              Math.min(source.nativeMaxLevel, level - source.levelOffset),
+            );
+            return `/api/slides/tile?slide_id=${encodeURIComponent(slideId)}&z=${z}&x=${x}&y=${y}&session_id=${encodeURIComponent(state.sessionId)}`;
+          },
         },
-      },
-    });
+      });
     state.originalViewer = makeViewer("originalViewer");
     state.viewer = makeViewer("wsiViewer");
     bindCanvasOverlayHandlers();
@@ -180,10 +189,13 @@ async function loadViewerForSlide(slideId, caseId = null) {
     evidenceViewer.addHandler("open", ready);
 
     if (evidenceViewer.world.getItemCount()) ready();
-    state.originalViewer.addHandler("open", () => { status.textContent = "H&E loaded"; });
+    state.originalViewer.addHandler("open", () => {
+      status.textContent = "H&E loaded";
+    });
     if (state.originalViewer.world.getItemCount()) status.textContent = "H&E loaded";
     $("viewerNote").textContent = "";
     $("pipelineSlideId").value = slideId;
+    $("removeSlideBtn").hidden = !isSessionUpload(slideId);
     if (caseId) $("pipelineCaseId").value = caseId;
   } catch (error) {
     status.textContent = "Slide unavailable";
@@ -193,13 +205,19 @@ async function loadViewerForSlide(slideId, caseId = null) {
 
 function setMapMode(mode) {
   $("overlayLayer").value = mode;
-  document.querySelectorAll("[data-map-mode]").forEach((b) => b.classList.toggle("active", b.dataset.mapMode === mode));
+  document
+    .querySelectorAll("[data-map-mode]")
+    .forEach((b) => b.classList.toggle("active", b.dataset.mapMode === mode));
   $("termControls").hidden = mode !== "term";
   $("pcepTarget").hidden = mode !== "pcep";
   $("pcepProfile").hidden = mode !== "pcep";
   $("heatmapCanvas").hidden = mode === "pcep";
   $("wsiViewer").style.visibility = mode === "pcep" ? "hidden" : "visible";
-  $("mapHeading").textContent = {morphology:"Tissue classification", term:"Pathway map", pcep:"PCEP composition"}[mode];
+  $("mapHeading").textContent = {
+    morphology: "Tissue classification",
+    term: "Pathway map",
+    pcep: "PCEP composition",
+  }[mode];
   if (mode === "pcep") {
     clearOverlayLegend();
     $("viewerStatus").textContent = "PCEP composition";
@@ -210,13 +228,26 @@ function setMapMode(mode) {
 function renderPcepProfile() {
   const p = (state.pcepProfiles || []).find((item) => item.id === $("pcepTarget").value);
   $("mapSelection").textContent = p ? p.id : "";
-  $("pcepProfile").innerHTML = p ? `<div class="pcep-coordinate"><span>${escapeHtml(p.id)}</span><strong>${Number(p.coordinate).toFixed(3)}</strong><small>Slide-level PCA coordinate</small></div><p class="quiet">Representative pathway loadings</p><div class="pcep-terms">` + p.terms.map((t, i) => `<button data-pcep-term="${i}"><span>${escapeHtml(termLabel(t.id))}</span><small>${escapeHtml(t.role)} · ${Number(t.coefficient).toFixed(4)}</small><b>↗</b></button>`).join("") + `</div>` : "";
-  $("pcepProfile").querySelectorAll("[data-pcep-term]").forEach((button) => button.addEventListener("click", () => {
-    $("overlayTermSearch").value = "";
-    fillTermSelect();
-    $("overlayTermTarget").value = p.terms[Number(button.dataset.pcepTerm)].id;
-    setMapMode("term");
-  }));
+  $("pcepProfile").innerHTML = p
+    ? `<div class="pcep-coordinate"><span>${escapeHtml(p.id)}</span><strong>${Number(p.coordinate).toFixed(3)}</strong><small>Slide-level PCA coordinate</small></div><p class="quiet">Representative pathway loadings</p><div class="pcep-terms">` +
+      p.terms
+        .map(
+          (t, i) =>
+            `<button data-pcep-term="${i}"><span>${escapeHtml(termLabel(t.id))}</span><small>${escapeHtml(t.role)} · ${Number(t.coefficient).toFixed(4)}</small><b>↗</b></button>`,
+        )
+        .join("") +
+      `</div>`
+    : "";
+  $("pcepProfile")
+    .querySelectorAll("[data-pcep-term]")
+    .forEach((button) =>
+      button.addEventListener("click", () => {
+        $("overlayTermSearch").value = "";
+        fillTermSelect();
+        $("overlayTermTarget").value = p.terms[Number(button.dataset.pcepTerm)].id;
+        setMapMode("term");
+      }),
+    );
 }
 
 async function uploadSlide() {
@@ -231,12 +262,16 @@ async function uploadSlide() {
   form.append("file", file);
   if (caseId) form.append("case_id", caseId);
   $("uploadSlideBtn").disabled = true;
+  $("clearSlideBtn").disabled = true;
+  $("removeSlideBtn").disabled = true;
+  input.disabled = true;
   $("uploadProgress").style.width = "0%";
   $("uploadStatus").textContent = `Loading locally ${file.name}... 0%`;
   try {
     const data = await uploadFileInChunks(file, caseId);
     const slideId = data.slide.slide_id;
     state.uploadedSlideId = slideId;
+    clearFileSelection();
     rememberUploadedSlide(slideId);
     $("uploadProgress").style.width = "100%";
     $("uploadStatus").textContent = `Local copy complete. Slide ID: ${slideId}`;
@@ -247,13 +282,51 @@ async function uploadSlide() {
     $("uploadStatus").textContent = `Local copy failed: ${error.message}`;
   } finally {
     $("uploadSlideBtn").disabled = false;
+    $("clearSlideBtn").disabled = false;
+    $("removeSlideBtn").disabled = false;
+    input.disabled = false;
   }
 }
 
-async function deleteCurrentSlide(useBeacon = false) {
-  const slideId = state.uploadedSlideId || $("pipelineSlideId").value.trim();
-  if (!slideId) return;
-  await deleteSlideById(slideId, useBeacon);
+const fileHint = $("slideFileName").textContent;
+
+function showSelectedFile() {
+  const file = $("slideFileInput").files[0];
+  $("slideFileName").textContent = file ? file.name : fileHint;
+  $("clearSlideBtn").hidden = !file;
+}
+
+function clearFileSelection() {
+  $("slideFileInput").value = "";
+  showSelectedFile();
+}
+
+function isSessionUpload(slideId) {
+  return !!slideId && (slideId === state.uploadedSlideId || getUploadedSlides().includes(slideId));
+}
+
+async function removeLocalCopy() {
+  const slideId = state.viewerSlideId;
+  if (!isSessionUpload(slideId) || slideId !== $("pipelineSlideId").value.trim()) return;
+  if (hasActiveRun()) {
+    $("uploadStatus").textContent =
+      "Wait for the analysis to finish or stop it before removing a slide.";
+    return;
+  }
+  if (
+    !window.confirm(
+      "Remove the uploaded copy of " +
+        slideId +
+        " from this workstation? The original file will be kept.",
+    )
+  )
+    return;
+  $("removeSlideBtn").disabled = true;
+  try {
+    await deleteSlideById(slideId);
+  } finally {
+    $("removeSlideBtn").disabled = false;
+  }
 }
 
 async function deleteSlideById(slideId, useBeacon = false) {
@@ -273,11 +346,11 @@ async function deleteSlideById(slideId, useBeacon = false) {
     }
     forgetUploadedSlide(slideId);
     if (state.uploadedSlideId === slideId) state.uploadedSlideId = null;
-    if ($("pipelineSlideId").value.trim() === slideId) $("pipelineSlideId").value = "";
-    $("pipelineCaseId").value = "";
-    $("uploadProgress").style.width = "0%";
-    $("uploadStatus").textContent = "Slide removed from this session.";
-    resetViewer();
+    if (slideId === state.viewerSlideId) {
+      resetViewer();
+      $("uploadProgress").style.width = "0%";
+      $("uploadStatus").textContent = "Slide removed from this session.";
+    }
     await loadSlides();
   } catch (error) {
     $("uploadStatus").textContent = "Could not remove the slide. Please try again.";
@@ -304,7 +377,8 @@ async function uploadFileInChunks(file, caseId) {
       const totalLoaded = start + loaded;
       const pct = Math.max(0, Math.min(100, Math.round((totalLoaded / file.size) * 100)));
       $("uploadProgress").style.width = `${pct}%`;
-      $("uploadStatus").textContent = `Loading locally ${file.name}... ${pct}% (${formatBytes(totalLoaded)} / ${formatBytes(file.size)}, chunk ${i + 1}/${totalChunks})`;
+      $("uploadStatus").textContent =
+        `Loading locally ${file.name}... ${pct}% (${formatBytes(totalLoaded)} / ${formatBytes(file.size)}, chunk ${i + 1}/${totalChunks})`;
     });
   }
   return finalData;
@@ -322,7 +396,8 @@ function uploadWithProgress(url, form, onProgress) {
     const xhr = new XMLHttpRequest();
     xhr.open("POST", url);
     xhr.setRequestHeader("X-PathoEco-Session", state.sessionId);
-    xhr.upload.onprogress = (event) => onProgress(event.loaded, event.lengthComputable ? event.total : 0);
+    xhr.upload.onprogress = (event) =>
+      onProgress(event.loaded, event.lengthComputable ? event.total : 0);
     xhr.onload = () => {
       if (xhr.status < 200 || xhr.status >= 300) {
         reject(new Error(`${xhr.status} ${xhr.statusText}: ${xhr.responseText}`));
@@ -345,14 +420,19 @@ async function createRunPlan() {
   const cancerType = $("cancerTypeInput").value;
   const cancerIds = { Bowel: 0, Kidney: 1, Breast: 2, Lung: 3 };
   if (!Object.prototype.hasOwnProperty.call(cancerIds, cancerType)) {
-    $("runPlanStatus").textContent = "Select the known cancer context before starting inference.";
+    $("runPlanStatus").textContent = "Select the cancer type before starting inference.";
     return;
   }
   if (!slideId) {
     $("runPlanStatus").textContent = "No slide_id set.";
     return;
   }
-  const safeCase = caseId || slideId.split("/").pop().replace(/\.[^.]+$/, "");
+  const safeCase =
+    caseId ||
+    slideId
+      .split("/")
+      .pop()
+      .replace(/\.[^.]+$/, "");
   const payload = {
     slide_id: slideId,
     case_id: safeCase,
@@ -374,7 +454,9 @@ async function createRunPlan() {
     retainUploadedSlide(slideId);
     $("runPlanStatus").textContent = `${data.message || "Analysis queued."} Run: ${data.run_id}`;
     $("stopRunBtn").disabled = false;
-    renderPipelineProgress(data.progress || { status: data.status || "queued", stages: state.pipelineStages });
+    renderPipelineProgress(
+      data.progress || { status: data.status || "queued", stages: state.pipelineStages },
+    );
     startRunPolling(data.run_id);
   } catch (error) {
     $("runPlanStatus").textContent = error.message;
@@ -393,10 +475,19 @@ async function pollRun(runId) {
     const data = await fetchJson(`/api/runs/${encodeURIComponent(runId)}`);
     const status = data.status || "unknown";
     state.activeRunStatus = status;
-    $("createPlanBtn").textContent = status === "failed" ? "Continue analysis" : (status === "completed" ? "View cached analysis" : "Start analysis");
+    $("createPlanBtn").textContent =
+      status === "failed"
+        ? "Continue analysis"
+        : status === "completed"
+          ? "View cached analysis"
+          : "Start analysis";
     renderPipelineProgress(data.progress || { status, stages: state.pipelineStages });
-    const progress = data.progress && Number.isFinite(data.progress.percent) ? ` · ${data.progress.percent}%` : "";
-    const current = data.progress && data.progress.current_stage ? ` · ${stageLabel(data.progress.current_stage)}` : "";
+    const progress =
+      data.progress && Number.isFinite(data.progress.percent) ? ` · ${data.progress.percent}%` : "";
+    const current =
+      data.progress && data.progress.current_stage
+        ? ` · ${stageLabel(data.progress.current_stage)}`
+        : "";
     $("runPlanStatus").textContent = `Run ${data.run_id}: ${status}${progress}${current}`;
     if (isTerminalRunStatus(status)) {
       window.clearInterval(state.runPollTimer);
@@ -435,13 +526,18 @@ async function cancelActiveRun(useBeacon = false) {
     state.runPollTimer = null;
   }
   if (useBeacon && navigator.sendBeacon) {
-    navigator.sendBeacon(`${url}?session_id=${encodeURIComponent(state.sessionId)}`, new Blob([], { type: "application/octet-stream" }));
+    navigator.sendBeacon(
+      `${url}?session_id=${encodeURIComponent(state.sessionId)}`,
+      new Blob([], { type: "application/octet-stream" }),
+    );
     return;
   }
   try {
     const data = await fetchJson(url, { method: "POST" });
     state.activeRunStatus = data.status || "canceled";
-    renderPipelineProgress(data.progress || { status: state.activeRunStatus, stages: state.pipelineStages });
+    renderPipelineProgress(
+      data.progress || { status: state.activeRunStatus, stages: state.pipelineStages },
+    );
     $("runPlanStatus").textContent = `Run ${runId}: ${state.activeRunStatus}`;
   } catch (error) {
     $("runPlanStatus").textContent = `Could not stop run: ${error.message}`;
@@ -459,11 +555,12 @@ function isTerminalRunStatus(status) {
 function renderRunOutputs(outputs) {
   $("reportBox").className = "report-box";
   if (!outputs.report_ready && !outputs.vqa_ready) {
-    $("reportBox").textContent = "Analysis completed. Output summary is being indexed.";
+    $("reportBox").textContent = "Analysis complete. Preparing the case summary.";
     return;
   }
-  const summary = outputs.final_mechanism_summary || outputs.vqa_short_answer || "Mechanism report generated.";
-  const gameRows = (outputs.top_game_pathways || [])
+  const summary =
+    outputs.final_mechanism_summary || outputs.vqa_short_answer || "Mechanism report generated.";
+  const pathwayRows = (outputs.top_game_pathways || [])
     .slice(0, 3)
     .map((row) => {
       const label = row.pathway_label || row.pathway_id || "mechanism";
@@ -473,52 +570,52 @@ function renderRunOutputs(outputs) {
     })
     .join("");
   const axes = (outputs.top_axes || [])
-    .map((axis) => `<div class="metric-row"><span>${escapeHtml(axis.label || axis.axis_id || "axis")}</span><strong>${formatValue(axis.score)}</strong></div>`)
+    .map(
+      (axis) =>
+        `<div class="metric-row"><span>${escapeHtml(axis.label || axis.axis_id || "axis")}</span><strong>${formatValue(axis.score)}</strong></div>`,
+    )
     .join("");
   const tx = outputs.txgame_counts || {};
   const targets = (outputs.txgame_top_targets || [])
     .slice(0, 4)
-    .map((row) => `<div class="metric-row"><span>${escapeHtml(row.gene_symbol || "target")}</span><strong>${formatValue(row.score)}</strong></div>`)
+    .map(
+      (row) =>
+        `<div class="metric-row"><span>${escapeHtml(row.gene_symbol || "target")}</span><strong>${formatValue(row.score)}</strong></div>`,
+    )
     .join("");
   const drugs = (outputs.txgame_top_drugs || [])
     .slice(0, 4)
-    .map((row) => `<div class="metric-row"><span>${escapeHtml(row.drug_name || "drug")} <em>${escapeHtml(row.gene_symbol || "")}</em></span><strong>${formatValue(row.score)}</strong></div>`)
+    .map(
+      (row) =>
+        `<div class="metric-row"><span>${escapeHtml(row.drug_name || "drug")} <em>${escapeHtml(row.gene_symbol || "")}</em></span><strong>${formatValue(row.score)}</strong></div>`,
+    )
     .join("");
   const contextualDrugLinks = (outputs.txgame_contextual_drug_links || [])
     .slice(0, 3)
-    .map((row) => `<div class="metric-row"><span>${escapeHtml(row.drug_name || "link")} <em>${escapeHtml(row.gene_symbol || "")}</em></span><strong>${escapeHtml(row.evidence_tier || "low tier")}</strong></div>`)
+    .map(
+      (row) =>
+        `<div class="metric-row"><span>${escapeHtml(row.drug_name || "link")} <em>${escapeHtml(row.gene_symbol || "")}</em></span><strong>${escapeHtml(row.evidence_tier || "low tier")}</strong></div>`,
+    )
     .join("");
-  const txgame = outputs.txgame_ready
+  const targetSummary = outputs.txgame_ready
     ? `<div class="metric-list">
         <div class="metric-row"><span>Evidence chains</span><strong>${escapeHtml(tx.evidence_chains ?? 0)}</strong></div>
         <div class="metric-row"><span>Candidate targets</span><strong>${escapeHtml(tx.candidate_targets ?? 0)}</strong></div>
         <div class="metric-row"><span>Reportable drug hypotheses</span><strong>${escapeHtml(tx.reportable_drug_hypotheses ?? 0)}</strong></div>
-        <div class="metric-row"><span>Contextual low-tier links</span><strong>${escapeHtml(tx.contextual_drug_links ?? 0)}</strong></div>
+        <div class="metric-row"><span>Links with limited evidence</span><strong>${escapeHtml(tx.contextual_drug_links ?? 0)}</strong></div>
       </div>
       ${targets ? `<p class="quiet">Top targets</p><div class="metric-list compact-list">${targets}</div>` : ""}
       ${drugs ? `<p class="quiet">Reportable drug hypotheses</p><div class="metric-list compact-list">${drugs}</div>` : `<p class="quiet">No case-specific drug hypothesis meets the current evidence criteria.</p>`}
-      ${contextualDrugLinks ? `<p class="quiet">Low-tier contextual links retained for audit</p><div class="metric-list compact-list">${contextualDrugLinks}</div>` : ""}
-      <p class="quiet">${escapeHtml("Target and drug research evidence.")}</p>`
+      ${contextualDrugLinks ? `<p class="quiet">Additional links with limited evidence</p><div class="metric-list compact-list">${contextualDrugLinks}</div>` : ""}
+      <p class="quiet">These links describe research evidence for candidate targets and drugs.</p>`
     : "";
   $("reportBox").innerHTML = `
     <p>${escapeHtml(summary)}</p>
-    ${outputs.summary_source ? `<p class="quiet">${escapeHtml(outputs.summary_source === "canonical_pathway_pcep_and_cached_target_evidence" ? "Summary source: inferred pathway profile, canonical PCEP coordinates and cached target evidence." : "Summary source: mechanism predictions and target and drug evidence.")}</p>` : ""}
-    ${gameRows ? `<div class="metric-list">${gameRows}</div>` : ""}
-    ${txgame}
-    ${outputs.vqa_ready ? `<p class="quiet">${escapeHtml("Bounded VQA is available in the dialogue panel and answers from the generated case bundle.")}</p>` : ""}
+    ${outputs.summary_source ? `<p class="quiet">${escapeHtml(outputs.summary_source === "canonical_pathway_pcep_and_cached_target_evidence" ? "This summary uses inferred pathway activities, PCEP scores and the target evidence for this slide." : "This summary uses model predictions and records for targets and drugs.")}</p>` : ""}
+    ${pathwayRows ? `<div class="metric-list">${pathwayRows}</div>` : ""}
+    ${targetSummary}
+    ${outputs.vqa_ready ? `<p class="quiet">Ask a question to explore the supporting records.</p>` : ""}
   `;
-}
-
-function isLowConfidenceMechanism(axes) {
-  if (!axes.length) return false;
-  const top = axes[0] || {};
-  const label = String(top.label || top.axis_id || "");
-  const score = Number(top.score);
-  return (Number.isFinite(score) && score <= 0) || /organ|physiology|context/i.test(label);
-}
-
-async function loadRegionOverlays() {
-  return loadSpatialOverlays();
 }
 
 async function loadSpatialOverlays() {
@@ -526,41 +623,45 @@ async function loadSpatialOverlays() {
     state.activeCaseId = $("pipelineCaseId").value.trim() || null;
   }
   if (!state.viewer || !state.activeCaseId) return;
-  if ($("overlayLayer").value === "pcep") { renderPcepProfile(); return; }
+  if ($("overlayLayer").value === "pcep") {
+    renderPcepProfile();
+    return;
+  }
   clearSpatialOverlays();
-  const layer = $("overlayLayer") ? $("overlayLayer").value : "saliency";
-  const termTarget = $("overlayTermTarget") ? $("overlayTermTarget").value.trim() : "";
-  const axisTarget = $("overlayAxisTarget") ? $("overlayAxisTarget").value.trim() : "";
-  const params = new URLSearchParams({ layer, limit: overlayRequestLimit(layer), overlay_version: "canvas_fix1" });
-  if ((layer === "axis" || layer === "combo") && axisTarget) params.set("axis", axisTarget);
-  if ((layer === "term" || layer === "combo") && termTarget) params.set("term", termTarget);
-  if (layer === "axis" && !axisTarget) {
-    $("viewerStatus").textContent = "Axis overlay needs an axis id, e.g. CUR_AXIS_09";
-    return;
+  const layer = $("overlayLayer").value;
+  const termTarget = $("overlayTermTarget").value.trim();
+  const params = new URLSearchParams({ layer, limit: "8000" });
+  if (layer === "term") {
+    if (!termTarget) {
+      $("viewerStatus").textContent = "Select a pathway to view its map.";
+      return;
+    }
+    params.set("term", termTarget);
   }
-  if (layer === "term" && !termTarget) {
-    $("viewerStatus").textContent = "Term overlay needs a term name or GO id";
-    return;
-  }
-  if (layer === "combo" && !termTarget && !axisTarget) {
-    $("viewerStatus").textContent = "Combo overlay needs a term and/or axis";
-    return;
-  }
+  const caseId = state.activeCaseId;
+  const current = () =>
+    caseId === state.activeCaseId &&
+    layer === $("overlayLayer").value &&
+    (layer !== "term" || termTarget === $("overlayTermTarget").value.trim());
   try {
-    const data = await fetchJson(`/api/cases/${encodeURIComponent(state.activeCaseId)}/overlays?${params.toString()}`);
+    const data = await fetchJson(
+      `/api/cases/${encodeURIComponent(state.activeCaseId)}/overlays?${params.toString()}`,
+    );
+    if (!current()) return;
     const rows = data.overlays || [];
-    const valueStats = overlayValueStats(rows, layer);
+    const valueStats = overlayValueStats(rows);
     state.overlayRows = rows;
     state.overlayLayer = layer;
     state.overlayValueStats = valueStats;
     drawCanvasOverlay();
     const n = rows.length;
-    const suffix = layer === "term" ? termLabel(termTarget) : layer === "axis" ? axisTarget : layer === "combo" ? [termLabel(termTarget), axisTarget].filter(Boolean).join(" + ") : "";
-    const source = rows.some((row) => row.source === "cached_tissue_classification") ? "cached tissue predictions" : rows.some((row) => row.source === "full_patch_score_cache") ? "full scores" : "top-k fallback";
-    renderOverlayLegend(layer, rows, valueStats, suffix);
-    $("mapSelection").textContent = suffix;
-    $("viewerStatus").textContent = n ? `${layer === "morphology" ? "Tissue" : "Term"} map · ${n.toLocaleString()} patches` : "No spatial map available";
+    renderOverlayLegend(layer, rows);
+    $("mapSelection").textContent = layer === "term" ? termLabel(termTarget) : "";
+    $("viewerStatus").textContent = n
+      ? `${layer === "morphology" ? "Tissue" : "Term"} map · ${n.toLocaleString()} patches`
+      : "No spatial map available";
   } catch (error) {
+    if (!current()) return;
     $("viewerStatus").textContent = `Overlay load failed: ${error.message}`;
   }
 }
@@ -571,20 +672,25 @@ async function loadMechanismVocabulary() {
     const data = await fetchJson(`/api/cases/${encodeURIComponent(state.activeCaseId)}/terms`);
     state.termIds = data.term_ids || [];
     state.termLabels = Object.fromEntries((data.term_options || []).map((t) => [t.id, t.label]));
-    state.axisIds = data.axis_ids || [];
     fillTermSelect();
     populateRegionChoices();
     $("overlayTermTarget").disabled = !state.termIds.length;
-    const components = await fetchJson(`/api/cases/${encodeURIComponent(state.activeCaseId)}/pceps`);
+    const components = await fetchJson(
+      `/api/cases/${encodeURIComponent(state.activeCaseId)}/pceps`,
+    );
     state.pcepProfiles = components.profiles || [];
-    $("pcepTarget").innerHTML = state.pcepProfiles.map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.id)} · ${Number(p.coordinate).toFixed(3)}</option>`).join("");
-    $("vocabularyStatus").textContent = `${state.termIds.length} pathways · ${state.pcepProfiles.length} PCEP components`;
+    $("pcepTarget").innerHTML = state.pcepProfiles
+      .map(
+        (p) =>
+          `<option value="${escapeHtml(p.id)}">${escapeHtml(p.id)} · ${Number(p.coordinate).toFixed(3)}</option>`,
+      )
+      .join("");
+    $("vocabularyStatus").textContent =
+      `${state.termIds.length} pathways · ${state.pcepProfiles.length} PCEP components`;
     if ($("overlayLayer").value === "pcep") renderPcepProfile();
-
   } catch (error) {
     state.termIds = [];
     populateRegionChoices();
-    state.axisIds = [];
     $("vocabularyStatus").textContent = `Could not load pathway choices: ${error.message}`;
   }
 }
@@ -593,12 +699,19 @@ function fillTermSelect() {
   const select = $("overlayTermTarget");
   const previous = select.value;
   const query = $("overlayTermSearch").value.trim().toLowerCase();
-  const matches = state.termIds.filter((id) => `${id} ${termLabel(id)}`.toLowerCase().includes(query));
-  select.innerHTML = matches.map((id) => `<option value="${escapeHtml(id)}">${escapeHtml(termLabel(id))}</option>`).join("") || '<option value="">No matching pathway</option>';
+  const matches = state.termIds.filter((id) =>
+    `${id} ${termLabel(id)}`.toLowerCase().includes(query),
+  );
+  select.innerHTML =
+    matches
+      .map((id) => `<option value="${escapeHtml(id)}">${escapeHtml(termLabel(id))}</option>`)
+      .join("") || '<option value="">No matching pathway</option>';
   if (matches.includes(previous)) select.value = previous;
 }
 
-function termLabel(id) { return state.termLabels?.[id] || id || ""; }
+function termLabel(id) {
+  return state.termLabels?.[id] || id || "";
+}
 
 function fillDatalist(id, values) {
   const node = $(id);
@@ -608,36 +721,15 @@ function fillDatalist(id, values) {
     .join("");
 }
 
-function updateDatalistMatches(inputId, listId, values, maxItems = 80) {
-  const input = $(inputId);
-  const query = input ? input.value.trim().toLowerCase() : "";
-  const source = Array.isArray(values) ? values : [];
-  if (!query) {
-    fillDatalist(listId, source.slice(0, maxItems));
-    return;
-  }
-  const prefix = [];
-  const contains = [];
-  for (const value of source) {
-    const normalized = String(value).toLowerCase();
-    if (normalized.startsWith(query)) {
-      prefix.push(value);
-    } else if (normalized.includes(query)) {
-      contains.push(value);
-    }
-    if (prefix.length >= maxItems) break;
-  }
-  const merged = prefix.length >= maxItems ? prefix : prefix.concat(contains).slice(0, maxItems);
-  fillDatalist(listId, merged);
-}
-
 async function loadRegionDetail(regionId) {
   if (!state.activeCaseId || !regionId) return;
   const box = $("regionDetailBox");
   box.className = "region-detail-box";
   box.textContent = `Loading ${regionId}...`;
   try {
-    const data = await fetchJson(`/api/cases/${encodeURIComponent(state.activeCaseId)}/regions/${encodeURIComponent(regionId)}?top_n=12`);
+    const data = await fetchJson(
+      `/api/cases/${encodeURIComponent(state.activeCaseId)}/regions/${encodeURIComponent(regionId)}?top_n=12`,
+    );
     const region = data.region || {};
     box.innerHTML = `
       <strong>${escapeHtml(regionId)}</strong>
@@ -663,7 +755,10 @@ function rankingRows(rows) {
   if (!rows.length) return `<div class="quiet">No ranking available.</div>`;
   return rows
     .slice(0, 12)
-    .map((row) => `<div class="ranking-row"><span title="${escapeHtml(row.id || "")}">${escapeHtml(termLabel(row.id))}</span><strong>${formatValue(Number(row.score))}</strong></div>`)
+    .map(
+      (row) =>
+        `<div class="ranking-row"><span title="${escapeHtml(row.id || "")}">${escapeHtml(termLabel(row.id))}</span><strong>${formatValue(Number(row.score))}</strong></div>`,
+    )
     .join("");
 }
 
@@ -679,9 +774,7 @@ function clearSpatialOverlays() {
   for (const element of state.overlayElements) {
     try {
       state.viewer.removeOverlay(element);
-    } catch (error) {
-
-    }
+    } catch (error) {}
   }
   state.overlayElements = [];
   state.overlayRows = [];
@@ -735,7 +828,10 @@ function drawCanvasOverlay() {
   const dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
   const cssWidth = Math.max(1, Math.round(rect.width));
   const cssHeight = Math.max(1, Math.round(rect.height));
-  if (canvas.width !== Math.round(cssWidth * dpr) || canvas.height !== Math.round(cssHeight * dpr)) {
+  if (
+    canvas.width !== Math.round(cssWidth * dpr) ||
+    canvas.height !== Math.round(cssHeight * dpr)
+  ) {
     canvas.width = Math.round(cssWidth * dpr);
     canvas.height = Math.round(cssHeight * dpr);
   }
@@ -759,8 +855,8 @@ function drawOverlayRow(ctx, row, canvasWidth, canvasHeight) {
   if (!box) return;
   const { x, y, w, h } = box;
   if (x > canvasWidth || y > canvasHeight || x + w < 0 || y + h < 0) return;
-  const layer = state.overlayLayer || "saliency";
-  const intensity = overlayIntensity(row, layer, state.overlayValueStats);
+  const layer = state.overlayLayer;
+  const intensity = overlayIntensity(row, state.overlayValueStats);
   const rgb = overlayRgb(layer, row.color_key || row.label, intensity);
   ctx.fillStyle = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0.92)`;
   ctx.fillRect(x, y, Math.max(1.5, w), Math.max(1.5, h));
@@ -769,9 +865,14 @@ function drawOverlayRow(ctx, row, canvasWidth, canvasHeight) {
 function overlayPixelBox(row) {
   const imgX = Number(row.x ?? row.left ?? row.x0);
   const imgY = Number(row.y ?? row.top ?? row.y0);
-  const imgW = Number(row.w ?? row.width ?? ((row.x1 !== undefined && row.x0 !== undefined) ? row.x1 - row.x0 : NaN));
-  const imgH = Number(row.h ?? row.height ?? ((row.y1 !== undefined && row.y0 !== undefined) ? row.y1 - row.y0 : NaN));
-  if (![imgX, imgY, imgW, imgH].every(Number.isFinite) || imgW <= 0 || imgH <= 0 || !state.viewer) return null;
+  const imgW = Number(
+    row.w ?? row.width ?? (row.x1 !== undefined && row.x0 !== undefined ? row.x1 - row.x0 : NaN),
+  );
+  const imgH = Number(
+    row.h ?? row.height ?? (row.y1 !== undefined && row.y0 !== undefined ? row.y1 - row.y0 : NaN),
+  );
+  if (![imgX, imgY, imgW, imgH].every(Number.isFinite) || imgW <= 0 || imgH <= 0 || !state.viewer)
+    return null;
   const topLeft = state.viewer.viewport.pixelFromPoint(
     state.viewer.viewport.imageToViewportCoordinates(imgX, imgY),
     true,
@@ -813,21 +914,6 @@ function findOverlayHit(position) {
   return best;
 }
 
-function roundRect(ctx, x, y, w, h, r) {
-  const radius = Math.max(0, Math.min(r, w / 2, h / 2));
-  ctx.beginPath();
-  ctx.moveTo(x + radius, y);
-  ctx.lineTo(x + w - radius, y);
-  ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
-  ctx.lineTo(x + w, y + h - radius);
-  ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
-  ctx.lineTo(x + radius, y + h);
-  ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
-  ctx.lineTo(x, y + radius);
-  ctx.quadraticCurveTo(x, y, x + radius, y);
-  ctx.closePath();
-}
-
 function overlayRgb(layer, key, intensity = 0.5) {
   const normalized = String(key || "").toLowerCase();
   if (layer === "morphology") {
@@ -842,21 +928,9 @@ function overlayRgb(layer, key, intensity = 0.5) {
   return heatmapRgb(intensity);
 }
 
-function overlayAlpha(value, layer, intensity = null) {
-  const normalized = Number(intensity);
-  if (Number.isFinite(normalized)) {
-    return Math.max(0.44, Math.min(0.92, 0.42 + normalized * 0.50));
-  }
-  const numeric = Number(value);
-  if (!Number.isFinite(numeric)) return 0.70;
-  if (layer === "morphology") return Math.max(0.54, Math.min(0.88, 0.50 + numeric * 0.32));
-  const scaled = 1 / (1 + Math.exp(-Math.abs(numeric)));
-  return Math.max(0.48, Math.min(0.90, 0.42 + scaled * 0.42));
-}
-
-function overlayValueStats(rows, layer) {
+function overlayValueStats(rows) {
   const values = (rows || [])
-    .map((row) => overlayRawValue(row, layer))
+    .map((row) => overlayRawValue(row))
     .filter((value) => Number.isFinite(value));
   if (!values.length) return { min: 0, max: 1 };
   const sorted = values.slice().sort((a, b) => a - b);
@@ -868,52 +942,21 @@ function overlayValueStats(rows, layer) {
   return { min: low, max: high };
 }
 
-function overlayRawValue(row, layer) {
+function overlayRawValue(row) {
   if (Number.isFinite(Number(row.intensity))) return Number(row.intensity);
-  if (layer === "saliency" && Number.isFinite(Number(row.saliency))) return Number(row.saliency);
   return Number(row.value);
 }
 
-function overlayIntensity(row, layer, stats) {
+function overlayIntensity(row, stats) {
   if (Number.isFinite(Number(row.intensity))) {
     return Math.max(0, Math.min(1, Number(row.intensity)));
   }
-  const value = overlayRawValue(row, layer);
+  const value = overlayRawValue(row);
   if (!Number.isFinite(value)) return 0.5;
   const min = Number(stats && stats.min);
   const max = Number(stats && stats.max);
   if (!Number.isFinite(min) || !Number.isFinite(max) || Math.abs(max - min) < 1e-9) return 0.5;
   return Math.max(0, Math.min(1, (value - min) / (max - min)));
-}
-
-function overlayPointPixelSize(intensity, layer) {
-  const value = Math.max(0, Math.min(1, Number(intensity) || 0));
-  const minSize = layer === "morphology" ? 8 : 7;
-  const maxSize = layer === "morphology" ? 16 : 20;
-  return Math.round(minSize + value * (maxSize - minSize));
-}
-
-function overlayRequestLimit(layer) {
-  return "8000";
-}
-
-function overlayEdgeAlpha(intensity, layer) {
-  const value = Math.max(0, Math.min(1, Number(intensity) || 0));
-  if (layer === "morphology") return 0.54;
-  return Math.max(0.30, Math.min(0.88, 0.26 + value * 0.62));
-}
-
-function overlayPointOpacity(intensity, layer) {
-  const value = Math.max(0, Math.min(1, Number(intensity) || 0));
-  if (layer === "morphology") return 0.82;
-  return Math.max(0.42, Math.min(0.94, 0.38 + value * 0.56));
-}
-
-function overlaySignalClass(intensity) {
-  const value = Math.max(0, Math.min(1, Number(intensity) || 0));
-  if (value >= 0.82) return "signal-high";
-  if (value >= 0.56) return "signal-mid";
-  return "signal-low";
 }
 
 function heatmapRgb(intensity) {
@@ -938,7 +981,7 @@ function heatmapRgb(intensity) {
   return left.rgb.map((value, i) => Math.round(value + (right.rgb[i] - value) * f));
 }
 
-function renderOverlayLegend(layer, rows, stats, suffix = "") {
+function renderOverlayLegend(layer, rows) {
   const node = $("overlayLegend");
   if (!node) return;
   if (!rows || !rows.length) {
@@ -947,7 +990,9 @@ function renderOverlayLegend(layer, rows, stats, suffix = "") {
   }
   node.className = "overlay-legend";
   if (layer === "morphology") {
-    const labels = Array.from(new Set(rows.map((row) => row.label || row.color_key).filter(Boolean))).slice(0, 8);
+    const labels = Array.from(
+      new Set(rows.map((row) => row.label || row.color_key).filter(Boolean)),
+    ).slice(0, 8);
     const categories = labels
       .map((label) => {
         const rgb = overlayRgb(layer, label, 0.6);
@@ -961,26 +1006,12 @@ function renderOverlayLegend(layer, rows, stats, suffix = "") {
     `;
     return;
   }
-  const titles = {
-    saliency: "Mechanism hotspot",
-    axis: "Axis heatmap",
-    term: "Term heatmap",
-    combo: "Term + axis heatmap",
-  };
-  const label = suffix || (rows[0] && rows[0].label) || "";
   node.innerHTML = `
-    <div class="legend-title">${escapeHtml(titles[layer] || "Spatial heatmap")} <span>${escapeHtml(String(rows.length))} points</span></div>
+    <div class="legend-title">Pathway activity <span>${escapeHtml(String(rows.length))} points</span></div>
     <div class="legend-ramp"></div>
     <div class="legend-scale"><span>low</span><span>normalized score</span><span>high</span></div>
-    <div class="legend-note">Color represents the H&E-inferred patch score; the color scale is normalized within the selected pathway.</div>
+    <div class="legend-note">Colors show inferred patch scores on a scale specific to the selected pathway.</div>
   `;
-}
-
-function overlayLegendMetric(layer, label) {
-  if (layer === "axis") return label ? `support for ${label}` : "selected mechanism-axis support";
-  if (layer === "term") return label ? `support for ${label}` : "selected pathway-term support";
-  if (layer === "combo") return label ? `combined support for ${label}` : "combined term/axis support";
-  return "normalized saliency or routing-priority evidence";
 }
 
 function clearOverlayLegend() {
@@ -990,24 +1021,29 @@ function clearOverlayLegend() {
   node.innerHTML = "";
 }
 
-function escapeCssClass(value) {
-  return String(value || "saliency").replace(/[^A-Za-z0-9_-]/g, "_");
-}
-
 function focusQaRegion(region) {
   if (!region || !state.originalViewer) return;
-  const {x, y, w, h} = region;
-  if (![x,y,w,h].every((v) => Number.isFinite(Number(v))) || w <= 0 || h <= 0) return;
+  const { x, y, w, h } = region;
+  if (![x, y, w, h].every((v) => Number.isFinite(Number(v))) || w <= 0 || h <= 0) return;
   const viewer = state.originalViewer;
   const pad = Math.max(w, h) * 0.6;
-  const bounds = viewer.viewport.imageToViewportRectangle(Math.max(0,x-pad), Math.max(0,y-pad), w+2*pad, h+2*pad);
+  const bounds = viewer.viewport.imageToViewportRectangle(
+    Math.max(0, x - pad),
+    Math.max(0, y - pad),
+    w + 2 * pad,
+    h + 2 * pad,
+  );
   viewer.viewport.fitBounds(bounds, true);
-  if (state.viewer?.world.getItemCount()) state.viewer.viewport.fitBounds(viewer.viewport.getBounds(true), true);
+  if (state.viewer?.world.getItemCount())
+    state.viewer.viewport.fitBounds(viewer.viewport.getBounds(true), true);
   scheduleCanvasOverlayDraw();
   if (state.focusedEvidence) viewer.removeOverlay(state.focusedEvidence);
   const marker = document.createElement("div");
   marker.className = "evidence-focus-box";
-  viewer.addOverlay({element: marker, location: viewer.viewport.imageToViewportRectangle(x,y,w,h)});
+  viewer.addOverlay({
+    element: marker,
+    location: viewer.viewport.imageToViewportRectangle(x, y, w, h),
+  });
   state.focusedEvidence = marker;
   selectOverlayContext(region);
   if (region.term && state.termIds.includes(region.term)) {
@@ -1016,7 +1052,7 @@ function focusQaRegion(region) {
     $("overlayTermTarget").value = region.term;
     setMapMode("term");
   }
-  $("originalViewer").scrollIntoView({block:"nearest", behavior:"smooth"});
+  $("originalViewer").scrollIntoView({ block: "nearest", behavior: "smooth" });
 }
 
 async function askQuestion(question) {
@@ -1038,18 +1074,35 @@ async function askQuestion(question) {
         question,
         return_regions: true,
         return_citations: true,
-        ...(/\b(?:here|selected (?:region|patch)|this (?:region|patch))\b/i.test(question) ? (state.selectedSpatialContext || {}) : {}),
+        ...(/\b(?:here|selected (?:region|patch)|this (?:region|patch))\b/i.test(question)
+          ? state.selectedSpatialContext || {}
+          : {}),
       }),
     });
     box.className = "answer-box";
     const regions = data.region_grounding || [];
-    const regionCards = regions.slice(0, 12).map((row, i) => {
-      const params = new URLSearchParams({slide_id: state.viewerSlideId, session_id: state.sessionId,
-        x: row.x, y: row.y, w: row.w, h: row.h, size: 320});
-      return `<button class="qa-region-btn" data-region-index="${i}"><img loading="lazy" src="/api/slides/region?${params}" alt="${"Evidence region"} ${i+1}"><span class="qa-region-pathway" title="${escapeHtml(row.term || "")}">${escapeHtml(termLabel(row.term))}</span><span>${"Zoom to region"} ${i+1}</span></button>`;
-    }).join("");
-    const sourceLinks = (data.source_links || []).map((s) => `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.title)}</a>`).join(" · ");
-    box.innerHTML = `<div class="answer-prose">${escapeHtml(data.answer)}</div>${sourceLinks ? `<div class="answer-sources">${"Sources"}: ${sourceLinks}</div>` : ""}${regionCards ? `<div class="qa-region-gallery">${regionCards}</div>` : ""}`;
+    const regionCards = regions
+      .slice(0, 12)
+      .map((row, i) => {
+        const params = new URLSearchParams({
+          slide_id: state.viewerSlideId,
+          session_id: state.sessionId,
+          x: row.x,
+          y: row.y,
+          w: row.w,
+          h: row.h,
+          size: 320,
+        });
+        return `<button class="qa-region-btn" data-region-index="${i}"><img loading="lazy" src="/api/slides/region?${params}" alt="Evidence region ${i + 1}"><span class="qa-region-pathway" title="${escapeHtml(row.term || "")}">${escapeHtml(termLabel(row.term))}</span><span>Zoom to region ${i + 1}</span></button>`;
+      })
+      .join("");
+    const sourceLinks = (data.source_links || [])
+      .map(
+        (s) =>
+          `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.title)}</a>`,
+      )
+      .join(" · ");
+    box.innerHTML = `<div class="answer-prose">${escapeHtml(data.answer)}</div>${sourceLinks ? `<div class="answer-sources">Sources: ${sourceLinks}</div>` : ""}${regionCards ? `<div class="qa-region-gallery">${regionCards}</div>` : ""}`;
     box.querySelectorAll(".qa-region-btn").forEach((button) => {
       button.addEventListener("click", () => {
         const idx = Number(button.dataset.regionIndex);
@@ -1070,10 +1123,15 @@ async function releaseQuestionMemory() {
   const status = $("sessionCleanupStatus");
   $("releaseMemoryBtn").disabled = true;
   try {
-    const data = await fetchJson("/api/session/release-model", {method:"POST"});
-    status.textContent = data.released ? `Qwen model released · ${(data.released_bytes / 1073741824).toFixed(1)} GiB freed. The next question reloads it.` : "No question model is loaded. Analysis files are retained.";
-  } catch (error) { status.textContent = error.message; }
-  finally { $("releaseMemoryBtn").disabled = false; }
+    const data = await fetchJson("/api/session/release-model", { method: "POST" });
+    status.textContent = data.released
+      ? `Qwen model released · ${(data.released_bytes / 1073741824).toFixed(1)} GiB freed. The next question reloads it.`
+      : "No question model is loaded. Analysis files are retained.";
+  } catch (error) {
+    status.textContent = error.message;
+  } finally {
+    $("releaseMemoryBtn").disabled = false;
+  }
 }
 
 async function deleteSessionAndExit() {
@@ -1082,23 +1140,35 @@ async function deleteSessionAndExit() {
   try {
     const plan = await fetchJson("/api/session/cleanup-preview");
     const size = (plan.bytes / 1073741824).toFixed(2);
-    if (!window.confirm(`Permanently delete this session’s ${plan.uploads} upload(s), ${plan.analyses} analysis folder(s), cached results and dialogue (${size} GiB), release the question model, and exit? This cannot be undone.`)) return;
+    if (
+      !window.confirm(
+        `Permanently delete this session’s ${plan.uploads} upload(s), ${plan.analyses} analysis folder(s), cached results and dialogue (${size} GiB), release the question model, and exit? This cannot be undone.`,
+      )
+    )
+      return;
     status.textContent = "Deleting session data and releasing the question model…";
-    const result = await fetchJson("/api/session/delete-and-exit", {method:"POST"});
-    if (!result.deleted || !result.session_ended) throw new Error("The session cleanup did not finish.");
+    const result = await fetchJson("/api/session/delete-and-exit", { method: "POST" });
+    if (!result.deleted || !result.session_ended)
+      throw new Error("The session cleanup did not finish.");
     if (state.runPollTimer) window.clearInterval(state.runPollTimer);
-    for (const viewer of [state.viewer,state.originalViewer]) if (viewer) viewer.destroy();
+    for (const viewer of [state.viewer, state.originalViewer]) if (viewer) viewer.destroy();
     state.viewer = state.originalViewer = null;
-    state.overlayRows = []; state.pcepProfiles = []; state.bundle = null;
-    state.selectedSpatialContext = null; state.sessionId = null;
+    state.overlayRows = [];
+    state.pcepProfiles = [];
+    state.selectedSpatialContext = null;
+    state.sessionId = null;
     clearLocalSessionRecords();
     window.location.replace("/en?session=ended");
-  } catch (error) { status.textContent = `Cleanup did not complete: ${error.message}`; }
-  finally { $("deleteExitBtn").disabled = false; }
+  } catch (error) {
+    status.textContent = `Cleanup did not complete: ${error.message}`;
+  } finally {
+    $("deleteExitBtn").disabled = false;
+  }
 }
 
 function renderSessionEnded() {
-  document.querySelector("main").innerHTML = `<section class="rail-card" style="max-width:680px;margin:12vh auto;padding:32px"><h1>Session ended</h1><p>Your session’s uploads, analyses, cached results and dialogue have been removed.</p><p>The question model has been released. You can close this page.</p><button id="newSessionBtn" class="primary-action">Start a new session</button></section>`;
+  document.querySelector("main").innerHTML =
+    `<section class="rail-card" style="max-width:680px;margin:12vh auto;padding:32px"><h1>Session ended</h1><p>Your session’s uploads, analyses, cached results and dialogue have been removed.</p><p>The question model has been released. You can close this page.</p><button id="newSessionBtn" class="primary-action">Start a new session</button></section>`;
   $("newSessionBtn").addEventListener("click", () => window.location.replace("/en"));
 }
 
@@ -1116,7 +1186,9 @@ async function loadPipelineSpec() {
 function renderPipelineProgress(progress) {
   const box = $("pipelineBox");
   const stages = progress.stages && progress.stages.length ? progress.stages : state.pipelineStages;
-  const percent = Number.isFinite(progress.percent) ? Math.max(0, Math.min(100, progress.percent)) : inferProgressPercent(stages);
+  const percent = Number.isFinite(progress.percent)
+    ? Math.max(0, Math.min(100, progress.percent))
+    : inferProgressPercent(stages);
   const status = progress.status || "waiting";
   box.innerHTML = `
     <div class="pipeline-progress-head">
@@ -1189,7 +1261,8 @@ function stageLabel(stageId) {
 
 function formatValue(value) {
   if (value === null || value === undefined) return "";
-  if (typeof value === "number") return Math.abs(value) >= 100 ? value.toFixed(0) : value.toFixed(3);
+  if (typeof value === "number")
+    return Math.abs(value) >= 100 ? value.toFixed(0) : value.toFixed(3);
   if (Array.isArray(value)) return value.slice(0, 3).join(", ");
   return String(value);
 }
@@ -1219,16 +1292,17 @@ $("askBtn").addEventListener("click", () => askQuestion($("questionInput").value
 $("releaseMemoryBtn").addEventListener("click", releaseQuestionMemory);
 $("deleteExitBtn").addEventListener("click", deleteSessionAndExit);
 
-$("clearSlideBtn").addEventListener("click", () => {
-  $("slideFileInput").value = "";
-  deleteCurrentSlide(false);
-});
+$("slideFileInput").addEventListener("change", showSelectedFile);
+$("clearSlideBtn").addEventListener("click", clearFileSelection);
+$("removeSlideBtn").addEventListener("click", removeLocalCopy);
 $("uploadSlideBtn").addEventListener("click", uploadSlide);
 $("createPlanBtn").addEventListener("click", createRunPlan);
 $("stopRunBtn").addEventListener("click", () => cancelActiveRun(false));
 $("loadOverlayBtn").addEventListener("click", loadSpatialOverlays);
 $("overlayLayer").addEventListener("change", () => setMapMode($("overlayLayer").value));
-document.querySelectorAll("[data-map-mode]").forEach((b) => b.addEventListener("click", () => setMapMode(b.dataset.mapMode)));
+document
+  .querySelectorAll("[data-map-mode]")
+  .forEach((b) => b.addEventListener("click", () => setMapMode(b.dataset.mapMode)));
 $("selectPatchBtn").addEventListener("click", () => {
   state.selectingPatch = !state.selectingPatch;
   if (state.selectingPatch && $("overlayLayer").value === "pcep") setMapMode("morphology");
@@ -1238,7 +1312,8 @@ $("selectPatchBtn").addEventListener("click", () => {
 });
 $("resetViewsBtn").addEventListener("click", () => {
   for (const viewer of [state.originalViewer, state.viewer]) if (viewer) viewer.viewport.goHome();
-  if (state.focusedEvidence && state.originalViewer) state.originalViewer.removeOverlay(state.focusedEvidence);
+  if (state.focusedEvidence && state.originalViewer)
+    state.originalViewer.removeOverlay(state.focusedEvidence);
   state.focusedEvidence = null;
 });
 $("overlayTermSearch").addEventListener("input", fillTermSelect);
@@ -1250,8 +1325,6 @@ window.addEventListener("pagehide", () => {
 
   const ids = new Set(getUploadedSlides());
   if (state.uploadedSlideId) ids.add(state.uploadedSlideId);
-  const currentSlideId = $("pipelineSlideId").value.trim();
-  if (currentSlideId) ids.add(currentSlideId);
   const retained = new Set(getRetainedSlides());
   ids.forEach((slideId) => {
     if (!retained.has(slideId)) deleteSlideById(slideId, true);
@@ -1259,21 +1332,51 @@ window.addEventListener("pagehide", () => {
 });
 
 function resetViewer() {
-  if (state.viewer) {
-    clearSpatialOverlays();
-    state.viewer.destroy();
-    state.viewer = null;
+  clearSpatialOverlays();
+  for (const name of ["viewer", "originalViewer"]) {
+    state[name]?.destroy();
+    state[name] = null;
   }
-  $("wsiViewer").innerHTML = "";
+  state.viewerSlideId = null;
+  state.activeCaseId = null;
+  state.termIds = [];
+  state.pcepProfiles = [];
+  state.focusedEvidence = null;
+  setSelectedSpatialContext(null);
+  populateRegionChoices();
+  $("removeSlideBtn").hidden = true;
+  $("pipelineSlideId").value = "";
+  $("pipelineCaseId").value = "";
+  $("viewerStatus").textContent = "No slide loaded";
+  $("overlayTermTarget").replaceChildren(new Option("Pathways load after analysis", ""));
+  $("pcepTarget").replaceChildren(new Option("PCEP loads after analysis", ""));
+  for (const id of [
+    "wsiViewer",
+    "originalViewer",
+    "pcepProfile",
+    "vocabularyStatus",
+    "viewerNote",
+    "regionDetailBox",
+    "reportBox",
+    "answerBox",
+  ]) {
+    $(id).replaceChildren();
+  }
 }
 
 function getSessionId() {
-  if (new URLSearchParams(window.location.search).get("session") === "ended") { clearLocalSessionRecords(); return null; }
+  if (new URLSearchParams(window.location.search).get("session") === "ended") {
+    clearLocalSessionRecords();
+    return null;
+  }
   const key = "pathoeco_session_id";
   try {
     const existing = window.sessionStorage.getItem(key);
     if (existing) return existing;
-    const value = window.crypto && window.crypto.randomUUID ? window.crypto.randomUUID() : `${Date.now()}_${Math.random()}`;
+    const value =
+      window.crypto && window.crypto.randomUUID
+        ? window.crypto.randomUUID()
+        : `${Date.now()}_${Math.random()}`;
     window.sessionStorage.setItem(key, value);
     return value;
   } catch (error) {
@@ -1282,11 +1385,14 @@ function getSessionId() {
 }
 
 function clearLocalSessionRecords() {
-  for (const name of ["sessionStorage","localStorage"]) {
+  for (const name of ["sessionStorage", "localStorage"]) {
     try {
-      const storage=window[name];
-      for (const key of Object.keys(storage)) if (key.startsWith("pathoeco_")) storage.removeItem(key);
-    } catch (_) { /* Storage disabled by the browser. */ }
+      const storage = window[name];
+      for (const key of Object.keys(storage))
+        if (key.startsWith("pathoeco_")) storage.removeItem(key);
+    } catch {
+      continue;
+    }
   }
 }
 
@@ -1303,9 +1409,7 @@ function rememberUploadedSlide(slideId) {
     const ids = new Set(getUploadedSlides());
     ids.add(slideId);
     window.sessionStorage.setItem("pathoeco_uploaded_slides", JSON.stringify([...ids]));
-  } catch (error) {
-
-  }
+  } catch (error) {}
 }
 
 function forgetUploadedSlide(slideId) {
@@ -1314,9 +1418,7 @@ function forgetUploadedSlide(slideId) {
     window.sessionStorage.setItem("pathoeco_uploaded_slides", JSON.stringify(ids));
     const retained = getRetainedSlides().filter((item) => item !== slideId);
     window.sessionStorage.setItem("pathoeco_retained_slides", JSON.stringify(retained));
-  } catch (error) {
-
-  }
+  } catch (error) {}
 }
 
 function getRetainedSlides() {
@@ -1332,9 +1434,7 @@ function retainUploadedSlide(slideId) {
     const ids = new Set(getRetainedSlides());
     ids.add(slideId);
     window.sessionStorage.setItem("pathoeco_retained_slides", JSON.stringify([...ids]));
-  } catch (error) {
-
-  }
+  } catch (error) {}
 }
 
 async function restoreRecentRun() {
@@ -1360,7 +1460,10 @@ async function restoreRecentRun() {
 }
 
 (async () => {
-  if (!state.sessionId) { renderSessionEnded(); return; }
+  if (!state.sessionId) {
+    renderSessionEnded();
+    return;
+  }
   await Promise.all([checkApi(), loadSlides(), loadPipelineSpec()]);
   await restoreRecentRun();
 })();
@@ -1372,9 +1475,9 @@ function resetComparison() {
 }
 function populateRegionChoices() {
   resetComparison();
-  ["A","B","C"].forEach((key, i) => {
+  ["A", "B", "C"].forEach((key, i) => {
     const select = $("region" + key);
-    select.replaceChildren(...state.termIds.map(id => new Option(termLabel(id), id)));
+    select.replaceChildren(...state.termIds.map((id) => new Option(termLabel(id), id)));
     select.selectedIndex = i < state.termIds.length ? i : -1;
   });
 }
@@ -1382,12 +1485,18 @@ $("hotspots").addEventListener("input", resetComparison);
 $("regionCompare").onclick = async () => {
   resetComparison();
   const caseId = state.activeCaseId;
-  const terms = ["A","B","C"].map(id => $("region" + id).value);
+  const terms = ["A", "B", "C"].map((id) => $("region" + id).value);
   if (!caseId || !terms.every(Boolean) || new Set(terms).size !== 3) return;
   const percent = $("regionPct").value;
   if (!$("regionPct").reportValidity() || !percent) return;
   const mode = $("regionMode").value;
-  const query = new URLSearchParams({term_a:terms[0],term_b:terms[1],term_c:terms[2],percent,mode});
+  const query = new URLSearchParams({
+    term_a: terms[0],
+    term_b: terms[1],
+    term_c: terms[2],
+    percent,
+    mode,
+  });
   const token = {};
   state.comparison = token;
   const result = $("regionResult");
@@ -1395,23 +1504,30 @@ $("regionCompare").onclick = async () => {
   try {
     const data = await fetchJson("/api/cases/" + encodeURIComponent(caseId) + "/hotspots?" + query);
     if (state.comparison !== token || state.activeCaseId !== caseId) return;
-    result.textContent = data.rows.length + " of " + data.n + " patches selected (top " + data.k + " per pathway). ";
-    for (const [id,x,y,x2,y2] of data.rows.slice(0,12)) {
+    result.textContent =
+      data.rows.length + " of " + data.n + " patches selected (top " + data.k + " per pathway). ";
+    for (const [id, x, y, x2, y2] of data.rows.slice(0, 12)) {
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = "#" + id;
-      button.onclick = () => focusQaRegion({x,y,w:x2-x,h:y2-y,region_id:"patch_"+id});
+      button.onclick = () =>
+        focusQaRegion({ x, y, w: x2 - x, h: y2 - y, region_id: "patch_" + id });
       result.append(button);
     }
     $("regionCSV").disabled = !data.rows.length;
     $("regionCSV").onclick = () => {
       if (state.comparison !== token || state.activeCaseId !== caseId) return;
-      const header = [...data.columns, "top_percent","selection","term_A","term_B","term_C"];
-      const rows = data.rows.map(row => [...row, percent, mode, ...data.terms]);
-      const quote = v => '"' + String(v).replace(/^[=+@-]/,"'$&").replaceAll('"','""') + '"';
-      const csv = [header,...rows].map(row => row.map(quote).join(",")).join("\r\n");
+      const header = [...data.columns, "top_percent", "selection", "term_A", "term_B", "term_C"];
+      const rows = data.rows.map((row) => [...row, percent, mode, ...data.terms]);
+      const quote = (v) =>
+        '"' +
+        String(v)
+          .replace(/^[=+@-]/, "'$&")
+          .replaceAll('"', '""') +
+        '"';
+      const csv = [header, ...rows].map((row) => row.map(quote).join(",")).join("\r\n");
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
       a.download = "selected-patches.csv";
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 10000);
@@ -1421,14 +1537,19 @@ $("regionCompare").onclick = async () => {
   }
 };
 
-$("modelBrowser").addEventListener("click", event => {
+$("modelBrowser").addEventListener("click", (event) => {
   event.preventDefault();
   const frame = $("modelView");
-  frame.onload = () => frame.contentWindow.postMessage({
-    type: "local-slide", session: state.sessionId,
-    slide: $("pipelineSlideId").value.trim() || state.viewerSlideId,
-    tissue: $("cancerTypeInput").value
-  }, location.origin);
+  frame.onload = () =>
+    frame.contentWindow.postMessage(
+      {
+        type: "local-slide",
+        session: state.sessionId,
+        slide: $("pipelineSlideId").value.trim() || state.viewerSlideId,
+        tissue: $("cancerTypeInput").value,
+      },
+      location.origin,
+    );
   frame.src = "/static/clinical26.html";
   $("modelDialog").showModal();
 });

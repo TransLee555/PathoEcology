@@ -2,6 +2,7 @@
 
 The attention pattern and its source are documented in THIRD_PARTY.md.
 """
+
 import torch
 from torch import Tensor, nn
 
@@ -22,12 +23,11 @@ class _TokenExchange(nn.Module):
     def forward(self, tokens: Tensor, n_pathways: int) -> Tensor:
         projections = self.to_qkv(tokens).unflatten(-1, (3, self.heads, self.head_width))
         query, key, value = projections.permute(2, 0, 3, 1, 4).unbind(0)
-        query = query * (self.head_width ** -0.5)
+        query = query * (self.head_width**-0.5)
         pathway_keys = key[:, :, :n_pathways].transpose(-1, -2)
         patch_keys = key[:, :, n_pathways:].transpose(-1, -2)
 
-        # A patch reads pathways only. A pathway reads both token sets with one
-        # shared normalization. Keep the two products separate for reproducibility.
+        # Only pathway queries normalize over both pathways and patches.
         patch_weights = (query[:, :, n_pathways:] @ pathway_keys).softmax(-1)
         patch_context = patch_weights @ value[:, :, :n_pathways]
         pathway_queries = query[:, :, :n_pathways]
