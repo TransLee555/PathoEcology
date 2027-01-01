@@ -1,4 +1,4 @@
-# Install PathoEcology 1.1.5
+# Install PathoEcology 1.1.6
 
 The installer creates a launcher and separate analysis and tiling environments in `~/.local/share/pathoecology-1.1`. Use an ordinary, dedicated Linux account. No root access is needed for the application.
 
@@ -22,12 +22,12 @@ Reserve at least 100 GB for the installation, with extra space for downloads, te
 
 ## Connected installation
 
-Download **PathoEcology-1.1.5-Linux.zip** and **SHA256SUMS** from the [release](https://github.com/TransLee555/PathoEcology/releases/tag/v1.1.5). Run the commands in the folder containing those files. The first checksum applies to the downloaded ZIP and the second to its contents.
+Download **PathoEcology-1.1.6-Linux.zip** and **SHA256SUMS** from the [release](https://github.com/TransLee555/PathoEcology/releases/tag/v1.1.6). Run the commands in the folder containing those files. The first checksum applies to the downloaded ZIP and the second to its contents.
 
 ```bash
 sha256sum --check --ignore-missing SHA256SUMS
-unzip PathoEcology-1.1.5-Linux.zip
-cd PathoEcology-1.1.5-Linux
+unzip PathoEcology-1.1.6-Linux.zip
+cd PathoEcology-1.1.6-Linux
 bash setup.sh check
 bash setup.sh install
 bash setup.sh doctor

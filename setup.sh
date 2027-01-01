@@ -34,10 +34,10 @@ if [[ $mode = stage || $mode = prepare || $mode = install ]]; then
   "$py" -c 'import sys;assert sys.version_info[:2]==(3,10),"Use Python 3.10"'
   mkdir -p "$root"
   if [[ ! -x "$venv/bin/python" ]]; then "$py" -m venv "$venv"; fi
-  "$venv/bin/python" -m pip install --upgrade ./pathoecology-1.1.5-cp310-cp310-linux_x86_64.whl
-  "$venv/bin/python" -m pip install --no-deps --force-reinstall ./pathoecology-1.1.5-cp310-cp310-linux_x86_64.whl
+  "$venv/bin/python" -m pip install --upgrade ./pathoecology-1.1.6-cp310-cp310-linux_x86_64.whl
+  "$venv/bin/python" -m pip install --no-deps --force-reinstall ./pathoecology-1.1.6-cp310-cp310-linux_x86_64.whl
   if [[ $mode != stage ]]; then
-    "$exe" --home "$root" resources install "$PWD/PathoEcology-resources-1.1.5.tar"
+    "$exe" --home "$root" resources install "$PWD/PathoEcology-resources-1.1.6.tar"
     if [[ $mode = prepare ]]; then "$exe" --home "$root" doctor; exit; fi
   fi
   if [[ -z "${PATHOECOLOGY_MEDIA:-}" && -z "${HF_TOKEN:-}" && -t 0 ]]; then
@@ -58,7 +58,7 @@ elif [[ $mode = doctor ]]; then
 elif [[ $mode = start ]]; then
   exec "$exe" --home "$root" --host 127.0.0.1 --port 8808 --gpu 0 serve
 elif [[ $mode = enable ]]; then
-  [[ -x "$exe" && -s "$root/applications/1.1.5/upstream_model_receipt.json" ]] || { echo 'Finish installation first.'; exit 1; }
+  [[ -x "$exe" && -s "$root/applications/1.1.6/upstream_model_receipt.json" ]] || { echo 'Finish installation first.'; exit 1; }
   mkdir -p "$HOME/.config/systemd/user" "$HOME/.local/share/applications"
   install -m 600 pathoecology.service "$HOME/.config/systemd/user/"
   systemctl --user daemon-reload

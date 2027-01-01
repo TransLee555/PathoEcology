@@ -10,6 +10,44 @@ from vqa.evidence.compound_evidence import ask_json, object_schema
 ROLE = {"til_rich": "lymphocyte-rich tissue", "tumor": "tumor", "stroma": "stroma"}
 
 
+def tissue_role(label):
+    return "til_rich" if label in {"immune", "til"} else label
+
+
+def canonical_role_grid(source, sample_id):
+    import pandas as pd
+
+    with np.load(source["field_path"], allow_pickle=False) as field:
+        ids, rows, cols, samples = (field[k] for k in ("patch_index", "x", "y", "sample_ids"))
+    if (
+        ids.ndim != 1
+        or not ids.size
+        or ids.dtype.kind not in "iu"
+        or len(np.unique(ids)) != len(ids)
+        or samples.shape != ids.shape
+        or not np.all(samples.astype(str) == sample_id)
+    ):
+        raise ValueError("Invalid case or patch identifiers in pathway scores")
+    table = pd.read_parquet(
+        source["geometry_path"], columns=["case_id", "patch_index", "grid_row", "grid_col", "role"]
+    ).drop_duplicates()
+    if (
+        len(table) != len(ids)
+        or table.isna().any().any()
+        or not table["case_id"].astype(str).eq(sample_id).all()
+        or any(table[col].dtype.kind not in "iu" for col in ("patch_index", "grid_row", "grid_col"))
+        or table.duplicated(["grid_row", "grid_col"]).any()
+    ):
+        raise ValueError("Incomplete or conflicting tissue geometry for this case")
+    table = table.set_index("patch_index", verify_integrity=True).reindex(ids)
+    if not np.array_equal(table["grid_row"], rows) or not np.array_equal(table["grid_col"], cols):
+        raise ValueError("Patch identifiers or grid coordinates disagree with pathway scores")
+    return {
+        (int(r), int(c)): (int(i), tissue_role(label))
+        for i, r, c, label in zip(ids, rows, cols, table["role"])
+    }
+
+
 def read_role_grid(path, sample_id):
     try:
         with np.load(path, allow_pickle=False) as field:
@@ -37,9 +75,12 @@ def read_role_grid(path, sample_id):
         return {}
 
 
-def site_facts(result, ledger, rejected):
+def site_facts(result, ledger, rejected, spatial=None):
     ignored = {(s["term"], s["patch_index"]) for s in rejected}
     (facts, grids) = ({}, {})
+    spatial = spatial or {}
+    canonical = spatial.get("kind") == "canonical_pathway_patch_scores"
+    positions = {}
     for eid, entry in list(ledger.items()):
         record = entry.get("record", {})
         kind = record.get("source_kind")
@@ -60,34 +101,45 @@ def site_facts(result, ledger, rejected):
             and "patch_index" in val
             and ((val.get("term"), val["patch_index"]) not in ignored)
         ):
+            role = tissue_role(val.get("role"))
             facts[eid] = dict(
                 kind="retrieved site",
                 term=val["term"],
                 patch=val["patch_index"],
-                predicted_role=ROLE.get(val.get("role"), "unassigned"),
+                predicted_role=ROLE.get(role, "unassigned"),
             )
             path = val.get("source")
             if not path or Path(path).suffix != ".npz":
                 continue
-            if path not in grids:
-                grids[path] = read_role_grid(path, result.get("sample_id"))
-            grid = grids[path]
-            (r, c) = (val.get("source_x"), val.get("source_y"))
-            if (
-                grid.get((r, c)) != (val["patch_index"], val.get("role"))
-                or val.get("role") not in ROLE
-            ):
+            if canonical:
+                if str(path) != str(spatial.get("field_path")):
+                    continue
+                if path not in grids:
+                    try:
+                        grids[path] = canonical_role_grid(spatial, result.get("sample_id"))
+                    except (KeyError, OSError, TypeError, ValueError):
+                        grids[path] = {}
+                    positions = {pid: xy for xy, (pid, _) in grids[path].items()}
+                grid = grids[path]
+                r, c = positions.get(val["patch_index"], (None, None))
+                path = spatial.get("geometry_path")
+            else:
+                if path not in grids:
+                    grids[path] = read_role_grid(path, result.get("sample_id"))
+                grid = grids[path]
+                (r, c) = (val.get("source_x"), val.get("source_y"))
+            if role not in ROLE or grid.get((r, c)) != (val["patch_index"], role):
                 continue
             for dr, dc in ((-1, 0), (0, -1), (0, 1), (1, 0)):
                 neighbor = grid.get((r + dr, c + dc))
-                if not neighbor or neighbor[1] not in ROLE or neighbor[1] == val["role"]:
+                if not neighbor or neighbor[1] not in ROLE or neighbor[1] == role:
                     continue
                 key = f"EDGE{eid}_{neighbor[0]}"
                 fact = dict(
                     kind="shared patch-grid edge",
                     term=val["term"],
                     retrieved_patch=val["patch_index"],
-                    predicted_role=ROLE[val["role"]],
+                    predicted_role=ROLE[role],
                     neighboring_patch=neighbor[0],
                     neighboring_predicted_role=ROLE[neighbor[1]],
                 )
@@ -110,10 +162,14 @@ def local_pathway_rank(entry, sample_id):
     value = entry["record"]["value"]
     try:
         with np.load(value["source"], allow_pickle=False) as field:
-            if field["sample_id"].item() != sample_id:
+            indexes = field["patch_index"]
+            if "sample_ids" in field:
+                samples = field["sample_ids"]
+                if samples.shape != indexes.shape or not np.all(samples.astype(str) == sample_id):
+                    return None
+            elif field["sample_id"].item() != sample_id:
                 return None
             term = np.flatnonzero(field["term_ids"] == value["term"]).item()
-            indexes = field["patch_index"]
             patch = np.flatnonzero(indexes == value["patch_index"]).item()
             scores = field["term_scores"][:, term]
             if len(scores) != len(indexes) or len(np.unique(indexes)) != len(indexes):
@@ -133,9 +189,9 @@ def local_pathway_rank(entry, sample_id):
 
 
 def compose_tissue_narrative(
-    question, language, discovery, result, ledger, rejected, generator, writer=None
+    question, language, discovery, result, ledger, rejected, generator, writer=None, spatial=None
 ):
-    facts = site_facts(result, ledger, rejected)
+    facts = site_facts(result, ledger, rejected, spatial)
     locations = {
         k: f
         for (k, f) in facts.items()

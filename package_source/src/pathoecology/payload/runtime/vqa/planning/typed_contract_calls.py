@@ -319,12 +319,13 @@ def decode_calls(wire):
                 "all_matching",
             )
         elif op == "report_summary":
+            excluded = call["exclude_ref"]
             r = request(
                 "report",
                 [call["report_ref"]],
                 ["context", "provenance", "limits"],
                 "report",
-                [call["exclude_ref"]] if call["exclude_ref"] else [],
+                [excluded] if isinstance(excluded, str) and excluded else excluded,
             )
         elif op == "report_with_spatial":
             excludes = [call["exclude_ref"]] if call["exclude_ref"] else []

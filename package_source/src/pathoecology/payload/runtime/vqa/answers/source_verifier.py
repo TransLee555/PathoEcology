@@ -39,7 +39,7 @@ def case_inference_errors(text, cited, ledger):
             for item in ledger.values()
         )
     )
-    for clause in re.split("\\bbut\\b|\\bhowever\\b|[;]", predicate_text, flags=re.I):
+    for clause in evidence_clauses(predicate_text):
         if re.search("\\b(?:if|whether|unless)\\b|\\btestable hypothesis\\b", clause, re.I):
             continue
         if re.search(
@@ -69,10 +69,18 @@ def case_inference_errors(text, cited, ledger):
             )
         if "model_output" not in available:
             continue
+        if labels and re.search(r"\b(?:model outputs?|pathway scores?)\b", clause, re.I):
+            clause = re.sub(
+                r"\bstress\b(?=(?:[- ]related)?(?: and [\w-]+(?: [\w-]+){0,3})? pathways?\b)",
+                "[pathway descriptor]",
+                clause,
+                flags=re.I,
+            )
         if not re.search(
             (
                 "\\b(?:this|the) (?:patient|case|sample|slide|specimen|tumou?r|tissue)\\b|"
-                "\\btumou?r (?:cells|tissue|microenvironment)\\b"
+                "\\btumou?r (?:cells|tissue|microenvironment)\\b|"
+                r"\btumou?r[- ]rich (?:regions?|patches?)\b"
             ),
             clause,
             re.I,
@@ -296,6 +304,11 @@ def representation_errors(text, cited, ledger):
     return errors
 
 
+def evidence_clauses(text):
+    for sentence in split_sentences(text):
+        yield from re.split(r"\b(?:but|however|whereas|yet)\b|;", sentence, flags=re.I)
+
+
 def source_semantic_errors(text, cited, ledger):
     records = [
         ledger[e]["record"] for e in cited if ledger[e]["scope"] == "retrieved_case_evidence"
@@ -303,17 +316,15 @@ def source_semantic_errors(text, cited, ledger):
     secs = [r["value"] for r in records if r.get("source_kind") == "sec_records"]
     errors = []
     tissue = [r["value"] for r in records if r.get("source_kind") == "case_tissue_summary"]
-    if (
-        tissue
-        and re.search(
-            (
-                "(?:%|percent|fraction|half|majority|proportion).{0,28}\\b(?:image|slide|tissue "
-                "area)\\b(?!\\s+patch)"
-            ),
-            text,
+    if tissue and any(
+        re.search(
+            r"(?:%|percent|fraction|half|majority|proportion).{0,28}\b"
+            r"(?:image|slide|tissue area)\b(?![- ](?:patch(?:es)?|predicted|derived|based)\b)",
+            clause,
             re.I,
         )
-        and (not re.search("\\b(?:not|cannot|does not)\\b", text, re.I))
+        and not re.search(r"\b(?:not|cannot|does not)\b", clause, re.I)
+        for clause in evidence_clauses(text)
     ):
         errors.append(
             {

@@ -17,4 +17,14 @@ def term_name(value):
 
 
 def display_term_names(text):
-    return re.sub("GO:\\d{7}", lambda m: term_name(m.group()), str(text))
+    def replace(match):
+        key = match["key"]
+        name = term_name(key)
+        if match["start"]:
+            before = match.string[: match.start()].casefold()
+            if name != key and before.endswith(name.casefold()):
+                return ""
+            return match["start"] + name + ")"
+        return name
+
+    return re.sub(r"(?P<start>[ \t]+\()?(?P<key>GO:\d{7})\b(?(start)\))", replace, str(text))

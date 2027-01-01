@@ -1,14 +1,93 @@
 import hashlib
 import json
+import os
+import tempfile
 import threading
 import time
 from collections import OrderedDict
+from datetime import datetime, timezone
 from pathlib import Path
 
 from workbench.services.session_runtime import guard_session_work
 
 _SESSIONS = OrderedDict()
 _LOCK = threading.RLock()
+
+
+class DialogueAudit:
+    """Keep each conversation under its case, with one directory per submitted question."""
+
+    def __init__(self, root):
+        root.mkdir(mode=0o700, parents=True, exist_ok=True)
+        prefix = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ-")
+        self.directory = Path(tempfile.mkdtemp(prefix=prefix, dir=root))
+        self.turn = 0
+
+    def save(self, question, result):
+        from vqa import qwen_planner_backend
+
+        generation = result.get("answer_generation") or {}
+        sources = result.get("answer_sources") or generation.get("source_ledger") or {}
+        paragraphs = generation.get("paragraphs") or []
+        response = {
+            "question": question,
+            "answer": result["answer"],
+            "source_links": result.get("source_links", []),
+            "regions": result.get("region_grounding", []),
+        }
+        evidence = {"paragraphs": paragraphs, "sources": sources}
+        if not sources:
+            evidence["claims"] = result.get("claims", [])
+        checks = {
+            "answerability": result.get("answerability"),
+            "generation": {
+                k: generation[k]
+                for k in (
+                    "status",
+                    "review_status",
+                    "error",
+                    "validation_errors",
+                    "support_audit",
+                    "set_verifications",
+                    "obligation_checks",
+                    "tissue_coverage",
+                    "drug_task_coverage",
+                    "answer_quality",
+                )
+                if k in generation
+            },
+            "planning_errors": result.get("planning_errors", []),
+            "coverage": result.get("coverage"),
+            "request_checks": [
+                {
+                    "request_id": item.get("request_id"),
+                    "operation": (item.get("contract") or {}).get("operation"),
+                    "coverage": item.get("coverage"),
+                }
+                for item in result.get("query_results") or []
+            ],
+            "task_coverage": result.get("task_coverage"),
+            "final_question_coverage": result.get("final_question_coverage"),
+            "guardrail": result.get("guardrail"),
+        }
+        trace = {
+            "model": qwen_planner_backend._LOADED_MODEL_NAME,
+            "integrity_lock": qwen_planner_backend._LOADED_MODEL_LOCK,
+            "requests": result.get("requests", []),
+            "anchoring": result.get("anchoring"),
+            "planning_attempts": result.get("planning_attempts", []),
+            "generation_attempts": generation.get("attempts", []),
+        }
+        files = {"answer": response, "evidence": evidence, "checks": checks, "trace": trace}
+        with tempfile.TemporaryDirectory(dir=self.directory) as staging:
+            for name, data in files.items():
+                path = Path(staging) / (name + ".json")
+                fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+                with os.fdopen(fd, "w", encoding="utf-8") as stream:
+                    json.dump(data, stream, ensure_ascii=False, default=str, indent=2)
+                    stream.write("\n")
+            Path(staging).rename(self.directory / f"turn_{self.turn + 1:04d}")
+        self.turn += 1
 
 
 def displayed_report_context(report, bundle):
@@ -64,6 +143,7 @@ def answer_web_dialogue(bundle_path, question, *, session_id=None, **selection):
             (session, _) = _SESSIONS.pop(key)
         else:
             session = DialogueSession(path)
+            session.audit = DialogueAudit(path.parent / "vqa" / "web_audit")
             session.loaded_case[1]["_query_report_context"] = displayed_report_context(
                 session.loaded_case[1], bundle
             )
@@ -78,37 +158,6 @@ def answer_web_dialogue(bundle_path, question, *, session_id=None, **selection):
             result = session.ask(question, **selection)
         finally:
             WEB_ARTIFACT_ROOT.reset(artifact_token)
-        import os
-
-        audit_dir = path.parent / "vqa" / "web_audit"
-        audit_dir.mkdir(parents=True, exist_ok=True)
-        audit = {
-            k: result.get(k)
-            for k in (
-                "question",
-                "answerability",
-                "planning_attempts",
-                "planning_errors",
-                "anchoring",
-                "coverage",
-                "task_coverage",
-                "requests",
-            )
-        }
-        generation = result.get("answer_generation") or {}
-        audit["generation"] = {
-            k: generation.get(k) for k in ("status", "error", "validation_errors", "attempts")
-        }
-        from vqa import qwen_planner_backend
-
-        audit["model_identity"] = {
-            "loaded_model": qwen_planner_backend._LOADED_MODEL_NAME,
-            "integrity_lock": qwen_planner_backend._LOADED_MODEL_LOCK,
-        }
-        target = audit_dir / (str(time.time_ns()) + ".json")
-        fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 384)
-        with os.fdopen(fd, "w") as stream:
-            json.dump(audit, stream, ensure_ascii=False, default=str)
         from workbench.services.answer_presentation import (
             collect_regions,
             public_answer,
@@ -126,4 +175,5 @@ def answer_web_dialogue(bundle_path, question, *, session_id=None, **selection):
             stateful=bool(session_id),
             turn=session.state.turn,
         )
+        session.audit.save(question, result)
         return result

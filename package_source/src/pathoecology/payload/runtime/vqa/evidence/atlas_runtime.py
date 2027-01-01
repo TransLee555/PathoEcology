@@ -45,26 +45,30 @@ def register_subjects(packet):
 
 
 def compact_planner_schema(packet):
+    """Share each reference type across tools without widening a field's choices."""
     table = packet["references"]
     preferred = {}
     for key, v in table.items():
         identity = (v["type"], v["canonical"])
-        if identity not in preferred or key.startswith("E"):
+        if identity not in preferred or (
+            key.startswith("E") and not preferred[identity].startswith("E")
+        ):
             preferred[identity] = key
-    refs = list(preferred.values())
-    defs = {"reference": {"type": "string", "enum": refs + ["registered_matching_records"]}}
+    by_type = {}
+    for (kind, _), key in preferred.items():
+        by_type.setdefault(kind, []).append(key)
+    defs = {}
     branches = []
 
-    def group(name, kinds, extra=()):
-        values = list(dict.fromkeys(list(extra) + [r for r in refs if table[r]["type"] in kinds]))
-        if not values:
+    def group(*kinds, literal=None):
+        choices = [] if literal is None else [{"const": literal}]
+        for kind in kinds:
+            if kind in by_type:
+                defs[kind] = {"type": "string", "enum": by_type[kind]}
+                choices.append({"$ref": f"#/$defs/{kind}"})
+        if not choices:
             return None
-        if len(values) <= 16:
-            return {"type": "string", "enum": values}
-        return {
-            "$ref": "#/$defs/reference",
-            "description": "Registered reference of types " + ", ".join(sorted(kinds)),
-        }
+        return choices[0] if len(choices) == 1 else {"anyOf": choices}
 
     def optional(ref):
         return {"anyOf": [{"const": ""}, ref]} if ref else {"const": ""}
@@ -85,21 +89,18 @@ def compact_planner_schema(packet):
             }
         )
 
-    scalar = group("scalar", {"term", "pcep", "sec"})
-    scalar_optional = optional(scalar)
-    spatial = group("spatial", {"term", "pcep", "target", "drug", "evidence_chain", "region"})
-    spatial_optional = optional(spatial)
-    terms = group("terms", {"term"})
-    targets = group("targets", {"target"})
-    links = group("links", {"term", "target", "drug", "evidence_chain"})
-    links_optional = optional(links)
-    limits = group("limits", {"term", "pcep", "sec", "target", "drug", "evidence_chain"}, ["R0"])
-    limits_optional = optional(limits)
+    scalar = group("term", "pcep", "sec")
+    case_subject = group("report", "term", "pcep", "sec")
+    spatial = group("term", "pcep", "target", "drug", "evidence_chain", "region")
+    terms = group("term")
+    targets = group("target")
+    links = group("term", "target", "drug", "evidence_chain")
+    limits = group("report", "term", "pcep", "sec", "target", "drug", "evidence_chain")
     fmt = enum(["examples", "complete_table", "plot_complete_table"])
     branch(
         "records",
         subject_ref=scalar,
-        other_ref=scalar_optional,
+        other_ref=optional(scalar),
         detail=enum(["value_with_source", "context_with_source", "context_and_limits"]),
     )
     branch(
@@ -107,55 +108,61 @@ def compact_planner_schema(packet):
         subject_ref=scalar,
         detail={"const": "context_with_source"},
     )
-    branch("treatment_context", subject_ref=group("treatment", {"term", "pcep", "sec"}, ["R0"]))
-    branch("spatial", subject_ref=spatial, other_ref=spatial_optional, format=fmt)
-    branch(
-        "spatial_sets",
-        left_ref=terms,
-        right_ref=terms,
-        format=enum(["complete_comparison", "plot_complete_comparison"]),
-    )
+    branch("treatment_context", subject_ref=case_subject)
+    branch("spatial", subject_ref=spatial, other_ref=optional(spatial), format=fmt)
+    if len(by_type.get("term", [])) >= 2:
+        branch(
+            "spatial_sets",
+            left_ref=terms,
+            right_ref=terms,
+            format=enum(["complete_comparison", "plot_complete_comparison"]),
+        )
     branch("target_ranking", subject_ref=targets)
     branch("target_ranking_with_drug_research", subject_ref=targets)
-    branch("evidence_links", subject_ref=links, other_ref=links_optional)
-    branch("links_with_spatial", subject_ref=links, other_ref=links_optional, format=fmt)
+    branch("evidence_links", subject_ref=links, other_ref=optional(links))
+    branch("links_with_spatial", subject_ref=links, other_ref=optional(links), format=fmt)
     branch("records_with_spatial", record_ref=scalar, spatial_ref=spatial, format=fmt)
     branch(
         "cohort_association",
-        sec_ref=group("secs", {"sec"}),
-        endpoint_ref=group("endpoints", {"endpoint"}, ["registered_matching_records"]),
+        sec_ref=group("sec"),
+        endpoint_ref=group("endpoint", literal="registered_matching_records"),
     )
     if "S0" in table:
         branch("topology", catalog_ref={"const": "S0"})
     if "R0" in table:
+        exclusions = packet.get("input_constraints", {}).get("exclude_refs")
+        if exclusions is None:
+            exclusion = optional(terms)
+        elif len(exclusions) > 1:
+            exclusion = {
+                "type": "array",
+                "prefixItems": [{"const": key} for key in exclusions],
+                "minItems": len(exclusions),
+                "maxItems": len(exclusions),
+            }
+        else:
+            exclusion = {"const": exclusions[0] if exclusions else ""}
         branch(
             "report_summary",
             report_ref={"const": "R0"},
-            exclude_ref=group("exclusions", {"term"}, [""]),
+            exclude_ref=exclusion,
             detail=enum(["summary_with_sources", "observations_and_limits"]),
         )
         branch("tissue_summary", report_ref={"const": "R0"})
-        branch(
-            "prospective_validation",
-            subject_ref=group("validation", {"term", "pcep", "sec"}, ["R0"]),
-        )
         branch(
             "coordinate_metadata",
             source_ref={"const": "R0"},
             check=enum(["coordinate_system", "artifact_consistency"]),
         )
-    concepts = group("concepts", {"method_concept"})
-    branch(
-        "method_definition",
-        concept_ref=concepts,
-        other_ref=group("concepts_optional", {"method_concept"}, [""]),
-    )
+    branch("prospective_validation", subject_ref=case_subject)
+    concepts = group("method_concept")
+    branch("method_definition", concept_ref=concepts, other_ref=optional(concepts))
     if "A0" in table:
         branch("verify_previous", answer_ref={"const": "A0"})
-    branch("evidence_limits", subject_ref=limits, other_ref=limits_optional)
+    branch("evidence_limits", subject_ref=limits, other_ref=optional(limits))
     branch(
         "official_drug_label",
-        drug_ref=group("drugs", {"drug", "evidence_chain"}),
+        drug_ref=group("drug", "evidence_chain"),
         question=enum(["approval_conditions", "case_eligibility"]),
     )
     if "C0" in table:
@@ -166,17 +173,15 @@ def compact_planner_schema(packet):
         "required": ["clarify"],
         "additionalProperties": False,
     }
+    plans = [{"type": "array", "minItems": 1, "maxItems": 1, "items": clarification}]
+    if branches:
+        plans.insert(
+            0, {"type": "array", "minItems": 1, "maxItems": 6, "items": {"anyOf": branches}}
+        )
     return {
         "type": "object",
         "$defs": defs,
-        "properties": {
-            "requests": {
-                "anyOf": [
-                    {"type": "array", "minItems": 1, "maxItems": 6, "items": {"anyOf": branches}},
-                    {"type": "array", "minItems": 1, "maxItems": 1, "items": clarification},
-                ]
-            }
-        },
+        "properties": {"requests": {"anyOf": plans}},
         "required": ["requests"],
         "additionalProperties": False,
     }
@@ -361,6 +366,7 @@ def functional_evidence_paragraphs(discovery, report, ledger, bundle_path, langu
             rows = sites.get(tid, [])
             roles = {
                 "til_rich": ("lymphocyte-rich tissue",),
+                "immune": ("lymphocyte-rich tissue",),
                 "tumor": ("tumor",),
                 "stroma": ("stroma",),
             }
@@ -382,8 +388,11 @@ def functional_evidence_paragraphs(discovery, report, ledger, bundle_path, langu
                 raw_role = site.get("role")
                 role = roles.get(raw_role, (raw_role or "unassigned",))[-1]
                 xy = (site.get("source_x"), site.get("source_y"))
+                unit = (
+                    "level-0 pixels" if site.get("coordinate_unit") == "level0_pixels" else "grid"
+                )
                 grid = (
-                    f", grid {xy[0]:g}, {xy[1]:g}"
+                    f", {unit} {xy[0]:g}, {xy[1]:g}"
                     if all((isinstance(v, (int, float)) for v in xy))
                     else ""
                 )
@@ -523,7 +532,7 @@ def compose_atlas(
         (packet, ledger) = build_packet(
             question, result, report, previous, bundle_path, kb=kb or KB, source_checked=True
         )
-        from vqa.answers.source_display import assign_source_kinds, display_bindings
+        from vqa.answers.source_display import assign_source_kinds, display_bindings, paragraph_text
 
         packet["score_display_values"] = display_bindings(ledger)
         import re
@@ -558,7 +567,7 @@ def compose_atlas(
                 validation_errors=[{"code": "NO_EXPLANATION_SOURCE"}],
             )
             return record
-        from vqa.evidence_checks import focus, guidance_errors
+        from vqa.evidence_checks import focus, guidance_errors, tissue_coverage
 
         operations = {req.get("operation") for req in result.get("requests", [])}
         validation = "validation" in operations or any(
@@ -624,6 +633,7 @@ def compose_atlas(
                         rejected_sites,
                         generator or call_semantic_planner,
                         writer,
+                        spatial=report.get("spatial_evidence"),
                     )
                 if narrative:
                     record["tissue_narrative_attempts"] = narrative["attempts"]
@@ -647,9 +657,7 @@ def compose_atlas(
                 paragraphs=paragraphs,
                 review_status="source_records_rendered",
                 validation_errors=[],
-                answer="\n\n".join(
-                    (p["text"] + " [" + ", ".join(p["evidence_ids"]) + "]" for p in paragraphs)
-                ),
+                answer=paragraph_text(paragraphs),
             )
             return record
         messages = explanation_prompt(
@@ -720,6 +728,26 @@ def compose_atlas(
             )
         if packet["language"] == "en":
             focus(messages, validation, followup)
+        tissue_sources = [
+            key
+            for key, item in ledger.items()
+            if item.get("record", {}).get("source_kind") == "case_tissue_summary"
+        ]
+        if "tissue" in operations and tissue_sources:
+            messages[0]["content"] += (
+                " Include a short observation on tissue composition. Give the total number of "
+                "retained patches and the predicted count for each tissue role. Use the "
+                "tissue_roles counts, separate from the neighboring patch counts. Describe "
+                "til_rich as lymphocyte-rich tissue. Cite "
+                + tissue_sources[0]
+                + " in evidence_ids only. Cover all requested findings before any background."
+            )
+            if "report" in operations:
+                messages[0]["content"] += (
+                    " Summarize the report's selected pathways by name. Their scores determine "
+                    "the ranking, with identifiers used only to break ties. Omit scores, ranking "
+                    "details and textbook definitions unless specifically requested."
+                )
         caller = writer
         for attempt in range(2):
             raw = caller(
@@ -773,6 +801,13 @@ def compose_atlas(
                     prior.get("answer_text", "") if followup else "",
                     validation,
                 )
+                if "tissue" in operations and tissue_sources:
+                    coverage = tissue_coverage(
+                        question, parsed["paragraphs"], ledger, tissue_sources[0]
+                    )
+                    record["tissue_coverage"] = coverage
+                    if not coverage["covered"]:
+                        checks.append({"code": coverage["reason"]})
                 if checks and not errors and attempt == 0:
                     audit["deterministic_errors"] = checks
                     messages = list(messages) + [
@@ -832,12 +867,7 @@ def compose_atlas(
                 review_status="deterministic_source_integrity_passed_quality_unassessed",
                 paragraphs=parsed["paragraphs"],
                 validation_errors=[],
-                answer="\n\n".join(
-                    (
-                        p["text"] + " [" + ", ".join(p["evidence_ids"]) + "]"
-                        for p in parsed["paragraphs"]
-                    )
-                ),
+                answer=paragraph_text(parsed["paragraphs"]),
             )
             return record
     except Exception as exc:

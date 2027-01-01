@@ -7,6 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from vqa.answers.source_display import answer_prose
 from vqa.planning.conversation import CAPABILITIES
 from vqa.service import DialogueSession as ConversationSession
 
@@ -33,7 +34,7 @@ def main(argv=None):
             selected_region_id=args.selected_region_id,
             selected_patch_index=args.selected_patch_index,
         )
-        print("PathoEcology > " + result["answer"])
+        print("PathoEcology > " + answer_prose(result["answer"]))
         if args.debug:
             print(
                 json.dumps(
@@ -89,8 +90,8 @@ def main(argv=None):
         except (EOFError, KeyboardInterrupt):
             print("\nExit.")
             break
-        except Exception as exc:
-            print(f"Unable to complete the request: {type(exc).__name__}: {exc}")
+        except Exception:
+            print("Unable to complete this request.")
             if args.debug:
                 import traceback
 

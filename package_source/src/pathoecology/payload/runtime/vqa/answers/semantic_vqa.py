@@ -952,6 +952,22 @@ def anchor_question(question, report, state, inventory=None):
             if (e.get("type"), e.get("value")) in verified
         }
         focal = {x for x in focal if kind is None or x[0] == kind}
+        if (
+            not local
+            and m.group().casefold() == "its"
+            and state.case_id
+            and (report.get("_query_report_context") or {}).get("case_id") == state.case_id
+            and re.search(
+                r"\b(?:report|slide|specimen|case)\b[^?!.]*$", question[: m.start()], re.I
+            )
+            and re.match(
+                r"\s+(?:(?:main|top|dominant|predicted)\s+)?"
+                r"(?:pathways|mechanisms|tissue composition|findings)\b",
+                question[m.end() :],
+                re.I,
+            )
+        ):
+            continue
         # A ranking request can refer to a pathway before its name is known.
         if (
             not local

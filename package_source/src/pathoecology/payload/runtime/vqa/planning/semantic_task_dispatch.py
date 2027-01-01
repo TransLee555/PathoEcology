@@ -34,8 +34,9 @@ TOOLS = {
         "mechanism. Choose value_with_source for a scalar, context_with_source for explanations."
     ),
     "report_summary": (
-        "Read the initial report’s main pathways and selection, with optional exclusions. This "
-        "does not explain target ranks or drug research."
+        "Read the initial report's main pathways and selection. Use R0 as report_ref. "
+        "Use an empty string for exclude_ref unless the user explicitly excludes a pathway. "
+        "Preserve the exclusions specified in the schema."
     ),
     "spatial": (
         "Retrieve representative or complete regions for the selected subject; choose examples, "
@@ -115,8 +116,8 @@ def planner_messages(packet, repair, schema):
             "etc its actual pathways, C0 the target/drug collection, S0 the current case SEC "
             "table, A0 an actual previous answer. Do not invent an A0 or use it for a new "
             "question. Preserve exact subjects, exclusions, requested output formats and all "
-            "requested regions. For a report plus regions, report_with_spatial is also available "
-            "to preserve the actual reported pathway selection. For mechanism plus treatment you "
+            "requested regions. For a report plus regions, use report_summary and spatial "
+            "calls for the relevant reported pathways. For mechanism plus treatment you "
             "can use records and treatment_context. Clarify only genuine unresolved ambiguity or "
             "an unsupported operation, not because a question is compound. Tool meanings: "
         )

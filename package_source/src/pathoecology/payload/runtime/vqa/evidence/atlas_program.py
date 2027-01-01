@@ -769,10 +769,6 @@ def try_program(question, memory, report, selection, use_llm):
         if cursor is not None:
             cursor["st_reference"] = trace.get("st_reference")
         text = describe(trace, rows)
-        if trace.get("artifact_manifest"):
-            text += (
-                "\nComplete export " + Path(trace["artifact_manifest"]["manifest_path"]).parent.name
-            )
     except (
         ValueError,
         KeyError,
@@ -788,7 +784,7 @@ def try_program(question, memory, report, selection, use_llm):
             case_id=memory.case_id,
             answer_type="atlas_unavailable",
             answerability="insufficient_evidence",
-            answer="Check identifiers, operands or spatial evidence. " + detail,
+            answer="Check the requested terms and whether spatial evidence is available.",
             routing={"mode": "semantic_dialogue"},
             answer_generation={"status": "source_status_only"},
             claims=[],

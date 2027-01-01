@@ -9,7 +9,7 @@ from vqa.evidence.compound_evidence import (
     pathway_profile,
     reference_context,
 )
-from vqa.spatial.tissue_narrative import ROLE, read_role_grid
+from vqa.spatial.tissue_narrative import ROLE, canonical_role_grid, read_role_grid
 
 
 def tissue_landscape(grid):
@@ -121,10 +121,18 @@ def compose_case_overview(
 ):
     groups = discovery["plan_comparison"]["groups"]
     pathways = pathway_landscape(groups, report)
-    path = (report.get("source_provenance") or {}).get("pathway_field")
-    if not path:
-        path = (report.get("spatial_evidence") or {}).get("field_path")
-    grid = read_role_grid(path, result.get("sample_id")) if path else {}
+    spatial = report.get("spatial_evidence") or {}
+    if spatial.get("kind") == "canonical_pathway_patch_scores":
+        try:
+            grid = canonical_role_grid(spatial, result.get("sample_id"))
+        except (KeyError, OSError, TypeError, ValueError):
+            return None
+        path = spatial["geometry_path"]
+    else:
+        path = (report.get("source_provenance") or {}).get("pathway_field") or spatial.get(
+            "field_path"
+        )
+        grid = read_role_grid(path, result.get("sample_id")) if path else {}
     if not grid or not pathways["terms"]:
         return None
     tissue = tissue_landscape(grid)

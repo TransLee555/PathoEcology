@@ -23,9 +23,8 @@ class AnswerComposer:
                 focal.append({"type": "sec", "value": row["feature"]})
                 parts.append(
                     (
-                        f"SEC: {row['feature']}. raw={row['value']}. h={row['h']} "
-                        f"({row['h_unit'] or 'no Gaussian scale'}). Source: {row['source_path']}. "
-                        f"sample={row['source_sample_id']}."
+                        f"{row['feature']} was {row['value']} at h = {row['h']} "
+                        f"({row['h_unit'] or 'no Gaussian scale'})."
                     )
                 )
             if not rows:
@@ -54,7 +53,7 @@ class AnswerComposer:
                         f"{row['effect_measure']}={float(row['ratio']):.4f}, 95% CI "
                         f"{float(row['ci_low']):.4f}–{float(row['ci_high']):.4f}. "
                         f"P={float(row['p']):.4g}, FDR={float(row['q_BH_global']):.4g}, "
-                        f"n={row['n']}.Feature: {row['feature']}. Source: {row['source_path']}."
+                        f"n={row['n']}. The spatial feature was {row['feature']}."
                     )
                 )
             if not rows:
@@ -73,23 +72,19 @@ class AnswerComposer:
             record = state.get("previous_answer_evidence") or {}
             if record:
                 fact("previous_answer_evidence", record)
-                if record.get("guardrail"):
+                guard = record.get("guardrail")
+                if isinstance(guard, dict):
+                    guard = any(guard.values())
+                if guard:
+                    parts.append("The previous request was declined for clinical review.")
+                elif record.get("answer_text"):
+                    parts.append(record["answer_text"])
+                elif record.get("claims"):
                     parts.append(
-                        (
-                            "The previous request was declined, diagnosis, response and treatment "
-                            "require clinical review. No molecular measurements or drug efficacy "
-                            "data were queried."
-                        )
+                        "The earlier evidence is available. Which finding would you like to check?"
                     )
                 else:
-                    parts.append(f"Previous evidence (turn {record.get('turn')} ) records: ")
-                    for c in record.get("claims", []):
-                        parts.append(f"{c['source']}: {c['value']}")
-                    parts.append(
-                        "source: " + ". ".join(record.get("citations", []))
-                        if record.get("citations")
-                        else "No external citation was supplied. Case fields are listed, no citation added."
-                    )
+                    parts.append("There were no case findings to check in the previous answer.")
             else:
                 parts.append(
                     "No previous evidence for this case. Evidence is not shared between cases."
@@ -360,7 +355,7 @@ class AnswerComposer:
                 parts.append(_render_selected_spatial(state, plan))
             elif regions:
                 parts.append("Matched formal local term/role support regions:")
-                for r in regions[:3]:
+                for i, r in enumerate(regions[:3], 1):
                     fact("region_grounding", r)
                     if (
                         r.get("coordinate_unit")
@@ -369,18 +364,18 @@ class AnswerComposer:
                     ):
                         parts.append(
                             (
-                                f"{r['region_id']}: {r.get('term') or ', '.join(r.get('matched_terms', [])) or 'unknown pathway'} "
+                                f"Region {i}. {r.get('term') or ', '.join(r.get('matched_terms', [])) or 'unknown pathway'} "
                                 f"/ {r.get('role') or 'unassigned'}. source "
                                 f"coordinates={r.get('source_x', r.get('x'))}, "
                                 f"{r.get('source_y', r.get('y'))}. "
-                                f"unit={r.get('coordinate_unit') or 'unverified'}.Only verified  "
-                                "WSI level-0  coordinates can be overlaid."
+                                f"unit={r.get('coordinate_unit') or 'unverified'}. Only verified "
+                                "WSI level-0 coordinates can be overlaid."
                             )
                         )
                     else:
                         parts.append(
                             (
-                                f"{r['region_id']}: {r['term']} / {r['role']}; level-0 "
+                                f"Region {i}. {r['term']} / {r['role']}; level-0 "
                                 f"bbox=({r['x']:g}, {r['y']:g}, {r['w']:g}, {r['h']:g}) [x,y,w,h]."
                             )
                         )

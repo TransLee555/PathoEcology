@@ -1,6 +1,8 @@
 import math
 import re
 
+from vqa.answers.source_display import answer_prose
+
 
 def clinical_context_text(question, result):
     value = next(
@@ -29,7 +31,28 @@ def clinical_context_text(question, result):
 def public_answer(question, result):
     text = _public_answer(question, result)
     notice = result.get("coverage_notice")
-    return text + "\n\n" + notice if notice and notice not in text else text
+    if notice and notice not in text:
+        text += "\n\n" + notice
+    return answer_prose(text) or "The available records did not support an answer."
+
+
+def tissue_composition(claims):
+    from vqa.spatial.tissue_narrative import ROLE
+
+    for claim in claims:
+        if claim.get("source") != "case_tissue_summary":
+            continue
+        value = claim["value"]
+        counts = [
+            f"{item['patch_count']} {ROLE.get(item['role'], 'unassigned')}"
+            for item in value["tissue_roles"]
+        ]
+        return (
+            f"The model classified {value['retained_patch_count']} retained patches as "
+            + ", ".join(counts)
+            + "."
+        )
+    return ""
 
 
 def _public_answer(question, result):
@@ -46,9 +69,6 @@ def _public_answer(question, result):
         paragraphs = generation.get("paragraphs")
         if paragraphs:
             text = "\n\n".join((p["text"] for p in paragraphs))
-        text = re.sub(
-            "\\[(?:[A-Z]\\d+(?:[.,_-]\\d+)?)(?:\\s*,\\s*[A-Z]\\d+(?:[.,_-]\\d+)?)*\\]", "", text
-        )
         if not re.search("[\\u3400-\\u9fff]", text):
             clinical_text = clinical_context_text(question, result)
             return (
@@ -87,6 +107,9 @@ def _public_answer(question, result):
     if terms:
         labels = "; ".join((f"{name} ({score:.4f})" for (name, score) in terms))
         parts.append("The H&E-inferred pathway scores for this slide are: " + labels + ".")
+    tissue = tissue_composition(claims)
+    if tissue:
+        parts.append(tissue)
     for name, value, canonical in coords:
         label = "PCA coordinate" if canonical else "standardized coordinate"
         parts.append(f"{name} {label}: {value:.4f}" + ".")

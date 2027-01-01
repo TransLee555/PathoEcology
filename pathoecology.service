@@ -1,5 +1,5 @@
 [Unit]
-Description=PathoEcology research workbench 1.1.5
+Description=PathoEcology research workbench 1.1.6
 After=network.target
 
 [Service]

@@ -164,7 +164,7 @@ def present_set_claims(result, language="en", examples=3):
                 f"The first set contains {counts['left_count']} patches and the second "
                 f"{counts['right_count']}. They share {counts['intersection_count']} patches; "
                 f"{counts['left_only_count']} are exclusive to the first and "
-                f"{counts['right_only_count']} to the second. [{cid}]"
+                f"{counts['right_only_count']} to the second."
             ),
         ]
         if counts["left_only_count"] == counts["right_only_count"] == 0:
@@ -186,9 +186,8 @@ def present_set_claims(result, language="en", examples=3):
                         f"{row['role']})"
                     )
                 )
-            lines.append(label + ": " + "; ".join(snippets) + f". [{cid}]")
+            lines.append(label + ": " + "; ".join(snippets) + ".")
         lines.append("Coordinate unit: " + str(unit) + ".")
-        lines.append("Complete operation export: " + verified["export"]["path"])
         lines.append(
             (
                 "Sets are compared by patch identity. Different ranked previews do not imply "

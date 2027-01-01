@@ -498,6 +498,31 @@ def audit_delivered_answer(question, result, generator):
         record_gap(question, result, missing)
 
 
+def reconcile_execution_coverage(question, result):
+    failed = [
+        item["contract"]["operation"]
+        for item in result.get("query_results") or []
+        if (item.get("coverage") or {}).get("status") == "execution_failed"
+    ]
+    if not failed:
+        return
+    labels = {
+        "tissue": "tissue composition",
+        "report": "slide summary",
+        "spatial": "tissue locations",
+        "spatial_sets": "comparison of tissue regions",
+        "links": "molecular relationships",
+        "target_ranking": "target ranking",
+        "treatment_context": "clinical context",
+        "validation": "independent validation",
+    }
+    gaps = [labels.get(op, "requested evidence") for op in failed]
+    missing = list(dict.fromkeys((result.get("unserved_user_needs") or []) + gaps))
+    review = result.setdefault("final_question_coverage", {})
+    review.update(complete=False, failed_operations=list(dict.fromkeys(failed)), uncovered=missing)
+    record_gap(question, result, missing)
+
+
 def record_gap(question, result, missing):
     result["unserved_user_needs"] = missing
     if result["answerability"] in {
@@ -506,7 +531,12 @@ def record_gap(question, result, missing):
         "explanation_pending_review",
     }:
         result["answerability"] = "partially_answerable"
-    result["coverage_notice"] = "Evidence or answer coverage remains incomplete for: " + " / ".join(
-        missing
-    )
+    if result.get("coverage_notice"):
+        result["answer"] = result["answer"].removesuffix("\n\n" + result["coverage_notice"])
+    if missing == ["tissue composition"]:
+        result["coverage_notice"] = "Tissue composition could not be retrieved for this slide."
+    else:
+        result["coverage_notice"] = (
+            "The available evidence did not fully address " + " / ".join(missing).rstrip(".") + "."
+        )
     result["answer"] += "\n\n" + result["coverage_notice"]

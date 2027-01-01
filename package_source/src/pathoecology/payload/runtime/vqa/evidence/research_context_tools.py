@@ -5,29 +5,39 @@ from pathlib import Path
 def tissue_summary(report):
     import numpy as np
 
-    source = Path(report.get("spatial_evidence", {}).get("field_path", ""))
-    if not source.is_file():
-        raise FileNotFoundError("No registered patch-role field")
-    with np.load(source, allow_pickle=False) as f:
-        (roles, names) = (f["role_index"], [str(x) for x in f["role_names"]])
-        sample = str(f["sample_id"].item())
-        if sample != str(report["sample_id"]):
-            raise ValueError("Tissue field belongs to another sample")
-        counts = Counter((int(x) for x in roles))
-        rows = [
-            {
-                "role": name,
-                "patch_count": counts[i],
-                "retained_patch_fraction": counts[i] / len(roles),
-            }
-            for (i, name) in enumerate(names)
-        ]
     from vqa.answers.case_overview import tissue_landscape
-    from vqa.spatial.tissue_narrative import ROLE, read_role_grid
+    from vqa.spatial.tissue_narrative import ROLE, canonical_role_grid, read_role_grid
 
-    grid = read_role_grid(source, sample)
+    spatial = report.get("spatial_evidence") or {}
+    sample = str(report["sample_id"])
+    if spatial.get("kind") == "canonical_pathway_patch_scores":
+        grid = canonical_role_grid(spatial, sample)
+        source = Path(spatial["geometry_path"])
+        names = ["tumor", "til_rich", "stroma"]
+        counts = Counter(role if role in ROLE else "unassigned" for _, role in grid.values())
+    else:
+        source = Path(spatial.get("field_path", ""))
+        if not source.is_file():
+            raise FileNotFoundError("No registered patch-role field")
+        with np.load(source, allow_pickle=False) as f:
+            if str(f["sample_id"].item()) != sample:
+                raise ValueError("Tissue field belongs to another sample")
+            roles, names = f["role_index"], [str(x) for x in f["role_names"]]
+            if roles.ndim != 1 or roles.dtype.kind not in "iu" or len(set(names)) != len(names):
+                raise ValueError("Invalid tissue role field")
+            counts = Counter(names[k] if 0 <= k < len(names) else "unassigned" for k in roles)
+        grid = read_role_grid(source, sample)
+    total = sum(counts.values())
+    if not total:
+        raise ValueError("No retained patches in this case")
+    if counts["unassigned"] and "unassigned" not in names:
+        names.append("unassigned")
+    rows = [
+        {"role": name, "patch_count": counts[name], "retained_patch_fraction": counts[name] / total}
+        for name in names
+    ]
     contacts = []
-    if grid and len(grid) == len(roles):
+    if grid and len(grid) == total:
         landscape = tissue_landscape(grid)
         neighbor_roles = set(ROLE.values())
         for center, neighbors in landscape[
@@ -47,7 +57,7 @@ def tissue_summary(report):
                 )
     return {
         "sample_id": sample,
-        "retained_patch_count": len(roles),
+        "retained_patch_count": total,
         "tissue_roles": rows,
         "contacts": contacts,
         "contact_definition": (

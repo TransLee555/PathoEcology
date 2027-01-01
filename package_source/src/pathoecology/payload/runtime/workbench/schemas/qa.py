@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field
 class QARequest(BaseModel):
     question: str = Field(..., min_length=1)
     return_regions: bool = True
-    return_citations: bool = True
+    return_citations: bool = False
     selected_region_id: str | None = None
     selected_patch_index: int | None = Field(default=None, ge=0)
 

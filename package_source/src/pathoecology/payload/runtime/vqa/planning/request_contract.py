@@ -212,15 +212,54 @@ def make_packet(question, report, state):
     return apply_literal_constraints(question, packet)
 
 
+def report_exclusions(question, packet):
+    """Bind a requested omission to named pathways, including a coordinated list."""
+    excluded = {}
+    last_end = None
+    for a in packet["anchors"]:
+        if a["type"] != "term" or a["id"] not in packet["references"]:
+            continue
+        start, end = a["span"]
+        prefix = question[:start].rstrip(' \n\t"“\u300c')
+        cue = re.search(
+            r"\b(?:except(?: for)?|with the exception of|excluding|omitting|other than"
+            r"|(?P<action>exclude|omit|leave out))"
+            r"(?: the)?(?: pathways?)?$",
+            prefix,
+            re.I,
+        )
+        if cue:
+            before = prefix[: cue.start()].rstrip()
+            if re.search(
+                r"\b(?:not|never|without|cannot|don['’]t|can['’]t|no need to)$",
+                before,
+                re.I,
+            ):
+                continue
+            if (
+                cue["action"]
+                and before
+                and not re.search(r"(?:[,;:.!?]|\b(?:and|but|please|also|you to))$", before, re.I)
+                and not (
+                    re.search(r"\byou$", before, re.I)
+                    and re.search(r"\b(?:report|summary)\b", question, re.I)
+                )
+            ):
+                continue
+        elif last_end is None or not re.fullmatch(
+            r'["”\u300d]?\s*(?:,\s*(?:and\s+)?|and\s+)["“\u300c]?',
+            question[last_end:start],
+            re.I,
+        ):
+            continue
+        excluded.setdefault(a["canonical"], a["id"])
+        last_end = end
+    return list(excluded.values())
+
+
 def apply_literal_constraints(question, packet):
     context = packet.get("report_context")
-    excludes = []
-    for a in packet["anchors"]:
-        prefix = question[max(0, a["span"][0] - 12) : a["span"][0]]
-        if re.search(
-            '(?:\\bexcept|\\bexcluding)\\s*[“"\N{LEFT CORNER BRACKET}]?\\s*$', prefix, re.I
-        ):
-            excludes.append(a["id"])
+    excludes = report_exclusions(question, packet)
     text = packet["text"]
     boundary = bool(re.search("(?:does|can).*(?:prove|confirm|establish)|causality", text))
     boundary |= bool(
@@ -250,7 +289,7 @@ def apply_literal_constraints(question, packet):
         ),
         "drug_label": bool(re.search("FDA|\\bapproval|\\bindication|\\beligibility", text, re.I)),
         "limits": boundary,
-        "spatial_subjects": list(dict.fromkeys(spatial_refs)),
+        "spatial_subjects": [ref for ref in dict.fromkeys(spatial_refs) if ref not in excludes],
         "report_subject": bool(
             context
             and (not packet["anchors"])
@@ -286,7 +325,9 @@ def apply_literal_constraints(question, packet):
         and re.search("\\bcohort\\b|\\bassociation\\b", text, re.I)
     )
     distinct_terms = {
-        a["canonical"] for a in packet["anchors"] if a["type"] == "term" and (not a.get("excluded"))
+        a["canonical"]
+        for a in packet["anchors"]
+        if a["type"] == "term" and not a.get("excluded") and a["id"] not in excludes
     }
     guard["set_comparison"] = (
         guard["spatial"]
@@ -358,7 +399,9 @@ def apply_literal_constraints(question, packet):
         [
             a["id"]
             for a in packet["anchors"]
-            if a["type"] in {"term", "pcep", "sec"} and (not a.get("excluded"))
+            if a["type"] in {"term", "pcep", "sec"}
+            and (not a.get("excluded"))
+            and a["id"] not in excludes
         ]
         if function_question
         else []
@@ -376,7 +419,8 @@ def apply_literal_constraints(question, packet):
         )
     )
     guard["target_relationship"] = bool(
-        not association_query and re.search(r"\btargets?\b", text, re.I)
+        not association_query
+        and re.search(r"\btargets?\b", text, re.I)
         and re.search("\\b(?:relationships?|associations?|documented)\\b", text, re.I)
         and (not guard["drug_label"])
         and (not guard["limits"])
@@ -419,7 +463,9 @@ def contract_schema(packet):
             "exclude_refs": {
                 "type": "array",
                 "items": {"type": "string", "enum": refs},
-                "maxItems": 3,
+                "maxItems": max(
+                    3, len(packet.get("input_constraints", {}).get("exclude_refs", []))
+                ),
                 "uniqueItems": True,
             },
             "outputs": {
@@ -543,6 +589,9 @@ def validate_contract(parsed, packet):
     guard = packet["input_constraints"]
     if "clarify" in requests[0]:
         return [{"code": "MODEL_CLARIFICATION", "reason": requests[0]["clarify"]}]
+    allowed_exclusions = {
+        table[key]["canonical"] for key in guard["exclude_refs"] if table[key]["type"] == "term"
+    }
     seen = set()
     for i, r in enumerate(requests):
         rid = "Q" + str(i)
@@ -556,13 +605,10 @@ def validate_contract(parsed, packet):
         outputs = set(r["outputs"])
         if r["exclude_refs"] and (op != "report" or r["scope"] != "report"):
             errors.append({"code": "EXCLUSION_REQUIRES_REPORT_SCOPE", "request_id": rid})
-        allowed_exclusions = {
-            (a["type"], a["canonical"]) for a in table.values() if a["type"] == "term"
-        }
         invented_exclusions = [
             ref
             for ref in r["exclude_refs"]
-            if (table[ref]["type"], table[ref]["canonical"]) not in allowed_exclusions
+            if table[ref]["type"] != "term" or table[ref]["canonical"] not in allowed_exclusions
         ]
         if invented_exclusions:
             errors.append(
@@ -1508,8 +1554,7 @@ def answer_contract(
         return dict(
             base,
             answerability="planning_error",
-            answer="Invalid query plan, no operations performed: "
-            + json.dumps(errors, ensure_ascii=False),
+            answer="I could not match this question to the available records. Please specify the finding you want to check.",
             planning_errors=errors,
         )
     requests = parsed["requests"]

@@ -28,7 +28,7 @@ def create_app() -> FastAPI:
         redoc_url=None,
         openapi_url=None,
         title="PathoEcology Workbench",
-        version="1.1.5",
+        version="1.1.6",
         description="Local slide analysis and evidence-based question answering.",
     )
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])

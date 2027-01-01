@@ -232,6 +232,41 @@ def cited_values(ledger, ids):
     return measurements
 
 
+def tissue_coverage(question, paragraphs, ledger, source_id):
+    text = " ".join(p["text"] for p in paragraphs if source_id in p["evidence_ids"])
+    if not text.strip():
+        return {"covered": False, "reason": "MISSING_TISSUE_EVIDENCE"}
+    if not re.search(
+        r"\btissue (?:composition|breakdown|proportions?)\b|\bcomposition of (?:the )?tissue\b",
+        question,
+        re.I,
+    ):
+        return {"covered": True}
+    facts = cited_values(ledger, [source_id])
+    text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", text)
+    text = re.sub(r"\btil[-_]rich\b", "lymphocyte-rich", text, flags=re.I)
+    missing = {k for k, v in facts["counts"].items() if v}
+    for clause in re.split(
+        r",(?![^()]*\))|[;\n]|\.\s+|\b(?:and|whereas|while)\b", text, flags=re.I
+    ):
+        labels = {role(m.group()) for m in re.finditer(rf"\b(?:{ROLE}|stromal)\b", clause, re.I)}
+        numbers = re.findall(r"\b(\d+(?:\.\d+)?)\s*(%|percent\b)?", clause, re.I)
+        for label in labels & missing:
+            count = facts["counts"][label]
+            if any(
+                ratio_ok(count, facts["total"], value) if percent else Decimal(value) == count
+                for value, percent in numbers
+            ):
+                missing.remove(label)
+    if missing:
+        return {
+            "covered": False,
+            "reason": "MISSING_TISSUE_ROLE_OR_QUANTITY",
+            "roles": sorted(missing),
+        }
+    return {"covered": True}
+
+
 def guidance_errors(paragraphs, ledger, previous, validation):
     errors = []
     for i, p in enumerate(paragraphs):

@@ -14,6 +14,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 from pipeline.resources import project_path
 
+from vqa.answers.source_display import paragraph_text
 from vqa.answers.support_contracts import (
     bind_support_schema,
     evidence_sentences,
@@ -2134,20 +2135,7 @@ def compose(
                         status="generated_pending_review",
                         paragraphs=parsed["paragraphs"],
                         validation_errors=[],
-                        answer=" ".join(
-                            (
-                                p["text"]
-                                + " ["
-                                + (
-                                    "background anchors "
-                                    if p["evidence_role"] == "anchor_only"
-                                    else ""
-                                )
-                                + ", ".join(p["evidence_ids"])
-                                + "]"
-                                for p in parsed["paragraphs"]
-                            )
-                        ),
+                        answer=paragraph_text(parsed["paragraphs"]),
                     )
                     return record
 
@@ -2177,12 +2165,7 @@ def compose(
                         paragraphs=parsed["paragraphs"],
                         support_audit=audit,
                         validation_errors=[],
-                        answer=" ".join(
-                            (
-                                p["text"] + " [" + ", ".join(p["evidence_ids"]) + "]"
-                                for p in parsed["paragraphs"]
-                            )
-                        ),
+                        answer=paragraph_text(parsed["paragraphs"]),
                     )
                     if source_checked:
                         record["review_status"] = "automatic_source_checks_passed"
@@ -2228,12 +2211,7 @@ def compose(
                             "status": "generated_and_support_checked",
                             "review_status": "automatic_source_checks_passed_for_retained_units",
                             "validation_errors": [],
-                            "answer": " ".join(
-                                (
-                                    p["text"] + " [" + ", ".join(p["evidence_ids"]) + "]"
-                                    for p in subset["paragraphs"]
-                                )
-                            ),
+                            "answer": paragraph_text(subset["paragraphs"]),
                         }
                 issues = [
                     {"code": "SENTENCE_NOT_SUPPORTED", **c}
@@ -2514,14 +2492,14 @@ def _answer_dialogue(
             and result["answer"].strip()
             and (result["evidence_answerability"] in {"answerable", "partially_answerable"})
         ):
+            from workbench.services.answer_presentation import public_answer
+
             result["answerability"] = "partially_answerable"
             result["answer_review_status"] = "evidence_only_explanation_withheld"
-            prefix = (
-                "Retrieved source records are shown below; the additional explanation did not "
-                "pass automatic checks.\n\n"
-            )
-            result["answer"] = prefix + result["evidence_answer"]
             result["answer_sources"] = explanation.get("source_ledger", {})
+            result["answer"] = public_answer(question, result)
+            if working.turn > memory.turn:
+                working.last_evidence_record["answer_text"] = result["answer"]
         else:
             result["answerability"] = "answer_generation_error"
             result["answer"] = (
@@ -2553,15 +2531,17 @@ def answer_dialogue(
         use_llm=use_llm,
         spatial_selection=spatial_selection,
     )
+    from vqa.evidence.compound_evidence import audit_delivered_answer, reconcile_execution_coverage
+
     if use_llm and (result.get("question_understanding") or {}).get("needs"):
-        from vqa.evidence.compound_evidence import audit_delivered_answer
         from vqa.qwen_planner_backend import call_semantic_planner
 
         audit_delivered_answer(question, result, call_semantic_planner)
-        if (
-            result.get("coverage_notice")
-            and (memory.last_evidence_record or {}).get("question") == question
-        ):
-            memory.last_evidence_record["answer_text"] = result["answer"]
-            memory.last_evidence_record["answerability"] = result["answerability"]
+    reconcile_execution_coverage(question, result)
+    if (
+        result.get("coverage_notice")
+        and (memory.last_evidence_record or {}).get("question") == question
+    ):
+        memory.last_evidence_record["answer_text"] = result["answer"]
+        memory.last_evidence_record["answerability"] = result["answerability"]
     return result

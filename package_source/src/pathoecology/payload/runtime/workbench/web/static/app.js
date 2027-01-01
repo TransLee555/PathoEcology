@@ -1073,7 +1073,7 @@ async function askQuestion(question) {
       body: JSON.stringify({
         question,
         return_regions: true,
-        return_citations: true,
+        return_citations: false,
         ...(/\b(?:here|selected (?:region|patch)|this (?:region|patch))\b/i.test(question)
           ? state.selectedSpatialContext || {}
           : {}),

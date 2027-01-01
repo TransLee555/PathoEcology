@@ -14,7 +14,7 @@ def main():
         "--checkpoint",
         type=Path,
         default=Path.home()
-        / ".local/share/pathoecology-1.1/applications/1.1.5/assets/models/best_joint.pt",
+        / ".local/share/pathoecology-1.1/applications/1.1.6/assets/models/best_joint.pt",
     )
     args = parser.parse_args()
     import torch
